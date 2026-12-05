@@ -3,31 +3,36 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ALCMS Event Logging: Equipment Status, Alarms &amp; Remote Monitoring</title>
+    <title>What Does an ALCMS Record? Event Log and Alarms</title>
     <meta name="description" content="What does an ALCMS record? A visual guide to event logging in airfield lighting control: what is logged, how entries are stamped and how the log is used." />
-    <meta name="author" content="Precision AGL Academy" />
-    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Rahul Sharma" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="https://rahulsharmaagl.in/alcms-event-logging.html" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://rahulsharmaagl.in/alcms-event-logging.html" />
-    <meta property="og:title" content="ALCMS Event Logging: Equipment Status, Alarms &amp; Remote Monitoring" />
+    <meta property="og:title" content="What Does an ALCMS Record? Event Log and Alarms" />
     <meta property="og:description" content="What does an ALCMS record? A visual guide to event logging in airfield lighting control: what is logged, how entries are stamped and how the log is used." />
     <meta property="og:site_name" content="Precision AGL Academy" />
-    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:image" content="https://rahulsharmaagl.in/assets/og-alcms-event-logging.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Diagram of ALCMS event logging: four event sources, a server adding timestamp and source, the event log, and the alarm list, history and reports it feeds" />
+    <meta property="article:author" content="Rahul Sharma" />
+    <meta property="article:modified_time" content="2026-12-04" />
+    <meta property="article:section" content="AGL Visual Encyclopedia" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://rahulsharmaagl.in/alcms-event-logging.html" />
-    <meta name="twitter:title" content="ALCMS Event Logging: Equipment Status, Alarms &amp; Remote Monitoring" />
+    <meta name="twitter:title" content="What Does an ALCMS Record? Event Log and Alarms" />
     <meta name="twitter:description" content="What does an ALCMS record? A visual guide to event logging in airfield lighting control: what is logged, how entries are stamped and how the log is used." />
     <meta name="twitter:image" content="https://rahulsharmaagl.in/assets/og-alcms-event-logging.jpg" />
+    <meta name="twitter:image:alt" content="Diagram of ALCMS event logging: four event sources, a server adding timestamp and source, the event log, and the alarm list, history and reports it feeds" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Article",
+  "@type": "TechArticle",
   "@id": "https://rahulsharmaagl.in/alcms-event-logging.html#article",
-  "headline": "ALCMS Event Logging: Equipment Status, Alarms & Remote Monitoring",
+  "headline": "What does an ALCMS record?",
   "description": "What does an ALCMS record? A visual guide to event logging in airfield lighting control: what is logged, how entries are stamped and how the log is used.",
   "url": "https://rahulsharmaagl.in/alcms-event-logging.html",
   "mainEntityOfPage": "https://rahulsharmaagl.in/alcms-event-logging.html",
@@ -38,8 +43,7 @@
     "url": "https://rahulsharmaagl.in/agl-visual-encyclopedia.html"
   },
   "author": {
-    "@type": "Organization",
-    "name": "Precision AGL Academy"
+    "@id": "https://rahulsharmaagl.in/rahul-sharma.html#person"
   },
   "publisher": {
     "@type": "Organization",
@@ -54,7 +58,29 @@
   },
   "breadcrumb": {
     "@id": "https://rahulsharmaagl.in/alcms-event-logging.html#breadcrumb"
-  }
+  },
+  "dateModified": "2026-12-04",
+  "reviewedBy": {
+    "@id": "https://rahulsharmaagl.in/rahul-sharma.html#person"
+  },
+  "citation": [
+    {
+      "@type": "CreativeWork",
+      "name": "ICAO Annex 14, Volume I - Aerodrome Design and Operations, Chapter 8 (electrical systems)."
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "ICAO Doc 9157, Part 5 - Aerodrome Design Manual, Electrical Systems."
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "FAA AC 150/5345-56B - Specification for L-890 Airport Lighting Control and Monitoring System (ALCMS)."
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Project specification and manufacturer manuals - The logged fields, severity levels and retention period depend on the system and the airport&rsquo;s policy."
+    }
+  ]
 }
 </script>
     <script type="application/ld+json">
@@ -145,11 +171,71 @@
         "@type": "Answer",
         "text": "No. The alarm list shows faults that need attention now. The event log is the wider history, which includes alarms but also normal commands and state changes."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the event log record operator actions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Switching a circuit or changing an intensity step by operators and ATC is recorded, with the time and the source, so an investigation can see who commanded what and when."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who can see or change the log?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Named users should have rights to view it, and it should be protected from editing or deletion so it can be trusted in an incident review. Access rights are set in the ALCMS configuration."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the ALCMS event logger?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The part of the ALCMS that records the events into the log. See the event logger component page for its function and testing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which standards cover ALCMS event logging?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FAA AC 150/5345-56B covers the ALCMS and ICAO Doc 9157 Part 5 gives guidance on electrical systems. What is logged, and for how long, is set by the project specification and the airport's policy."
+      }
     }
   ],
   "isPartOf": {
     "@id": "https://rahulsharmaagl.in/alcms-event-logging.html#article"
   }
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://rahulsharmaagl.in/rahul-sharma.html#person",
+  "name": "Rahul Sharma",
+  "url": "https://rahulsharmaagl.in/rahul-sharma.html",
+  "jobTitle": "Airfield Ground Lighting (AGL) Specialist",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Precision AGL Solutions"
+  },
+  "knowsAbout": [
+    "Airfield ground lighting",
+    "ICAO Annex 14",
+    "FAA advisory circulars",
+    "Constant current regulators",
+    "Photometric testing of airfield lights"
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/in/rahulsharmaagl",
+    "https://www.youtube.com/@rahulsharmaagl",
+    "https://www.researchgate.net/profile/Rahul-Sharma-400",
+    "https://independent.academia.edu/CreativeTradingFaridabad",
+    "https://www.instagram.com/aglrahulsharma"
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -244,6 +330,7 @@
   ]
 }
 </script>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -888,6 +975,32 @@
         .dz-hint.hide{opacity:0;}
         @media(max-width:600px){.dz-hint{white-space:normal;text-align:center;width:max-content;max-width:90%;}.dz-tools button.dz-fit{display:none;}}
         /* dz-feature:end */
+    
+        /* ── SEO upgrade 4 Dec 2026: byline, answer box, jump links, tables (reuses site palette) ── */
+        .byline{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:18px;font-size:13px;letter-spacing:.3px;color:var(--grey-dim);}
+        .byline i{color:var(--gold-dim);margin-right:6px;}
+        .byline a,.answer-box .ab-more a,.ac-list a,.ac-p a,table.cfg td a,.fig-note a{color:var(--gold);text-decoration:underline;text-underline-offset:3px;}
+        .answer-box{margin-top:22px;padding:22px 26px;background:rgba(53,208,127,.06);border:1px solid rgba(53,208,127,.28);border-left:4px solid var(--green);border-radius:12px;max-width:900px;}
+        .answer-box .ab-label{font-weight:700;font-size:12px;letter-spacing:2.2px;text-transform:uppercase;color:var(--green);margin-bottom:8px;}
+        .answer-box .ab-a{font-size:17px;line-height:1.7;color:var(--white);margin:0;}
+        .answer-box .ab-a b{color:var(--green);}
+        .answer-box .ab-more{margin-top:12px;font-size:13.5px;line-height:1.6;color:var(--text);}
+        .toc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px;font-size:13px;}
+        .toc .toc-label{font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--grey-dim);margin-right:4px;}
+        .toc a{padding:5px 12px;border:1px solid var(--border);border-radius:100px;color:var(--text);text-decoration:none;background:rgba(255,255,255,.03);transition:var(--transition);}
+        .toc a:hover,.toc a:focus-visible{border-color:var(--gold);color:var(--gold);outline:none;}
+        .shell-section[id],.fact-card[id]{scroll-margin-top:90px;}
+        .shell-section h3{font-family:'Barlow Condensed',sans-serif;font-size:21px;font-weight:700;letter-spacing:1px;color:var(--white);margin:26px 0 8px;}
+        .ac-p{color:var(--text);line-height:1.7;margin:0 0 14px;max-width:880px;}
+        .ac-p b,.ac-list b{color:var(--white);}
+        .ac-list{margin:0 0 14px 22px;max-width:880px;color:var(--text);line-height:1.7;}
+        .ac-list li{margin-bottom:8px;}
+        .cfg-wrap{overflow-x:auto;margin:18px 0 6px;border:1px solid var(--border);border-radius:10px;}
+        table.cfg{width:100%;min-width:680px;border-collapse:collapse;font-size:14.5px;}
+        table.cfg th{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);text-align:left;padding:12px 14px;background:var(--card);}
+        table.cfg td{padding:11px 14px;border-top:1px solid var(--border);vertical-align:top;color:var(--text);line-height:1.5;}
+        table.cfg td:first-child{color:var(--white);font-weight:600;white-space:nowrap;}
+        @media(max-width:600px){.answer-box{padding:18px 18px}.answer-box .ab-a{font-size:16px}}
     </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
 <link rel="icon" type="image/png" href="/favicon.png"/>
@@ -902,19 +1015,19 @@
 </head>
 <body>
 <nav id="navbar">
-<a href="../index.html" class="nav-logo">PRECISION AGL <span>ACADEMY</span></a>
+<a href="/index.html" class="nav-logo">PRECISION AGL <span>ACADEMY</span></a>
 <ul class="nav-links" id="navLinks">
-<li><a href="../index.html#about">About</a></li>
-<li><a href="../knowledge-hub.html" class="active">Knowledge Hub</a></li>
-<li><a href="../component-library.html">Components</a></li>
-<li><a href="../agl-comparisons.html">Comparisons</a></li>
-<li><a href="../standards-companion.html">Standards</a></li>
-<li><a href="../index.html#contact">Contact</a></li>
+<li><a href="/index.html#about">About</a></li>
+<li><a href="/knowledge-hub.html" class="active">Knowledge Hub</a></li>
+<li><a href="/component-library.html">Components</a></li>
+<li><a href="/agl-comparisons.html">Comparisons</a></li>
+<li><a href="/standards-companion.html">Standards</a></li>
+<li><a href="/index.html#contact">Contact</a></li>
 </ul>
-<a href="../index.html#contact" class="nav-cta">Get in Touch</a>
+<a href="/index.html#contact" class="nav-cta">Get in Touch</a>
 <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </nav>
-<div class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="../knowledge-hub.html">Knowledge Hub</a><span>/</span><a href="../agl-visual-encyclopedia.html">AGL Visual Encyclopedia</a><span>/</span><span class="current">ALCMS Event Logging</span></div>
+<div class="breadcrumb"><a href="/index.html">Home</a><span>/</span><a href="/knowledge-hub.html">Knowledge Hub</a><span>/</span><a href="/agl-visual-encyclopedia.html">AGL Visual Encyclopedia</a><span>/</span><span class="current">ALCMS Event Logging</span></div>
 <main>
 <div class="container">
 <div class="section-label">AGL Visual Encyclopedia <span class="entry-tag">ENTRY 25 &middot; AIRFIELD LIGHTING CONTROL &amp; ALCMS</span></div>
@@ -922,6 +1035,14 @@
 <h1>What does an ALCMS <span class="accent">record</span>?</h1>
 <p class="sub">Every command, state change and alarm is stamped with a time and a source, so the system can show what is happening now and prove what happened before.</p>
 </div>
+
+            <p class="byline"><span><i class="fa-solid fa-user-pen"></i>By <a href="/rahul-sharma.html" rel="author">Rahul Sharma</a>, AGL specialist</span><span><i class="fa-solid fa-calendar-check"></i>Reviewed and updated <time datetime="2026-12-04">4 December 2026</time></span><span><i class="fa-solid fa-scale-balanced"></i>Basis: ICAO Doc 9157 Part 5 &middot; FAA AC 150/5345-56B</span></p>
+            <aside class="answer-box" aria-label="Quick answer">
+                <div class="ab-label"><i class="fa-solid fa-bolt"></i> Quick answer</div>
+                <p class="ab-a">An ALCMS records an <b>event log</b>: an automatic, time-stamped record of what happens in the control system. Events come from <b>operators and ATC, CCRs and field controllers, the network and the system itself</b>. The log is the full history behind the live alarm list, used for fault history, audit and incident review, and reports.</p>
+                <p class="ab-more">See the <a href="/component-alcms-event-logger.html">ALCMS event logger component</a>, <a href="/alarm-monitoring.html">alarm monitoring</a> and the <a href="/alcms.html">ALCMS engineering guide</a>.</p>
+            </aside>
+            <div class="toc" role="navigation" aria-label="On this page"><span class="toc-label">Jump to</span><a href="#definition">Definition</a><a href="#sources-of-events">Event sources</a><a href="#alarm-vs-log">Alarm list vs log</a><a href="#checks">Checks</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></div>
 <div class="diagram-card">
 <svg viewBox="0 0 940 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ALCMS event logging. Four event sources, operators and ATC, CCRs and controllers, the network and the system itself, send events to the ALCMS server, which adds a timestamp and source. The entry is stored in the event log with timestamp, source, event type, severity, description, operator and acknowledgement. The log feeds the live alarm list, fault history, audit and incident review, and reports."><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c8d8f0"/></marker></defs><rect x="30" y="30" width="190" height="64" rx="10" fill="#0d1e38" stroke="#FFB400" stroke-width="1.5"/><text x="125.0" y="59.0" text-anchor="middle" fill="#f0f4ff" font-family="Barlow,Arial,sans-serif" font-size="15" font-weight="700">Operators / ATC</text><text x="125.0" y="78.0" text-anchor="middle" fill="#c8d8f0" font-family="Barlow,Arial,sans-serif" font-size="12">commands, intensity</text><path d="M220 62 L330 200" stroke="#FFB400" stroke-width="1.5" fill="none" marker-end="url(#ar)"/><rect x="30" y="118" width="190" height="64" rx="10" fill="#0d1e38" stroke="#E63946" stroke-width="1.5"/><text x="125.0" y="147.0" text-anchor="middle" fill="#f0f4ff" font-family="Barlow,Arial,sans-serif" font-size="15" font-weight="700">CCR / controllers</text><text x="125.0" y="166.0" text-anchor="middle" fill="#c8d8f0" font-family="Barlow,Arial,sans-serif" font-size="12">status, alarms</text><path d="M220 150 L330 200" stroke="#E63946" stroke-width="1.5" fill="none" marker-end="url(#ar)"/><rect x="30" y="206" width="190" height="64" rx="10" fill="#0d1e38" stroke="#00d4ff" stroke-width="1.5"/><text x="125.0" y="235.0" text-anchor="middle" fill="#f0f4ff" font-family="Barlow,Arial,sans-serif" font-size="15" font-weight="700">Network</text><text x="125.0" y="254.0" text-anchor="middle" fill="#c8d8f0" font-family="Barlow,Arial,sans-serif" font-size="12">link up / down</text><path d="M220 238 L330 200" stroke="#00d4ff" stroke-width="1.5" fill="none" marker-end="url(#ar)"/><rect x="30" y="294" width="190" height="64" rx="10" fill="#0d1e38" stroke="#35d07f" stroke-width="1.5"/><text x="125.0" y="323.0" text-anchor="middle" fill="#f0f4ff" font-family="Barlow,Arial,sans-serif" font-size="15" font-weight="700">System</text><text x="125.0" y="342.0" text-anchor="middle" fill="#c8d8f0" font-family="Barlow,Arial,sans-serif" font-size="12">log-in, config</text><path d="M220 326 L330 200" stroke="#35d07f" stroke-width="1.5" fill="none" marker-end="url(#ar)"/><rect x="330" y="150" width="170" height="100" rx="10" fill="#0d1e38" stroke="#FFB400" stroke-width="1.5"/><text x="415.0" y="197.0" text-anchor="middle" fill="#f0f4ff" font-family="Barlow,Arial,sans-serif" font-size="15" font-weight="700">ALCMS server</text><text x="415.0" y="216.0" text-anchor="middle" fill="#c8d8f0" font-family="Barlow,Arial,sans-serif" font-size="12">adds time + source</text><path d="M500 200 L560 200" stroke="#FFB400" stroke-width="2" fill="none" marker-end="url(#ar)"/><rect x="560" y="60" width="170" height="280" rx="10" fill="#0d1e38" stroke="#FFB400" stroke-width="2"/><text x="645" y="90" text-anchor="middle" fill="#FFB400" font-family="Barlow,Arial,sans-serif" font-size="15" font-weight="700">EVENT LOG</text><rect x="578" y="104" width="134" height="26" rx="5" fill="rgba(255,180,0,0.08)" stroke="rgba(255,180,0,0.3)"/><text x="645" y="122" text-anchor="middle" fill="#f0f4ff" font-family="Barlow,Arial,sans-serif" font-size="13">Timestamp</text><rect x="578" y="136" width="134" height="26" rx="5" fill="rgba(255,180,0,0.08)" stroke="rgba(255,180,0,0.3)"/><text x="645" y="154" text-anchor="middle" fill="#f0f4ff" font-family="Barlow,Arial,sans-serif" font-size="13">Source</text><rect x="578" y="168" width="134" height="26" rx="5" fill="rgba(255,180,0,0.08)" stroke="rgba(255,180,0,0.3)"/><text x="645" y="186" text-anchor="middle" fill="#f0f4ff" font-family="Barlow,Arial,sans-serif" font-size="13">Event type</text><rect x="578" y="200" width="134" height="26" rx="5" fill="rgba(255,180,0,0.08)" stroke="rgba(255,180,0,0.3)"/><text x="645" y="218" text-anchor="middle" fill="#f0f4ff" font-family="Barlow,Arial,sans-serif" font-size="13">Severity</text><rect x="578" y="232" width="134" height="26" rx="5" fill="rgba(255,180,0,0.08)" stroke="rgba(255,180,0,0.3)"/><text x="645" y="250" text-anchor="middle" fill="#f0f4ff" font-family="Barlow,Arial,sans-serif" font-size="13">Description</text><rect x="578" y="264" width="134" height="26" rx="5" fill="rgba(255,180,0,0.08)" stroke="rgba(255,180,0,0.3)"/><text x="645" y="282" text-anchor="middle" fill="#f0f4ff" font-family="Barlow,Arial,sans-serif" font-size="13">Operator</text><rect x="578" y="296" width="134" height="26" rx="5" fill="rgba(255,180,0,0.08)" stroke="rgba(255,180,0,0.3)"/><text x="645" y="314" text-anchor="middle" fill="#f0f4ff" font-family="Barlow,Arial,sans-serif" font-size="13">Ack / clear</text><rect x="770" y="30" width="150" height="64" rx="10" fill="#0d1e38" stroke="#E63946" stroke-width="1.5"/><text x="845.0" y="59.0" text-anchor="middle" fill="#f0f4ff" font-family="Barlow,Arial,sans-serif" font-size="15" font-weight="700">Live alarm list</text><text x="845.0" y="78.0" text-anchor="middle" fill="#c8d8f0" font-family="Barlow,Arial,sans-serif" font-size="12">act now</text><path d="M730 200 L770 62" stroke="#E63946" stroke-width="1.5" fill="none" marker-end="url(#ar)"/><rect x="770" y="118" width="150" height="64" rx="10" fill="#0d1e38" stroke="#00d4ff" stroke-width="1.5"/><text x="845.0" y="147.0" text-anchor="middle" fill="#f0f4ff" font-family="Barlow,Arial,sans-serif" font-size="15" font-weight="700">Fault history</text><text x="845.0" y="166.0" text-anchor="middle" fill="#c8d8f0" font-family="Barlow,Arial,sans-serif" font-size="12">find patterns</text><path d="M730 200 L770 150" stroke="#00d4ff" stroke-width="1.5" fill="none" marker-end="url(#ar)"/><rect x="770" y="206" width="150" height="64" rx="10" fill="#0d1e38" stroke="#FFB400" stroke-width="1.5"/><text x="845.0" y="235.0" text-anchor="middle" fill="#f0f4ff" font-family="Barlow,Arial,sans-serif" font-size="15" font-weight="700">Audit / incident</text><text x="845.0" y="254.0" text-anchor="middle" fill="#c8d8f0" font-family="Barlow,Arial,sans-serif" font-size="12">who did what</text><path d="M730 200 L770 238" stroke="#FFB400" stroke-width="1.5" fill="none" marker-end="url(#ar)"/><rect x="770" y="294" width="150" height="64" rx="10" fill="#0d1e38" stroke="#35d07f" stroke-width="1.5"/><text x="845.0" y="323.0" text-anchor="middle" fill="#f0f4ff" font-family="Barlow,Arial,sans-serif" font-size="15" font-weight="700">Reports</text><text x="845.0" y="342.0" text-anchor="middle" fill="#c8d8f0" font-family="Barlow,Arial,sans-serif" font-size="12">availability</text><path d="M730 200 L770 326" stroke="#35d07f" stroke-width="1.5" fill="none" marker-end="url(#ar)"/><text x="125" y="388" text-anchor="middle" fill="#c8d8f0" font-family="Barlow,Arial,sans-serif" font-size="12" letter-spacing="2">EVENT SOURCES</text><text x="645" y="388" text-anchor="middle" fill="#c8d8f0" font-family="Barlow,Arial,sans-serif" font-size="12" letter-spacing="2">STORED RECORD</text><text x="845" y="388" text-anchor="middle" fill="#c8d8f0" font-family="Barlow,Arial,sans-serif" font-size="12" letter-spacing="2">USES</text></svg>
 <button type="button" class="dz-btn dz-open"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> View full diagram</button>
@@ -932,7 +1053,7 @@
 <div class="legend"><span class="dot green"></span>system</div>
 </div>
 </div>
-<div class="fact-card">
+<div class="fact-card" id="definition">
 <div class="label">The Fact <span class="badge"><i class="fa-solid fa-clipboard-list"></i> Event logging</span></div>
                 <h2>ALCMS Event Logging: Definition and Key Facts</h2>
 <p><b>ALCMS event logging</b> is the automatic recording of what happens in the control system. Events come from <b>operators and ATC</b> (switching a circuit, changing an intensity step), from <b>CCRs and field controllers</b> (status changes and alarms), from the <b>network</b> (a link lost or restored) and from the <b>system itself</b> (log-ins, configuration changes). The server adds a <b>timestamp</b> and a <b>source</b> and stores each entry in the <b>event log</b>.</p>
@@ -949,22 +1070,99 @@
 </div>
 <div class="note"><span class="icon"><i class="fa-solid fa-circle-info"></i></span>Awareness schematic only. The fields logged, retention period, backup and access rules come from the system design, the manufacturer and the airport or regulator requirements.</div>
 </div>
-<div class="entry-nav">
-                <a href="emergency-control.html"><i class="fa-solid fa-arrow-left"></i> Entry 24 &middot; Emergency control</a>
-                <a href="time-synchronization-ntp-gps.html">Entry 26 &middot; Time synchronization (NTP/GPS) <i class="fa-solid fa-arrow-right"></i></a>
+
+            <div class="shell-section" id="sources-of-events">
+                <div class="section-tag">Event sources</div>
+                <h2>What Gets Logged, and Where It Comes From</h2>
+<p class="ac-p">The server adds a timestamp and a source to every entry and stores it in the event log.</p><div class="cfg-wrap"><table class="cfg"><thead><tr><th>Source</th><th>Examples</th></tr></thead><tbody><tr><td>Operators and ATC</td><td>Switching a circuit, changing an intensity step</td></tr><tr><td>CCRs and field controllers</td><td>Status changes and alarms</td></tr><tr><td>The network</td><td>A link lost or restored</td></tr><tr><td>The system itself</td><td>Log-ins and configuration changes</td></tr></tbody></table></div><p class="fig-note">A typical entry holds the timestamp, source, event type, severity, description, operator and acknowledgement.</p>
+            </div>
+
+            <div class="shell-section" id="alarm-vs-log">
+                <div class="section-tag">Alarm list vs log</div>
+                <h2>The Alarm List and the Event Log Are Not the Same Thing</h2>
+<div class="cfg-wrap"><table class="cfg"><thead><tr><th></th><th>Alarm list</th><th>Event log</th></tr></thead><tbody><tr><td>Shows</td><td>Faults that need action now</td><td>The full history, including normal events</td></tr><tr><td>Used by</td><td>Operators, in real time</td><td>Engineers, investigators and managers</td></tr><tr><td>Used for</td><td>Responding to what is wrong today</td><td>Repeated or intermittent faults; who commanded what and when; availability and response-time reports</td></tr></tbody></table></div>
+            </div>
+
+            <div class="shell-section" id="checks">
+                <div class="section-tag">Checks</div>
+                <h2>Making the Log Trustworthy</h2>
+<p class="ac-p">A log is only useful if it can be believed. These are common points to check.</p><ul class="ac-list"><li><b>One clock.</b> Clocks must be synchronized, so events from different equipment line up. See <a href="/time-synchronization-ntp-gps.html">NTP/GPS time synchronization</a>.</li><li><b>Protected.</b> The log should be protected from editing or deletion.</li><li><b>Complete.</b> Prove that a switching action, a status change, a fault and a link loss each appear, with the right source.</li><li><b>Retention.</b> Confirm how long entries are kept, as set by the airport&rsquo;s policy and the specification.</li></ul>
+            </div>
+
+            <div class="entry-nav">
+                <a href="/emergency-control.html"><i class="fa-solid fa-arrow-left"></i> Entry 24 &middot; Emergency control</a>
+                <a href="/time-synchronization-ntp-gps.html">Entry 26 &middot; Time synchronization (NTP/GPS) <i class="fa-solid fa-arrow-right"></i></a>
             </div>
 <div class="shell-section" id="faq">
 <div class="section-tag">FAQ</div>
 <h2>Frequently Asked Questions</h2>
 <div class="faq-list">
-<details class="faq-item"><summary><span class="faq-num">Q1</span><span class="faq-q">What is an ALCMS event log?</span><i class="fa-solid fa-chevron-down chev"></i></summary><div class="faq-a"><p>A time-ordered record of what happened in the control system: operator commands, circuit and intensity changes, alarms, equipment status changes, communication faults and system actions such as log-ins or configuration changes. Each entry carries a timestamp, a source and a description.</p></div></details>
-<details class="faq-item"><summary><span class="faq-num">Q2</span><span class="faq-q">What should a log entry contain?</span><i class="fa-solid fa-chevron-down chev"></i></summary><div class="faq-a"><p>At minimum a timestamp, the source (circuit, CCR, controller or user), the event type, a severity and a description. Many systems also record the operator, the previous and new value, and whether and by whom an alarm was acknowledged.</p></div></details>
-<details class="faq-item"><summary><span class="faq-num">Q3</span><span class="faq-q">Why do clocks matter for event logs?</span><i class="fa-solid fa-chevron-down chev"></i></summary><div class="faq-a"><p>Events from many controllers and servers are only comparable if they share one time source. Unsynchronised clocks make it hard to put events in the right order when investigating an incident, so systems normally synchronise to a common time reference.</p></div></details>
-<details class="faq-item"><summary><span class="faq-num">Q4</span><span class="faq-q">How is the event log used?</span><i class="fa-solid fa-chevron-down chev"></i></summary><div class="faq-a"><p>Operators use the live alarm and event list. Engineers use history to find repeated or intermittent faults and plan maintenance. After an incident, the log helps show who commanded what and when. Managers use it for availability and response-time reporting.</p></div></details>
-<details class="faq-item"><summary><span class="faq-num">Q5</span><span class="faq-q">How long should logs be kept?</span><i class="fa-solid fa-chevron-down chev"></i></summary><div class="faq-a"><p>That is set by the airport, the regulator and the project specification, not by this page. Retention, backup and protection against editing or deletion should be defined at design stage and checked in service.</p></div></details>
-<details class="faq-item"><summary><span class="faq-num">Q6</span><span class="faq-q">Is the log the same as the alarm list?</span><i class="fa-solid fa-chevron-down chev"></i></summary><div class="faq-a"><p>No. The alarm list shows faults that need attention now. The event log is the wider history, which includes alarms but also normal commands and state changes.</p></div></details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q1</span><span class="faq-q">What is an ALCMS event log?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>A time-ordered record of what happened in the control system: operator commands, circuit and intensity changes, alarms, equipment status changes, communication faults and system actions such as log-ins or configuration changes. Each entry carries a timestamp, a source and a description.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q2</span><span class="faq-q">What should a log entry contain?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>At minimum a timestamp, the source (circuit, CCR, controller or user), the event type, a severity and a description. Many systems also record the operator, the previous and new value, and whether and by whom an alarm was acknowledged.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q3</span><span class="faq-q">Why do clocks matter for event logs?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>Events from many controllers and servers are only comparable if they share one time source. Unsynchronised clocks make it hard to put events in the right order when investigating an incident, so systems normally synchronise to a common time reference.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q4</span><span class="faq-q">How is the event log used?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>Operators use the live alarm and event list. Engineers use history to find repeated or intermittent faults and plan maintenance. After an incident, the log helps show who commanded what and when. Managers use it for availability and response-time reporting.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q5</span><span class="faq-q">How long should logs be kept?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>That is set by the airport, the regulator and the project specification, not by this page. Retention, backup and protection against editing or deletion should be defined at design stage and checked in service.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q6</span><span class="faq-q">Is the log the same as the alarm list?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>No. The alarm list shows faults that need attention now. The event log is the wider history, which includes alarms but also normal commands and state changes.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q7</span><span class="faq-q">Does the event log record operator actions?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>Yes. Switching a circuit or changing an intensity step by operators and ATC is recorded, with the time and the source, so an investigation can see who commanded what and when.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q8</span><span class="faq-q">Who can see or change the log?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>Named users should have rights to view it, and it should be protected from editing or deletion so it can be trusted in an incident review. Access rights are set in the ALCMS configuration.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q9</span><span class="faq-q">What is the ALCMS event logger?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>The part of the ALCMS that records the events into the log. See the event logger component page for its function and testing.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q10</span><span class="faq-q">Which standards cover ALCMS event logging?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>FAA AC 150/5345-56B covers the ALCMS and ICAO Doc 9157 Part 5 gives guidance on electrical systems. What is logged, and for how long, is set by the project specification and the airport's policy.</p></div>
+                </details>
+                </div>
 </div>
-</div>
+
+
+            <div class="shell-section" id="go-deeper">
+                <div class="section-tag">Go Deeper</div>
+                <h2>Related ALCMS and Equipment Guides</h2>
+                <div class="related-grid">
+<a class="related-card" href="/alcms.html"><div class="rc-tag">Engineering Guide</div><div class="hl5">ALCMS: Architecture, Design &amp; Maintenance</div></a>
+<a class="related-card" href="/component-alcms-event-logger.html"><div class="rc-tag">Component</div><div class="hl5">ALCMS Event Logger</div></a>
+<a class="related-card" href="/alarm-monitoring.html"><div class="rc-tag">Monitoring</div><div class="hl5">Alarm Monitoring</div></a>
+<a class="related-card" href="/ccr-alarm-system.html"><div class="rc-tag">Monitoring</div><div class="hl5">CCR Alarm System</div></a>
+<a class="related-card" href="/stop-bar-monitoring.html"><div class="rc-tag">Monitoring</div><div class="hl5">Stop-Bar Monitoring</div></a>
+<a class="related-card" href="/alcms-server-and-database.html"><div class="rc-tag">Architecture</div><div class="hl5">ALCMS Server and Database</div></a>
+<a class="related-card" href="/time-synchronization-ntp-gps.html"><div class="rc-tag">Time</div><div class="hl5">Time Synchronization (NTP/GPS)</div></a>
+<a class="related-card" href="/alcms-failure-flow.html"><div class="rc-tag">Failure</div><div class="hl5">ALCMS Failure Flow</div></a>
+<a class="related-card" href="/alcms-troubleshooting.html"><div class="rc-tag">Troubleshooting</div><div class="hl5">ALCMS Troubleshooting</div></a>
+                </div>
+            </div>
+
+            <div class="shell-section" id="sources">
+                <div class="section-tag">Sources</div>
+                <h2>Standards and Sources</h2>
+                <ul class="ac-list"><li><b>ICAO Annex 14, Volume I</b> &ndash; Aerodrome Design and Operations, Chapter 8 (electrical systems).</li><li><b>ICAO Doc 9157, Part 5</b> &ndash; Aerodrome Design Manual, Electrical Systems.</li><li><b>FAA AC 150/5345-56B</b> &ndash; Specification for L-890 Airport Lighting Control and Monitoring System (ALCMS).</li><li><b>Project specification and manufacturer manuals</b> &ndash; The logged fields, severity levels and retention period depend on the system and the airport&rsquo;s policy.</li></ul>
+                <p class="fig-note">Document titles checked on 4 December 2026. Confirm the current editions before citing, and use the clauses your regulator applies. Terms are in the <a href="/glossary.html">AGL glossary</a>.</p>
+            </div>
 
 <div class="shell-section cta-wrap">
             <div class="academy-cta">
@@ -983,8 +1181,8 @@
                 </div>
                 <p>Learn how each light, sign and circuit works as part of a complete airport lighting system, not just as an isolated diagram.</p>
                 <div class="academy-cta-actions">
-                    <a href="../academy.html" class="academy-btn academy-btn-primary"><i class="fa-solid fa-book-open"></i> Explore AGL Courses</a>
-                    <a href="../index.html#contact" class="academy-btn academy-btn-outline"><i class="fa-solid fa-arrow-right"></i> Start Your AGL Learning Journey</a>
+                    <a href="/academy.html" class="academy-btn academy-btn-primary"><i class="fa-solid fa-book-open"></i> Explore AGL Courses</a>
+                    <a href="/index.html#contact" class="academy-btn academy-btn-outline"><i class="fa-solid fa-arrow-right"></i> Start Your AGL Learning Journey</a>
                 </div>
                 <div class="academy-cta-tagline">See. Understand. Apply. Engineer.</div>
             </div>
@@ -994,19 +1192,19 @@
 <div class="section-tag">Related Entries</div>
 <h2>Continue Exploring</h2>
 <div class="related-grid">
-<a class="related-card" href="alarm-monitoring.html"><div class="rc-tag">Monitoring</div><div class="hl5">Alarm Monitoring</div></a>
-<a class="related-card" href="alcms-overview.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Overview</div></a>
-<a class="related-card" href="alcms-failure-flow.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Failure Flow</div></a>
-<a class="related-card" href="alcms-troubleshooting-flow.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Troubleshooting Flow</div></a>
-<a class="related-card" href="obstruction-light-monitoring.html"><div class="rc-tag">Obstacle Lighting</div><div class="hl5">Obstruction-Light Monitoring</div></a>
-<a class="related-card" href="stop-bar-monitoring.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">Stop-Bar Monitoring</div></a>
-<a class="related-card" href="alcms-server-and-database.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Server and Database</div></a>
-<a class="related-card" href="alcms-communication-architecture.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Communication Architecture</div></a>
-<a class="related-card" href="alcms-troubleshooting.html"><div class="rc-tag">Failure &amp; Troubleshooting</div><div class="hl5">ALCMS Troubleshooting</div></a>
-<a class="related-card" href="alcms-to-ccr.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS-to-CCR</div></a>
-<a class="related-card" href="alcms-interface.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Interface</div></a>
-<a class="related-card" href="ccr-alarm-system.html"><div class="rc-tag">CCR &amp; Power</div><div class="hl5">CCR Alarm System</div></a>
-<a class="related-card" href="../agl-visual-encyclopedia.html"><div class="rc-tag">Full Index</div><div class="hl5">AGL Visual Encyclopedia</div></a>
+<a class="related-card" href="/alarm-monitoring.html"><div class="rc-tag">Monitoring</div><div class="hl5">Alarm Monitoring</div></a>
+<a class="related-card" href="/alcms-overview.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Overview</div></a>
+<a class="related-card" href="/alcms-failure-flow.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Failure Flow</div></a>
+<a class="related-card" href="/alcms-troubleshooting-flow.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Troubleshooting Flow</div></a>
+<a class="related-card" href="/obstruction-light-monitoring.html"><div class="rc-tag">Obstacle Lighting</div><div class="hl5">Obstruction-Light Monitoring</div></a>
+<a class="related-card" href="/stop-bar-monitoring.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">Stop-Bar Monitoring</div></a>
+<a class="related-card" href="/alcms-server-and-database.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Server and Database</div></a>
+<a class="related-card" href="/alcms-communication-architecture.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Communication Architecture</div></a>
+<a class="related-card" href="/alcms-troubleshooting.html"><div class="rc-tag">Failure &amp; Troubleshooting</div><div class="hl5">ALCMS Troubleshooting</div></a>
+<a class="related-card" href="/alcms-to-ccr.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS-to-CCR</div></a>
+<a class="related-card" href="/alcms-interface.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Interface</div></a>
+<a class="related-card" href="/ccr-alarm-system.html"><div class="rc-tag">CCR &amp; Power</div><div class="hl5">CCR Alarm System</div></a>
+<a class="related-card" href="/agl-visual-encyclopedia.html"><div class="rc-tag">Full Index</div><div class="hl5">AGL Visual Encyclopedia</div></a>
 </div>
 </div>
 </div>
@@ -1015,11 +1213,11 @@
 <footer>
         <p>© 2026 <strong>Precision AGL Academy</strong> · All rights reserved</p>
         <div class="footer-links">
-            <a href="../index.html#about">About</a>
-            <a href="../component-library.html">Components</a>
-            <a href="../agl-comparisons.html">Comparisons</a>
-            <a href="../standards-companion.html">Standards</a>
-            <a href="../index.html#contact">Contact</a>
+            <a href="/index.html#about">About</a>
+            <a href="/component-library.html">Components</a>
+            <a href="/agl-comparisons.html">Comparisons</a>
+            <a href="/standards-companion.html">Standards</a>
+            <a href="/index.html#contact">Contact</a>
         </div>
     </footer>
 
@@ -1382,5 +1580,14 @@
 </script>
 <!-- motion-feature:end -->
 
+    <script>
+        /* push CTA clicks to the GTM dataLayer so enquiries can be traced to pages */
+        document.addEventListener('click', function (e) {
+            var a = e.target.closest ? e.target.closest('a.academy-btn, a.nav-cta') : null;
+            if (!a) return;
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({ event: 'cta_click', cta_text: a.textContent.trim(), cta_url: a.getAttribute('href'), cta_location: a.closest('.academy-cta') ? 'academy_cta_block' : 'nav', page_path: location.pathname });
+        });
+    </script>
 </body>
 </html>

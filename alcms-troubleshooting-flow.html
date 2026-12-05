@@ -3,35 +3,40 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ALCMS Troubleshooting Flow: Fault Diagnosis &amp; Checks</title>
+    <title>How to Trace an ALCMS Problem: Layer-by-Layer Flow</title>
     <meta name="description" content="How is an ALCMS control problem traced? A visual troubleshooting flow: check communication, the CCR selector, the CCR and then the circuit, telling ATC first." />
-    <meta name="author" content="Precision AGL Academy" />
-    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Rahul Sharma" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="https://rahulsharmaagl.in/alcms-troubleshooting-flow.html" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://rahulsharmaagl.in/alcms-troubleshooting-flow.html" />
-    <meta property="og:title" content="ALCMS Troubleshooting Flow: Fault Diagnosis &amp; Checks" />
+    <meta property="og:title" content="How to Trace an ALCMS Problem: Layer-by-Layer Flow" />
     <meta property="og:description" content="How is an ALCMS control problem traced? A visual troubleshooting flow: check communication, the CCR selector, the CCR and then the circuit, telling ATC first." />
     <meta property="og:site_name" content="Precision AGL Academy" />
-    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:image" content="https://rahulsharmaagl.in/assets/og-alcms-troubleshooting-flow.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Troubleshooting flow for an ALCMS problem: four checks in order, each leading to an outcome, with ATC told first" />
+    <meta property="article:author" content="Rahul Sharma" />
+    <meta property="article:modified_time" content="2026-12-04" />
+    <meta property="article:section" content="AGL Visual Encyclopedia" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://rahulsharmaagl.in/alcms-troubleshooting-flow.html" />
-    <meta name="twitter:title" content="ALCMS Troubleshooting Flow: Fault Diagnosis &amp; Checks" />
+    <meta name="twitter:title" content="How to Trace an ALCMS Problem: Layer-by-Layer Flow" />
     <meta name="twitter:description" content="How is an ALCMS control problem traced? A visual troubleshooting flow: check communication, the CCR selector, the CCR and then the circuit, telling ATC first." />
     <meta name="twitter:image" content="https://rahulsharmaagl.in/assets/og-alcms-troubleshooting-flow.jpg" />
+    <meta name="twitter:image:alt" content="Troubleshooting flow for an ALCMS problem: four checks in order, each leading to an outcome, with ATC told first" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Article",
+  "@type": "TechArticle",
   "@id": "https://rahulsharmaagl.in/alcms-troubleshooting-flow.html#article",
-  "headline": "ALCMS Troubleshooting Flow: Fault Diagnosis & Checks",
+  "headline": "How do you trace an ALCMS problem layer by layer?",
   "description": "How is an ALCMS control problem traced? A visual troubleshooting flow: check communication, the CCR selector, the CCR and then the circuit, telling ATC first.",
   "url": "https://rahulsharmaagl.in/alcms-troubleshooting-flow.html",
   "mainEntityOfPage": "https://rahulsharmaagl.in/alcms-troubleshooting-flow.html",
@@ -42,8 +47,7 @@
     "url": "https://rahulsharmaagl.in/agl-visual-encyclopedia.html"
   },
   "author": {
-    "@type": "Organization",
-    "name": "Precision AGL Academy"
+    "@id": "https://rahulsharmaagl.in/rahul-sharma.html#person"
   },
   "publisher": {
     "@type": "Organization",
@@ -58,7 +62,29 @@
   },
   "breadcrumb": {
     "@id": "https://rahulsharmaagl.in/alcms-troubleshooting-flow.html#breadcrumb"
-  }
+  },
+  "dateModified": "2026-12-04",
+  "reviewedBy": {
+    "@id": "https://rahulsharmaagl.in/rahul-sharma.html#person"
+  },
+  "citation": [
+    {
+      "@type": "CreativeWork",
+      "name": "ICAO Annex 14, Volume I - Aerodrome Design and Operations, Chapter 8 (electrical systems)."
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "ICAO Doc 9157, Part 5 - Aerodrome Design Manual, Electrical Systems."
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "FAA AC 150/5345-56B - Specification for L-890 Airport Lighting Control and Monitoring System (ALCMS)."
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Manufacturer manuals and project documents - Alarm codes and the exact checks come from these."
+    }
+  ]
 }
 </script>
     <script type="application/ld+json">
@@ -150,11 +176,63 @@
         "@type": "Answer",
         "text": "Only after the fault is repaired and tested, the selector is back in Remote, and the status is confirmed at the equipment and on the screen. ATC is then told that remote control is restored."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "What is an open-circuit trip?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A protective shutdown of the CCR when its series circuit is broken. The break is in the field circuit, not in the regulator, so the field circuit is checked after the trip."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which page should I use: the flow, the symptom page or the failure flow?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use this flow to work through the checks in order. Use the symptom page to start from what the operator sees, and the failure flow to see what the system does when something fails."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do I go after finding the failed layer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "To the matching page: CCR troubleshooting or CCR fault indication for the CCR, series circuit troubleshooting for the circuit, and fixture troubleshooting for the fixtures."
+      }
     }
   ],
   "isPartOf": {
     "@id": "https://rahulsharmaagl.in/alcms-troubleshooting-flow.html#article"
   }
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://rahulsharmaagl.in/rahul-sharma.html#person",
+  "name": "Rahul Sharma",
+  "url": "https://rahulsharmaagl.in/rahul-sharma.html",
+  "jobTitle": "Airfield Ground Lighting (AGL) Specialist",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Precision AGL Solutions"
+  },
+  "knowsAbout": [
+    "Airfield ground lighting",
+    "ICAO Annex 14",
+    "FAA advisory circulars",
+    "Constant current regulators",
+    "Photometric testing of airfield lights"
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/in/rahulsharmaagl",
+    "https://www.youtube.com/@rahulsharmaagl",
+    "https://www.researchgate.net/profile/Rahul-Sharma-400",
+    "https://independent.academia.edu/CreativeTradingFaridabad",
+    "https://www.instagram.com/aglrahulsharma"
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -249,6 +327,7 @@
   ]
 }
 </script>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -893,6 +972,32 @@
         .dz-hint.hide{opacity:0;}
         @media(max-width:600px){.dz-hint{white-space:normal;text-align:center;width:max-content;max-width:90%;}.dz-tools button.dz-fit{display:none;}}
         /* dz-feature:end */
+    
+        /* ── SEO upgrade 4 Dec 2026: byline, answer box, jump links, tables (reuses site palette) ── */
+        .byline{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:18px;font-size:13px;letter-spacing:.3px;color:var(--grey-dim);}
+        .byline i{color:var(--gold-dim);margin-right:6px;}
+        .byline a,.answer-box .ab-more a,.ac-list a,.ac-p a,table.cfg td a,.fig-note a{color:var(--gold);text-decoration:underline;text-underline-offset:3px;}
+        .answer-box{margin-top:22px;padding:22px 26px;background:rgba(53,208,127,.06);border:1px solid rgba(53,208,127,.28);border-left:4px solid var(--green);border-radius:12px;max-width:900px;}
+        .answer-box .ab-label{font-weight:700;font-size:12px;letter-spacing:2.2px;text-transform:uppercase;color:var(--green);margin-bottom:8px;}
+        .answer-box .ab-a{font-size:17px;line-height:1.7;color:var(--white);margin:0;}
+        .answer-box .ab-a b{color:var(--green);}
+        .answer-box .ab-more{margin-top:12px;font-size:13.5px;line-height:1.6;color:var(--text);}
+        .toc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px;font-size:13px;}
+        .toc .toc-label{font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--grey-dim);margin-right:4px;}
+        .toc a{padding:5px 12px;border:1px solid var(--border);border-radius:100px;color:var(--text);text-decoration:none;background:rgba(255,255,255,.03);transition:var(--transition);}
+        .toc a:hover,.toc a:focus-visible{border-color:var(--gold);color:var(--gold);outline:none;}
+        .shell-section[id],.fact-card[id]{scroll-margin-top:90px;}
+        .shell-section h3{font-family:'Barlow Condensed',sans-serif;font-size:21px;font-weight:700;letter-spacing:1px;color:var(--white);margin:26px 0 8px;}
+        .ac-p{color:var(--text);line-height:1.7;margin:0 0 14px;max-width:880px;}
+        .ac-p b,.ac-list b{color:var(--white);}
+        .ac-list{margin:0 0 14px 22px;max-width:880px;color:var(--text);line-height:1.7;}
+        .ac-list li{margin-bottom:8px;}
+        .cfg-wrap{overflow-x:auto;margin:18px 0 6px;border:1px solid var(--border);border-radius:10px;}
+        table.cfg{width:100%;min-width:680px;border-collapse:collapse;font-size:14.5px;}
+        table.cfg th{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);text-align:left;padding:12px 14px;background:var(--card);}
+        table.cfg td{padding:11px 14px;border-top:1px solid var(--border);vertical-align:top;color:var(--text);line-height:1.5;}
+        table.cfg td:first-child{color:var(--white);font-weight:600;white-space:nowrap;}
+        @media(max-width:600px){.answer-box{padding:18px 18px}.answer-box .ab-a{font-size:16px}}
     </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
 <link rel="icon" type="image/png" href="/favicon.png"/>
@@ -907,26 +1012,34 @@
 </head>
 <body>
 <nav id="navbar">
-<a href="../index.html" class="nav-logo">PRECISION AGL <span>ACADEMY</span></a>
+<a href="/index.html" class="nav-logo">PRECISION AGL <span>ACADEMY</span></a>
 <ul class="nav-links" id="navLinks">
-<li><a href="../index.html#about">About</a></li>
-<li><a href="../knowledge-hub.html" class="active">Knowledge Hub</a></li>
-<li><a href="../component-library.html">Components</a></li>
-<li><a href="../agl-comparisons.html">Comparisons</a></li>
-<li><a href="../standards-companion.html">Standards</a></li>
-<li><a href="../index.html#contact">Contact</a></li>
+<li><a href="/index.html#about">About</a></li>
+<li><a href="/knowledge-hub.html" class="active">Knowledge Hub</a></li>
+<li><a href="/component-library.html">Components</a></li>
+<li><a href="/agl-comparisons.html">Comparisons</a></li>
+<li><a href="/standards-companion.html">Standards</a></li>
+<li><a href="/index.html#contact">Contact</a></li>
 </ul>
-<a href="../index.html#contact" class="nav-cta">Get in Touch</a>
+<a href="/index.html#contact" class="nav-cta">Get in Touch</a>
 <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </nav>
-<div class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="../knowledge-hub.html">Knowledge Hub</a><span>/</span><a href="../agl-visual-encyclopedia.html">AGL Visual Encyclopedia</a><span>/</span><span class="current">ALCMS Troubleshooting Flow</span></div>
+<div class="breadcrumb"><a href="/index.html">Home</a><span>/</span><a href="/knowledge-hub.html">Knowledge Hub</a><span>/</span><a href="/agl-visual-encyclopedia.html">AGL Visual Encyclopedia</a><span>/</span><span class="current">ALCMS Troubleshooting Flow</span></div>
 <main>
 <div class="container">
 <div class="section-label">AGL Visual Encyclopedia <span class="entry-tag">ENTRY 34 &middot; AIRFIELD LIGHTING CONTROL &amp; ALCMS</span></div>
 <div class="heading-group">
-<h1>How do you troubleshoot an <span class="accent">ALCMS problem</span>?</h1>
+<h1>How do you trace an <span class="accent">ALCMS problem</span> layer by layer?</h1>
 <p class="sub">Work through the layers in order: communication, CCR selector, CCR, then circuit, telling ATC first and confirming status at the equipment.</p>
 </div>
+
+            <p class="byline"><span><i class="fa-solid fa-user-pen"></i>By <a href="/rahul-sharma.html" rel="author">Rahul Sharma</a>, AGL specialist</span><span><i class="fa-solid fa-calendar-check"></i>Reviewed and updated <time datetime="2026-12-04">4 December 2026</time></span><span><i class="fa-solid fa-scale-balanced"></i>Basis: ICAO Doc 9157 Part 5 &middot; FAA AC 150/5345-56B</span></p>
+            <aside class="answer-box" aria-label="Quick answer">
+                <div class="ab-label"><i class="fa-solid fa-bolt"></i> Quick answer</div>
+                <p class="ab-a">An ALCMS troubleshooting flow traces a control problem <b>layer by layer, simplest cause first</b>: a communication alarm or stale status, then the CCR selector, then the CCR alarm and output current, then the circuit and fixtures. Tell ATC first, check status at the CCR or in the field, and restore remote control only after repair, test and confirmation.</p>
+                <p class="ab-more">Starting from what the operator sees? Use <a href="/alcms-troubleshooting.html">troubleshooting from the symptom</a>. For what the system does when something fails, see the <a href="/alcms-failure-flow.html">failure flow</a>.</p>
+            </aside>
+            <div class="toc" role="navigation" aria-label="On this page"><span class="toc-label">Jump to</span><a href="#definition">Definition</a><a href="#four-checks">Four checks</a><a href="#every-step">Every step</a><a href="#which-page">Which page</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></div>
 <div class="diagram-card">
 <svg viewBox="0 0 940 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Troubleshooting flow for an ALCMS problem. Four checks run down the left, each leading right to an outcome if yes: a communication alarm points to the server, network or field controller; a selector in Local or Off is not a fault and ATC is told; a CCR fault or no output current means a CCR fault or an open-circuit trip, so alarm, isolate and repair, and check the field circuit if the trip was open circuit; normal CCR output with wrong lights points to the circuit or fixtures. Always tell ATC first, use authorised engineers and confirm status before returning to remote."><defs><marker id="arD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FFB400"/></marker><marker id="arG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#35d07f"/></marker></defs><text x="30" y="34" fill="var(--gold-dim)" font-family="'Barlow Condensed', sans-serif" font-size="16" letter-spacing="2.5" text-anchor="start" font-weight="700">ALCMS TROUBLESHOOTING FLOW &middot; WORK THROUGH THE LAYERS</text><rect x="40" y="60" width="300" height="60" rx="10" fill="#0a1226" stroke="#7f93c4" stroke-width="2.5"/><text x="190" y="87" fill="var(--white)" font-family="'Barlow Condensed', sans-serif" font-size="13" letter-spacing="1" text-anchor="middle" font-weight="800">1  COMMS ALARM OR STALE STATUS?</text><text x="190" y="106" fill="var(--grey-dim)" font-family="'Barlow Condensed', sans-serif" font-size="11" letter-spacing="0.4" text-anchor="middle" font-weight="600">Screen shows link lost</text><path d="M340 90 H394" stroke="#FFB400" stroke-width="3" fill="none" marker-end="url(#arD)"/><text x="367" y="82" fill="#FFB400" font-family="'Barlow Condensed', sans-serif" font-size="9" letter-spacing="1.2" text-anchor="middle" font-weight="800">YES</text><rect x="398" y="60" width="360" height="60" rx="10" fill="#101c3a" stroke="#00d4ff" stroke-width="2"/><text x="414" y="86" fill="var(--white)" font-family="'Barlow Condensed', sans-serif" font-size="12.5" letter-spacing="1" text-anchor="start" font-weight="800">CHECK SERVER, NETWORK, CONTROLLER</text><text x="414" y="105" fill="var(--grey-dim)" font-family="'Barlow Condensed', sans-serif" font-size="11" letter-spacing="0.4" text-anchor="start" font-weight="600">Find the layer that lost contact</text><rect x="780" y="74" width="130" height="32" rx="6" fill="#0b1630" stroke="#00d4ff" stroke-width="1.8"/><circle cx="796" cy="90" r="4.5" fill="#00d4ff"/><text x="806" y="94" fill="var(--white)" font-family="'Barlow Condensed', sans-serif" font-size="10" letter-spacing="0.8" text-anchor="start" font-weight="700">NETWORK</text><path d="M190 120 V138" stroke="#35d07f" stroke-width="3" fill="none" marker-end="url(#arG)"/><text x="206" y="134" fill="#35d07f" font-family="'Barlow Condensed', sans-serif" font-size="9" letter-spacing="1.2" text-anchor="start" font-weight="800">NO &middot; NEXT CHECK</text><rect x="40" y="142" width="300" height="60" rx="10" fill="#0a1226" stroke="#7f93c4" stroke-width="2.5"/><text x="190" y="169" fill="var(--white)" font-family="'Barlow Condensed', sans-serif" font-size="13" letter-spacing="1" text-anchor="middle" font-weight="800">2  SELECTOR IN LOCAL OR OFF?</text><text x="190" y="188" fill="var(--grey-dim)" font-family="'Barlow Condensed', sans-serif" font-size="11" letter-spacing="0.4" text-anchor="middle" font-weight="600">Check at the CCR panel</text><path d="M340 172 H394" stroke="#FFB400" stroke-width="3" fill="none" marker-end="url(#arD)"/><text x="367" y="164" fill="#FFB400" font-family="'Barlow Condensed', sans-serif" font-size="9" letter-spacing="1.2" text-anchor="middle" font-weight="800">YES</text><rect x="398" y="142" width="360" height="60" rx="10" fill="#101c3a" stroke="#FFB400" stroke-width="2"/><text x="414" y="168" fill="var(--white)" font-family="'Barlow Condensed', sans-serif" font-size="12.5" letter-spacing="1" text-anchor="start" font-weight="800">NOT A FAULT: REMOTE IGNORED</text><text x="414" y="187" fill="var(--grey-dim)" font-family="'Barlow Condensed', sans-serif" font-size="11" letter-spacing="0.4" text-anchor="start" font-weight="600">Tell ATC, restore Remote after work</text><rect x="780" y="156" width="130" height="32" rx="6" fill="#0b1630" stroke="#FFB400" stroke-width="1.8"/><circle cx="796" cy="172" r="4.5" fill="#FFB400"/><text x="806" y="176" fill="var(--white)" font-family="'Barlow Condensed', sans-serif" font-size="10" letter-spacing="0.8" text-anchor="start" font-weight="700">CCR PANEL</text><path d="M190 202 V220" stroke="#35d07f" stroke-width="3" fill="none" marker-end="url(#arG)"/><text x="206" y="216" fill="#35d07f" font-family="'Barlow Condensed', sans-serif" font-size="9" letter-spacing="1.2" text-anchor="start" font-weight="800">NO &middot; NEXT CHECK</text><rect x="40" y="224" width="300" height="60" rx="10" fill="#0a1226" stroke="#7f93c4" stroke-width="2.5"/><text x="190" y="251" fill="var(--white)" font-family="'Barlow Condensed', sans-serif" font-size="13" letter-spacing="1" text-anchor="middle" font-weight="800">3  CCR FAULT OR NO OUTPUT?</text><text x="190" y="270" fill="var(--grey-dim)" font-family="'Barlow Condensed', sans-serif" font-size="11" letter-spacing="0.4" text-anchor="middle" font-weight="600">CCR alarm, no output current</text><path d="M340 254 H394" stroke="#FFB400" stroke-width="3" fill="none" marker-end="url(#arD)"/><text x="367" y="246" fill="#FFB400" font-family="'Barlow Condensed', sans-serif" font-size="9" letter-spacing="1.2" text-anchor="middle" font-weight="800">YES</text><rect x="398" y="224" width="360" height="60" rx="10" fill="#101c3a" stroke="#E63946" stroke-width="2"/><text x="414" y="250" fill="var(--white)" font-family="'Barlow Condensed', sans-serif" font-size="12.5" letter-spacing="1" text-anchor="start" font-weight="800">CCR FAULT OR OPEN-CIRCUIT TRIP</text><text x="414" y="269" fill="var(--grey-dim)" font-family="'Barlow Condensed', sans-serif" font-size="11" letter-spacing="0.4" text-anchor="start" font-weight="600">Open circuit: check the field circuit too</text><rect x="780" y="238" width="130" height="32" rx="6" fill="#0b1630" stroke="#E63946" stroke-width="1.8"/><circle cx="796" cy="254" r="4.5" fill="#E63946"/><text x="806" y="258" fill="var(--white)" font-family="'Barlow Condensed', sans-serif" font-size="10" letter-spacing="0.8" text-anchor="start" font-weight="700">CCR</text><path d="M190 284 V302" stroke="#35d07f" stroke-width="3" fill="none" marker-end="url(#arG)"/><text x="206" y="298" fill="#35d07f" font-family="'Barlow Condensed', sans-serif" font-size="9" letter-spacing="1.2" text-anchor="start" font-weight="800">NO &middot; NEXT CHECK</text><rect x="40" y="306" width="300" height="60" rx="10" fill="#0a1226" stroke="#7f93c4" stroke-width="2.5"/><text x="190" y="333" fill="var(--white)" font-family="'Barlow Condensed', sans-serif" font-size="13" letter-spacing="1" text-anchor="middle" font-weight="800">4  CCR OUTPUT OK, LIGHTS WRONG?</text><text x="190" y="352" fill="var(--grey-dim)" font-family="'Barlow Condensed', sans-serif" font-size="11" letter-spacing="0.4" text-anchor="middle" font-weight="600">Current normal, lights dark</text><path d="M340 336 H394" stroke="#FFB400" stroke-width="3" fill="none" marker-end="url(#arD)"/><text x="367" y="328" fill="#FFB400" font-family="'Barlow Condensed', sans-serif" font-size="9" letter-spacing="1.2" text-anchor="middle" font-weight="800">YES</text><rect x="398" y="306" width="360" height="60" rx="10" fill="#101c3a" stroke="#35d07f" stroke-width="2"/><text x="414" y="332" fill="var(--white)" font-family="'Barlow Condensed', sans-serif" font-size="12.5" letter-spacing="1" text-anchor="start" font-weight="800">CIRCUIT OR FIXTURES AT FAULT</text><text x="414" y="351" fill="var(--grey-dim)" font-family="'Barlow Condensed', sans-serif" font-size="11" letter-spacing="0.4" text-anchor="start" font-weight="600">Field tests by authorised engineers</text><rect x="780" y="320" width="130" height="32" rx="6" fill="#0b1630" stroke="#35d07f" stroke-width="1.8"/><circle cx="796" cy="336" r="4.5" fill="#35d07f"/><text x="806" y="340" fill="var(--white)" font-family="'Barlow Condensed', sans-serif" font-size="10" letter-spacing="0.8" text-anchor="start" font-weight="700">CIRCUIT</text><path d="M190 366 V396" stroke="#35d07f" stroke-width="3" fill="none" marker-end="url(#arG)"/><text x="206" y="392" fill="#35d07f" font-family="'Barlow Condensed', sans-serif" font-size="9" letter-spacing="1.2" text-anchor="start" font-weight="800">NO &middot; RE-CHECK STATUS AT THE EQUIPMENT, ESCALATE</text><rect x="40" y="406" width="870" height="56" rx="10" fill="#101c3a" stroke="#2c3d6e" stroke-width="1.8"/><text x="56" y="428" fill="#FFB400" font-family="'Barlow Condensed', sans-serif" font-size="11" letter-spacing="2" text-anchor="start" font-weight="800">IN EVERY CASE</text><text x="185" y="428" fill="var(--white)" font-family="'Barlow Condensed', sans-serif" font-size="11.5" letter-spacing="0.6" text-anchor="start" font-weight="700">1  TELL ATC FIRST</text><text x="360" y="428" fill="var(--white)" font-family="'Barlow Condensed', sans-serif" font-size="11.5" letter-spacing="0.6" text-anchor="start" font-weight="700">2  AUTHORISED ENGINEERS ONLY</text><text x="600" y="428" fill="var(--white)" font-family="'Barlow Condensed', sans-serif" font-size="11.5" letter-spacing="0.6" text-anchor="start" font-weight="700">3  CHECK STATUS AT THE EQUIPMENT</text><text x="56" y="451" fill="var(--grey-dim)" font-family="'Barlow Condensed', sans-serif" font-size="11" letter-spacing="0.4" text-anchor="start" font-weight="600">4  Test after repair &middot; restore Remote &middot; confirm status on the screen &middot; tell ATC control is back</text></svg>
 <button type="button" class="dz-btn dz-open"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> View full diagram</button>
@@ -937,7 +1050,7 @@
 <div class="legend"><span class="dot red"></span>CCR fault</div>
 </div>
 </div>
-<div class="fact-card">
+<div class="fact-card" id="definition">
 <div class="label">The Fact <span class="badge"><i class="fa-solid fa-magnifying-glass-chart"></i> Fault tracing</span></div>
                 <h2>ALCMS Troubleshooting Flow: How It Works and Key Facts</h2>
 <p>An <b>ALCMS troubleshooting flow</b> traces a control problem <b>layer by layer</b>, starting with the simplest causes. First check whether the screen shows a <b>communication alarm</b> or out-of-date status, which points to the <b>server, network or field controller</b>. Next check the <b>CCR selector</b>: a CCR in <b>Local or Off</b> ignores remote commands, which is not a fault. Then check the <b>CCR itself</b> for an alarm or no output current (an <b>open-circuit trip</b> means the break is in the field circuit, not the regulator), and finally the <b>circuit and fixtures</b> if the CCR output is normal but the lights are wrong.</p>
@@ -954,22 +1067,95 @@
 </div>
 <div class="note"><span class="icon"><i class="fa-solid fa-circle-info"></i></span>Awareness schematic only, not a troubleshooting procedure. Fault codes, test steps, safe isolation and notification duties come from the manufacturer, the system design and the airport&rsquo;s own procedures. Series circuits carry high voltage and current, so only trained and authorised personnel work on them.</div>
 </div>
-<div class="entry-nav">
-                <a href="alcms-failure-flow.html"><i class="fa-solid fa-arrow-left"></i> Entry 33 &middot; ALCMS failure flow</a>
-                <a href="fibre-optic-network.html">Entry 35 &middot; Fibre-optic network <i class="fa-solid fa-arrow-right"></i></a>
+
+            <div class="shell-section" id="four-checks">
+                <div class="section-tag">Four checks</div>
+                <h2>The Four Checks, in Order</h2>
+<div class="cfg-wrap"><table class="cfg"><thead><tr><th>Check</th><th>Question</th><th>If yes</th></tr></thead><tbody><tr><td>1</td><td>Is there a communication alarm or out-of-date status?</td><td>Server, network or field controller</td></tr><tr><td>2</td><td>Is the CCR selector in Local or Off?</td><td>Not a fault: remote commands are ignored. Tell ATC</td></tr><tr><td>3</td><td>Does the CCR show an alarm or no output current?</td><td>A CCR fault or an open-circuit trip: alarm, isolate and repair. After an open-circuit trip, check the field circuit</td></tr><tr><td>4</td><td>Is the CCR output normal but the lights wrong?</td><td>The circuit and fixtures</td></tr></tbody></table></div>
+            </div>
+
+            <div class="shell-section" id="every-step">
+                <div class="section-tag">Every step</div>
+                <h2>Rules That Apply at Every Step</h2>
+<ul class="ac-list"><li><b>Tell ATC first.</b></li><li><b>Only authorized engineers</b> work on the equipment.</li><li><b>Check status at the CCR or in the field,</b> because a failed link can leave the screen out of date.</li><li><b>After repair and test,</b> return the selector to Remote and confirm status before ATC is told control is restored.</li></ul>
+            </div>
+
+            <div class="shell-section" id="which-page">
+                <div class="section-tag">Which page</div>
+                <h2>Flow, Symptom or Failure: Which Page to Use</h2>
+<div class="cfg-wrap"><table class="cfg"><thead><tr><th>Page</th><th>Use it to</th></tr></thead><tbody><tr><td>This flow</td><td>Work toward where it failed, check by check</td></tr><tr><td><a href="/alcms-troubleshooting.html">Troubleshooting from the symptom</a></td><td>Start from what the operator sees and find the layer</td></tr><tr><td><a href="/alcms-failure-flow.html">Failure flow</a></td><td>See what the system does when something fails</td></tr></tbody></table></div>
+            </div>
+
+            <div class="entry-nav">
+                <a href="/alcms-failure-flow.html"><i class="fa-solid fa-arrow-left"></i> Entry 33 &middot; ALCMS failure flow</a>
+                <a href="/fibre-optic-network.html">Entry 35 &middot; Fibre-optic network <i class="fa-solid fa-arrow-right"></i></a>
             </div>
 <div class="shell-section" id="faq">
 <div class="section-tag">FAQ</div>
 <h2>Frequently Asked Questions</h2>
 <div class="faq-list">
-<details class="faq-item"><summary><span class="faq-num">Q1</span><span class="faq-q">Where do you start when an ALCMS command does not work?</span><i class="fa-solid fa-chevron-down chev"></i></summary><div class="faq-a"><p>Tell ATC if the lighting is affected, then work through the layers in order: the screen status and any communication alarm, the CCR selector, the CCR itself and finally the circuit. Starting with the simple causes saves time.</p></div></details>
-<details class="faq-item"><summary><span class="faq-num">Q2</span><span class="faq-q">Why check the CCR selector early?</span><i class="fa-solid fa-chevron-down chev"></i></summary><div class="faq-a"><p>A CCR left in Local or Off will ignore remote commands, which looks like a fault but is not one. It is a quick check at the CCR and a common cause of commands that seem not to work.</p></div></details>
-<details class="faq-item"><summary><span class="faq-num">Q3</span><span class="faq-q">What does a communication alarm point to?</span><i class="fa-solid fa-chevron-down chev"></i></summary><div class="faq-a"><p>It points to the path between the screen and the CCR: the server, the network, the field controller or its link. The alarm and the system documents say which part has lost contact, and a failed link can leave status out of date.</p></div></details>
-<details class="faq-item"><summary><span class="faq-num">Q4</span><span class="faq-q">Why not rely on the screen alone?</span><i class="fa-solid fa-chevron-down chev"></i></summary><div class="faq-a"><p>The screen shows what the system last reported. If a link has failed it can be blank or stale, so the real status is checked at the CCR or in the field before any conclusion is drawn.</p></div></details>
-<details class="faq-item"><summary><span class="faq-num">Q5</span><span class="faq-q">What if the CCR is healthy but the lights are wrong?</span><i class="fa-solid fa-chevron-down chev"></i></summary><div class="faq-a"><p>The fault is then likely in the circuit or the fixtures: an earth fault, a poor cable or connector joint, a failed lamp, or an isolating transformer or fixture fault on part of the circuit. A break in the main series loop would instead drop the output current to zero and show at the CCR. Authorised engineers test and repair it under the airport's procedure and safety rules.</p></div></details>
-<details class="faq-item"><summary><span class="faq-num">Q6</span><span class="faq-q">When can the system go back to remote control?</span><i class="fa-solid fa-chevron-down chev"></i></summary><div class="faq-a"><p>Only after the fault is repaired and tested, the selector is back in Remote, and the status is confirmed at the equipment and on the screen. ATC is then told that remote control is restored.</p></div></details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q1</span><span class="faq-q">Where do you start when an ALCMS command does not work?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>Tell ATC if the lighting is affected, then work through the layers in order: the screen status and any communication alarm, the CCR selector, the CCR itself and finally the circuit. Starting with the simple causes saves time.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q2</span><span class="faq-q">Why check the CCR selector early?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>A CCR left in Local or Off will ignore remote commands, which looks like a fault but is not one. It is a quick check at the CCR and a common cause of commands that seem not to work.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q3</span><span class="faq-q">What does a communication alarm point to?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>It points to the path between the screen and the CCR: the server, the network, the field controller or its link. The alarm and the system documents say which part has lost contact, and a failed link can leave status out of date.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q4</span><span class="faq-q">Why not rely on the screen alone?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>The screen shows what the system last reported. If a link has failed it can be blank or stale, so the real status is checked at the CCR or in the field before any conclusion is drawn.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q5</span><span class="faq-q">What if the CCR is healthy but the lights are wrong?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>The fault is then likely in the circuit or the fixtures: an earth fault, a poor cable or connector joint, a failed lamp, or an isolating transformer or fixture fault on part of the circuit. A break in the main series loop would instead drop the output current to zero and show at the CCR. Authorised engineers test and repair it under the airport's procedure and safety rules.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q6</span><span class="faq-q">When can the system go back to remote control?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>Only after the fault is repaired and tested, the selector is back in Remote, and the status is confirmed at the equipment and on the screen. ATC is then told that remote control is restored.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q7</span><span class="faq-q">What is an open-circuit trip?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>A protective shutdown of the CCR when its series circuit is broken. The break is in the field circuit, not in the regulator, so the field circuit is checked after the trip.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q8</span><span class="faq-q">Which page should I use: the flow, the symptom page or the failure flow?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>Use this flow to work through the checks in order. Use the symptom page to start from what the operator sees, and the failure flow to see what the system does when something fails.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q9</span><span class="faq-q">Where do I go after finding the failed layer?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>To the matching page: CCR troubleshooting or CCR fault indication for the CCR, series circuit troubleshooting for the circuit, and fixture troubleshooting for the fixtures.</p></div>
+                </details>
+                </div>
 </div>
-</div>
+
+
+            <div class="shell-section" id="go-deeper">
+                <div class="section-tag">Go Deeper</div>
+                <h2>Related ALCMS and Equipment Guides</h2>
+                <div class="related-grid">
+<a class="related-card" href="/alcms.html"><div class="rc-tag">Engineering Guide</div><div class="hl5">ALCMS: Architecture, Design &amp; Maintenance</div></a>
+<a class="related-card" href="/fault-isolation-flowchart.html"><div class="rc-tag">Flow</div><div class="hl5">Fault Isolation Flowchart</div></a>
+<a class="related-card" href="/alcms-troubleshooting.html"><div class="rc-tag">Flow</div><div class="hl5">ALCMS Troubleshooting</div></a>
+<a class="related-card" href="/alcms-failure-flow.html"><div class="rc-tag">Flow</div><div class="hl5">ALCMS Failure Flow</div></a>
+<a class="related-card" href="/ccr-failure-modes.html"><div class="rc-tag">CCR</div><div class="hl5">CCR Failure Modes</div></a>
+<a class="related-card" href="/ccr-fault-indication.html"><div class="rc-tag">CCR</div><div class="hl5">CCR Fault Indication</div></a>
+<a class="related-card" href="/local-control.html"><div class="rc-tag">Control</div><div class="hl5">Local Control</div></a>
+<a class="related-card" href="/remote-control.html"><div class="rc-tag">Control</div><div class="hl5">Remote Control</div></a>
+<a class="related-card" href="/circuit-status.html"><div class="rc-tag">Status</div><div class="hl5">Circuit Status</div></a>
+                </div>
+            </div>
+
+            <div class="shell-section" id="sources">
+                <div class="section-tag">Sources</div>
+                <h2>Standards and Sources</h2>
+                <ul class="ac-list"><li><b>ICAO Annex 14, Volume I</b> &ndash; Aerodrome Design and Operations, Chapter 8 (electrical systems).</li><li><b>ICAO Doc 9157, Part 5</b> &ndash; Aerodrome Design Manual, Electrical Systems.</li><li><b>FAA AC 150/5345-56B</b> &ndash; Specification for L-890 Airport Lighting Control and Monitoring System (ALCMS).</li><li><b>Manufacturer manuals and project documents</b> &ndash; Alarm codes and the exact checks come from these.</li></ul>
+                <p class="fig-note">Document titles checked on 4 December 2026. Confirm the current editions before citing, and use the clauses your regulator applies. Terms are in the <a href="/glossary.html">AGL glossary</a>.</p>
+            </div>
 
 <div class="shell-section cta-wrap">
             <div class="academy-cta">
@@ -988,8 +1174,8 @@
                 </div>
                 <p>Learn how each light, sign and circuit works as part of a complete airport lighting system, not just as an isolated diagram.</p>
                 <div class="academy-cta-actions">
-                    <a href="../academy.html" class="academy-btn academy-btn-primary"><i class="fa-solid fa-book-open"></i> Explore AGL Courses</a>
-                    <a href="../index.html#contact" class="academy-btn academy-btn-outline"><i class="fa-solid fa-arrow-right"></i> Start Your AGL Learning Journey</a>
+                    <a href="/academy.html" class="academy-btn academy-btn-primary"><i class="fa-solid fa-book-open"></i> Explore AGL Courses</a>
+                    <a href="/index.html#contact" class="academy-btn academy-btn-outline"><i class="fa-solid fa-arrow-right"></i> Start Your AGL Learning Journey</a>
                 </div>
                 <div class="academy-cta-tagline">See. Understand. Apply. Engineer.</div>
             </div>
@@ -999,19 +1185,19 @@
 <div class="section-tag">Related Entries</div>
 <h2>Continue Exploring</h2>
 <div class="related-grid">
-<a class="related-card" href="fault-isolation-flowchart.html"><div class="rc-tag">Failure &amp; Troubleshooting</div><div class="hl5">Fault-Isolation Flowchart</div></a>
-<a class="related-card" href="alcms-failure-flow.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Failure Flow</div></a>
-<a class="related-card" href="alcms-overview.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Overview</div></a>
-<a class="related-card" href="alcms-communication-architecture.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Communication Architecture</div></a>
-<a class="related-card" href="communication-network.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">Communication Network</div></a>
-<a class="related-card" href="local-control.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">Local Control</div></a>
-<a class="related-card" href="remote-control.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">Remote Control</div></a>
-<a class="related-card" href="alcms-to-ccr.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS-to-CCR</div></a>
-<a class="related-card" href="circuit-status.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">Circuit Status</div></a>
-<a class="related-card" href="ccr-failure-modes.html"><div class="rc-tag">CCR &amp; Power</div><div class="hl5">CCR Failure Modes</div></a>
-<a class="related-card" href="ccr-fault-indication.html"><div class="rc-tag">CCR &amp; Power</div><div class="hl5">CCR Fault Indication</div></a>
-<a class="related-card" href="ccr-alarm-system.html"><div class="rc-tag">CCR &amp; Power</div><div class="hl5">CCR Alarm System</div></a>
-<a class="related-card" href="../agl-visual-encyclopedia.html"><div class="rc-tag">Full Index</div><div class="hl5">AGL Visual Encyclopedia</div></a>
+<a class="related-card" href="/fault-isolation-flowchart.html"><div class="rc-tag">Failure &amp; Troubleshooting</div><div class="hl5">Fault-Isolation Flowchart</div></a>
+<a class="related-card" href="/alcms-failure-flow.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Failure Flow</div></a>
+<a class="related-card" href="/alcms-overview.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Overview</div></a>
+<a class="related-card" href="/alcms-communication-architecture.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Communication Architecture</div></a>
+<a class="related-card" href="/communication-network.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">Communication Network</div></a>
+<a class="related-card" href="/local-control.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">Local Control</div></a>
+<a class="related-card" href="/remote-control.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">Remote Control</div></a>
+<a class="related-card" href="/alcms-to-ccr.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS-to-CCR</div></a>
+<a class="related-card" href="/circuit-status.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">Circuit Status</div></a>
+<a class="related-card" href="/ccr-failure-modes.html"><div class="rc-tag">CCR &amp; Power</div><div class="hl5">CCR Failure Modes</div></a>
+<a class="related-card" href="/ccr-fault-indication.html"><div class="rc-tag">CCR &amp; Power</div><div class="hl5">CCR Fault Indication</div></a>
+<a class="related-card" href="/ccr-alarm-system.html"><div class="rc-tag">CCR &amp; Power</div><div class="hl5">CCR Alarm System</div></a>
+<a class="related-card" href="/agl-visual-encyclopedia.html"><div class="rc-tag">Full Index</div><div class="hl5">AGL Visual Encyclopedia</div></a>
 </div>
 </div>
 </div>
@@ -1020,11 +1206,11 @@
 <footer>
         <p>© 2026 <strong>Precision AGL Academy</strong> · All rights reserved</p>
         <div class="footer-links">
-            <a href="../index.html#about">About</a>
-            <a href="../component-library.html">Components</a>
-            <a href="../agl-comparisons.html">Comparisons</a>
-            <a href="../standards-companion.html">Standards</a>
-            <a href="../index.html#contact">Contact</a>
+            <a href="/index.html#about">About</a>
+            <a href="/component-library.html">Components</a>
+            <a href="/agl-comparisons.html">Comparisons</a>
+            <a href="/standards-companion.html">Standards</a>
+            <a href="/index.html#contact">Contact</a>
         </div>
     </footer>
 
@@ -1387,5 +1573,14 @@
 </script>
 <!-- motion-feature:end -->
 
+    <script>
+        /* push CTA clicks to the GTM dataLayer so enquiries can be traced to pages */
+        document.addEventListener('click', function (e) {
+            var a = e.target.closest ? e.target.closest('a.academy-btn, a.nav-cta') : null;
+            if (!a) return;
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({ event: 'cta_click', cta_text: a.textContent.trim(), cta_url: a.getAttribute('href'), cta_location: a.closest('.academy-cta') ? 'academy_cta_block' : 'nav', page_path: location.pathname });
+        });
+    </script>
 </body>
 </html>

@@ -3,31 +3,36 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ALCMS-to-CCR: AGL System Interfaces &amp; Integrated Operation</title>
+<title>How an ALCMS Connects to a CCR: Commands and Feedback</title>
 <meta name="description" content="How does an ALCMS connect to a CCR? A visual guide to the link: on/off and intensity commands go down, while status, current and faults come back." />
-<meta name="author" content="Precision AGL Academy" />
-<meta name="robots" content="index, follow" />
+<meta name="author" content="Rahul Sharma" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <link rel="canonical" href="https://rahulsharmaagl.in/alcms-to-ccr.html" />
 <meta property="og:type" content="article" />
-<meta property="og:locale" content="en_GB">
+<meta property="og:locale" content="en_US" />
 <meta property="og:url" content="https://rahulsharmaagl.in/alcms-to-ccr.html" />
-<meta property="og:title" content="ALCMS-to-CCR: AGL System Interfaces &amp; Integrated Operation" />
+<meta property="og:title" content="How an ALCMS Connects to a CCR: Commands and Feedback" />
 <meta property="og:description" content="How does an ALCMS connect to a CCR? A visual guide to the link: on/off and intensity commands go down, while status, current and faults come back." />
 <meta property="og:site_name" content="Precision AGL Academy" />
     <meta property="og:image" content="https://rahulsharmaagl.in/assets/og-alcms-to-ccr.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Diagram of the ALCMS-to-CCR link: on, off and step commands go out to the CCR; state, step, current, mode and faults come back" />
+    <meta property="article:author" content="Rahul Sharma" />
+    <meta property="article:modified_time" content="2026-12-04" />
+    <meta property="article:section" content="AGL Visual Encyclopedia" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:url" content="https://rahulsharmaagl.in/alcms-to-ccr.html" />
-<meta name="twitter:title" content="ALCMS-to-CCR: AGL System Interfaces &amp; Integrated Operation" />
+<meta name="twitter:title" content="How an ALCMS Connects to a CCR: Commands and Feedback" />
 <meta name="twitter:description" content="How does an ALCMS connect to a CCR? A visual guide to the link: on/off and intensity commands go down, while status, current and faults come back." />
     <meta name="twitter:image" content="https://rahulsharmaagl.in/assets/og-alcms-to-ccr.jpg" />
+    <meta name="twitter:image:alt" content="Diagram of the ALCMS-to-CCR link: on, off and step commands go out to the CCR; state, step, current, mode and faults come back" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Article",
+  "@type": "TechArticle",
   "@id": "https://rahulsharmaagl.in/alcms-to-ccr.html#article",
-  "headline": "ALCMS-to-CCR: AGL System Interfaces & Integrated Operation",
+  "headline": "How does an ALCMS connect to a CCR?",
   "description": "How does an ALCMS connect to a CCR? A visual guide to the link: on/off and intensity commands go down, while status, current and faults come back.",
   "url": "https://rahulsharmaagl.in/alcms-to-ccr.html",
   "mainEntityOfPage": "https://rahulsharmaagl.in/alcms-to-ccr.html",
@@ -38,8 +43,7 @@
     "url": "https://rahulsharmaagl.in/agl-visual-encyclopedia.html"
   },
   "author": {
-    "@type": "Organization",
-    "name": "Precision AGL Academy"
+    "@id": "https://rahulsharmaagl.in/rahul-sharma.html#person"
   },
   "publisher": {
     "@type": "Organization",
@@ -54,7 +58,29 @@
   },
   "breadcrumb": {
     "@id": "https://rahulsharmaagl.in/alcms-to-ccr.html#breadcrumb"
-  }
+  },
+  "dateModified": "2026-12-04",
+  "reviewedBy": {
+    "@id": "https://rahulsharmaagl.in/rahul-sharma.html#person"
+  },
+  "citation": [
+    {
+      "@type": "CreativeWork",
+      "name": "ICAO Annex 14, Volume I - Aerodrome Design and Operations, Chapter 8 (electrical systems)."
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "ICAO Doc 9157, Part 5 - Aerodrome Design Manual, Electrical Systems."
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "FAA AC 150/5345-56B - Specification for L-890 Airport Lighting Control and Monitoring System (ALCMS)."
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "FAA AC 150/5345-10 - Specification for Constant Current Regulators and Regulator Monitors."
+    }
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -144,11 +170,71 @@
         "@type": "Answer",
         "text": "By feedback. The CCR reports its actual state and current, and the ALCMS compares this with what was commanded. A mismatch is shown as a fault rather than being assumed to have worked."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the ALCMS regulate the current itself?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The ALCMS sends commands to the CCR's control inputs or communication interface. The CCR regulates the output current for its series circuit, and normally keeps its own protection and local control."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can one ALCMS link to many CCRs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. An airfield has many CCRs, one for each series circuit or group of circuits, and the ALCMS links to each of them. The runway and taxiway pages show how one operator action reaches several CCRs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to the CCR if the ALCMS link fails?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That is set by the design. CCRs normally keep a local control mode and outputs go to defined states, so the lighting can still be operated locally while remote control and monitoring are lost. The behavior is checked at commissioning."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which standards cover the ALCMS-to-CCR link?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FAA AC 150/5345-56B covers the ALCMS and AC 150/5345-10 covers constant current regulators and regulator monitors. IEC 61822 covers constant current regulators, and ICAO Annex 14 and Doc 9157 Part 5 give general guidance. The actual signals and protocol are fixed by the project interface specification."
+      }
     }
   ],
   "isPartOf": {
     "@id": "https://rahulsharmaagl.in/alcms-to-ccr.html#article"
   }
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://rahulsharmaagl.in/rahul-sharma.html#person",
+  "name": "Rahul Sharma",
+  "url": "https://rahulsharmaagl.in/rahul-sharma.html",
+  "jobTitle": "Airfield Ground Lighting (AGL) Specialist",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Precision AGL Solutions"
+  },
+  "knowsAbout": [
+    "Airfield ground lighting",
+    "ICAO Annex 14",
+    "FAA advisory circulars",
+    "Constant current regulators",
+    "Photometric testing of airfield lights"
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/in/rahulsharmaagl",
+    "https://www.youtube.com/@rahulsharmaagl",
+    "https://www.researchgate.net/profile/Rahul-Sharma-400",
+    "https://independent.academia.edu/CreativeTradingFaridabad",
+    "https://www.instagram.com/aglrahulsharma"
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -243,7 +329,8 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
@@ -903,6 +990,32 @@
         .dz-hint.hide{opacity:0;}
         @media(max-width:600px){.dz-hint{white-space:normal;text-align:center;width:max-content;max-width:90%;}.dz-tools button.dz-fit{display:none;}}
         /* dz-feature:end */
+    
+        /* ── SEO upgrade 4 Dec 2026: byline, answer box, jump links, tables (reuses site palette) ── */
+        .byline{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:18px;font-size:13px;letter-spacing:.3px;color:var(--grey-dim);}
+        .byline i{color:var(--gold-dim);margin-right:6px;}
+        .byline a,.answer-box .ab-more a,.ac-list a,.ac-p a,table.cfg td a,.fig-note a{color:var(--gold);text-decoration:underline;text-underline-offset:3px;}
+        .answer-box{margin-top:22px;padding:22px 26px;background:rgba(53,208,127,.06);border:1px solid rgba(53,208,127,.28);border-left:4px solid var(--green);border-radius:12px;max-width:900px;}
+        .answer-box .ab-label{font-weight:700;font-size:12px;letter-spacing:2.2px;text-transform:uppercase;color:var(--green);margin-bottom:8px;}
+        .answer-box .ab-a{font-size:17px;line-height:1.7;color:var(--white);margin:0;}
+        .answer-box .ab-a b{color:var(--green);}
+        .answer-box .ab-more{margin-top:12px;font-size:13.5px;line-height:1.6;color:var(--text);}
+        .toc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px;font-size:13px;}
+        .toc .toc-label{font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--grey-dim);margin-right:4px;}
+        .toc a{padding:5px 12px;border:1px solid var(--border);border-radius:100px;color:var(--text);text-decoration:none;background:rgba(255,255,255,.03);transition:var(--transition);}
+        .toc a:hover,.toc a:focus-visible{border-color:var(--gold);color:var(--gold);outline:none;}
+        .shell-section[id],.fact-card[id]{scroll-margin-top:90px;}
+        .shell-section h3{font-family:'Barlow Condensed',sans-serif;font-size:21px;font-weight:700;letter-spacing:1px;color:var(--white);margin:26px 0 8px;}
+        .ac-p{color:var(--text);line-height:1.7;margin:0 0 14px;max-width:880px;}
+        .ac-p b,.ac-list b{color:var(--white);}
+        .ac-list{margin:0 0 14px 22px;max-width:880px;color:var(--text);line-height:1.7;}
+        .ac-list li{margin-bottom:8px;}
+        .cfg-wrap{overflow-x:auto;margin:18px 0 6px;border:1px solid var(--border);border-radius:10px;}
+        table.cfg{width:100%;min-width:680px;border-collapse:collapse;font-size:14.5px;}
+        table.cfg th{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);text-align:left;padding:12px 14px;background:var(--card);}
+        table.cfg td{padding:11px 14px;border-top:1px solid var(--border);vertical-align:top;color:var(--text);line-height:1.5;}
+        table.cfg td:first-child{color:var(--white);font-weight:600;white-space:nowrap;}
+        @media(max-width:600px){.answer-box{padding:18px 18px}.answer-box .ab-a{font-size:16px}}
     </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
 <link rel="icon" type="image/png" href="/favicon.png"/>
@@ -918,31 +1031,39 @@
 <body>
 
         <nav id="navbar">
-        <a href="../index.html" class="nav-logo">PRECISION AGL <span>ACADEMY</span></a>
+        <a href="/index.html" class="nav-logo">PRECISION AGL <span>ACADEMY</span></a>
         <ul class="nav-links" id="navLinks">
-            <li><a href="../index.html#about">About</a></li>
-            <li><a href="../knowledge-hub.html" class="active">Knowledge Hub</a></li>
-            <li><a href="../component-library.html">Components</a></li>
-            <li><a href="../agl-comparisons.html">Comparisons</a></li>
-            <li><a href="../standards-companion.html">Standards</a></li>
-            <li><a href="../index.html#contact">Contact</a></li>
+            <li><a href="/index.html#about">About</a></li>
+            <li><a href="/knowledge-hub.html" class="active">Knowledge Hub</a></li>
+            <li><a href="/component-library.html">Components</a></li>
+            <li><a href="/agl-comparisons.html">Comparisons</a></li>
+            <li><a href="/standards-companion.html">Standards</a></li>
+            <li><a href="/index.html#contact">Contact</a></li>
         </ul>
-        <a href="../index.html#contact" class="nav-cta">Get in Touch</a>
+        <a href="/index.html#contact" class="nav-cta">Get in Touch</a>
         <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </nav>
 
     <div class="breadcrumb">
-        <a href="../index.html">Home</a><span>/</span>
-        <a href="../knowledge-hub.html">Knowledge Hub</a><span>/</span>
-        <a href="../agl-visual-encyclopedia.html">AGL Visual Encyclopedia</a><span>/</span>
+        <a href="/index.html">Home</a><span>/</span>
+        <a href="/knowledge-hub.html">Knowledge Hub</a><span>/</span>
+        <a href="/agl-visual-encyclopedia.html">AGL Visual Encyclopedia</a><span>/</span>
         <span class="current">ALCMS-to-CCR</span>
     </div>
 
     <main>
 <div class="container">
 <div class="section-label">AGL Visual Encyclopedia <span class="entry-tag">ENTRY 27 &middot; AIRFIELD LIGHTING CONTROL &amp; ALCMS</span></div>
-<div class="heading-group"><h1>What is the <span class="accent">ALCMS-to-CCR</span> link?</h1>
+<div class="heading-group"><h1>How does an <span class="accent">ALCMS connect to a CCR</span>?</h1>
 <p class="sub">How the control system switches and dims a regulator &mdash; commands go down, and the CCR&rsquo;s true state comes back to confirm them.</p></div>
+
+            <p class="byline"><span><i class="fa-solid fa-user-pen"></i>By <a href="/rahul-sharma.html" rel="author">Rahul Sharma</a>, AGL specialist</span><span><i class="fa-solid fa-calendar-check"></i>Reviewed and updated <time datetime="2026-12-04">4 December 2026</time></span><span><i class="fa-solid fa-scale-balanced"></i>Basis: ICAO Annex 14 &middot; FAA AC 150/5345-56B &middot; AC 150/5345-10</span></p>
+            <aside class="answer-box" aria-label="Quick answer">
+                <div class="ab-label"><i class="fa-solid fa-bolt"></i> Quick answer</div>
+                <p class="ab-a">The <b>ALCMS-to-CCR link</b> is the command and status connection between an airfield lighting control and monitoring system and each constant current regulator. The ALCMS sends <b>on, off and brightness-step commands</b>; the CCR sets the matching current and reports state, step, current, mode and faults. The ALCMS compares the report with its command to prove it worked.</p>
+                <p class="ab-more">See <a href="/alcms-overview.html">how the whole ALCMS fits together</a>, the <a href="/alcms.html">ALCMS engineering guide</a> and <a href="/alcms-interface.html">how the interface is tested</a>.</p>
+            </aside>
+            <div class="toc" role="navigation" aria-label="On this page"><span class="toc-label">Jump to</span><a href="#definition">Definition</a><a href="#signals">Signals</a><a href="#link-types">Link types</a><a href="#checks">Checks</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></div>
 <div class="diagram-card">
 <svg viewBox="0 0 940 456" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram of the ALCMS-to-CCR link: on/off and intensity commands travel from the ALCMS to the CCR, and state, step, current, mode and faults travel back so the ALCMS can confirm the command worked.">
 <text x="30" y="40" fill="var(--gold-dim)" font-family="'Barlow Condensed', sans-serif" font-size="16" letter-spacing="2.5" font-weight="700" text-anchor="start">ALCMS-TO-CCR &middot; COMMANDS DOWN, STATUS BACK</text>
@@ -983,7 +1104,7 @@
 <button type="button" class="dz-btn dz-open"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> View full diagram</button>
 <div class="caption-row"><div class="legend"><span class="dot gold"></span>commands (ALCMS to CCR)</div><div class="legend"><span class="dot cyan"></span>status and feedback (CCR to ALCMS)</div><div class="legend"><span class="dot" style="background:var(--green);"></span>confirmed</div></div>
 </div>
-<div class="fact-card">
+<div class="fact-card" id="definition">
 <div class="label">The Fact <span class="badge"><i class="fa-solid fa-network-wired"></i> Control integration</span></div>
                 <h2>ALCMS-to-CCR: Definition and Key Facts</h2>
 <p>The <b>ALCMS-to-CCR link</b> connects the <b class="highlight-white">airfield lighting control and monitoring system</b> to each <b class="highlight-white">constant current regulator</b>. <span class="highlight-yellow">Commands</span> &mdash; on, off and the brightness step &mdash; go to the CCR, which sets the matching current for its series circuit. <span class="highlight-yellow">Status</span> comes back: whether it is running, which step, the output current, its local or remote mode, and any faults.</p>
@@ -992,18 +1113,95 @@
 <div class="specs-grid"><div class="spec-item"><span class="spec-label">What</span><span class="spec-value" style="font-size:14px;font-weight:500;color:var(--text);">The command and status link between an ALCMS and a CCR</span></div><div class="spec-item"><span class="spec-label">Commands down</span><span class="spec-value" style="font-size:14px;font-weight:500;color:var(--text);">On, off, intensity step</span></div><div class="spec-item"><span class="spec-label">Status back</span><span class="spec-value" style="font-size:14px;font-weight:500;color:var(--text);">State, step, current, local / remote mode, faults</span></div><div class="spec-item"><span class="spec-label">Link types</span><span class="spec-value" style="font-size:14px;font-weight:500;color:var(--text);">Hardwired contacts or serial / network communication</span></div><div class="spec-item"><span class="spec-label">Control rule</span><span class="spec-value" style="font-size:14px;font-weight:500;color:var(--text);">CCR follows the ALCMS only in remote mode</span></div><div class="spec-item"><span class="spec-label">Proof</span><span class="spec-value" style="font-size:14px;font-weight:500;color:var(--text);">Feedback is compared with the command sent</span></div><div class="spec-item"><span class="spec-label">Reference</span><span class="spec-value" style="font-size:14px;font-weight:500;color:var(--text);">FAA AC 150/5345-56 (L-890 ALCMS); FAA AC 150/5345-10 (L-828/L-829 CCR); IEC 61822; ICAO Doc 9157 Pt 5; project interface specification</span></div></div>
 <div class="note"><span class="icon"><i class="fa-solid fa-circle-info"></i></span>General description only. The signals, protocols and wiring differ between ALCMS and CCR manufacturers, so always use the project interface specification and the equipment manuals.</div>
 </div>
-<div class="entry-nav">
-                <a href="time-synchronization-ntp-gps.html"><i class="fa-solid fa-arrow-left"></i> Entry 26 &middot; Time synchronization (NTP/GPS)</a>
-                <a href="alcms-to-runway.html">Entry 28 &middot; ALCMS-to-runway <i class="fa-solid fa-arrow-right"></i></a>
+
+            <div class="shell-section" id="signals">
+                <div class="section-tag">Signals</div>
+                <h2>ALCMS-to-CCR Signals: What Goes Down and What Comes Back</h2>
+<p class="ac-p">Commands go to the CCR; the CCR answers with what it is actually doing. The ALCMS never just assumes a command worked.</p><div class="cfg-wrap"><table class="cfg"><thead><tr><th>Signal</th><th>Direction</th><th>Meaning</th></tr></thead><tbody><tr><td>On / off</td><td>ALCMS &rarr; CCR</td><td>Start or stop the output of the circuit</td></tr><tr><td>Brightness step</td><td>ALCMS &rarr; CCR</td><td>The CCR sets the matching output current for its series circuit</td></tr><tr><td>State</td><td>CCR &rarr; ALCMS</td><td>Whether the CCR is on or off</td></tr><tr><td>Step</td><td>CCR &rarr; ALCMS</td><td>The step the CCR is actually running</td></tr><tr><td>Output current</td><td>CCR &rarr; ALCMS</td><td>Shows the circuit is really carrying the current for that step</td></tr><tr><td>Local / remote mode</td><td>CCR &rarr; ALCMS</td><td>Whether the CCR is following the ALCMS at all</td></tr><tr><td>Faults and alarms</td><td>CCR &rarr; ALCMS</td><td>Shown on the ALCMS screen and logged</td></tr></tbody></table></div>
+            </div>
+
+            <div class="shell-section" id="link-types">
+                <div class="section-tag">Link types</div>
+                <h2>Hardwired vs Serial or Network Link to the CCR</h2>
+<p class="ac-p">Either method can carry the same meaning. The choice depends on the equipment and the project design.</p><div class="cfg-wrap"><table class="cfg"><thead><tr><th>Aspect</th><th>Hardwired contacts</th><th>Serial or network link</th></tr></thead><tbody><tr><td>Signals</td><td>One wire for each command and each status</td><td>Many items over one connection</td></tr><tr><td>Cabling</td><td>More cores and terminations at each CCR</td><td>Less cabling, but needs a communication interface</td></tr><tr><td>Information</td><td>A fixed set of contact states</td><td>Can carry more detail, such as current values, if the interface provides it</td></tr><tr><td>Typical check</td><td>Prove each wire, one at a time</td><td>Prove the communication, then each data point</td></tr></tbody></table></div>
+            </div>
+
+            <div class="shell-section" id="checks">
+                <div class="section-tag">Checks</div>
+                <h2>Commissioning and Fault-Finding Pointers</h2>
+<p class="ac-p">Good starting points when proving or troubleshooting the link. Always work to the project interface specification and under your permit-to-work.</p><ul class="ac-list"><li><b>Mode first.</b> Confirm the CCR selector is in remote before testing any command, because the CCR follows the ALCMS only in remote.</li><li><b>Compare three values.</b> Send each step and compare the commanded step, the reported step and the measured output current.</li><li><b>Prove every status.</b> Change each state at the CCR and confirm the ALCMS shows it: on or off, step, mode and fault.</li><li><b>Test the failure case.</b> Check what the ALCMS shows when the link is lost, and that the CCR can still be operated locally.</li><li><b>Keep the records straight.</b> The signal list, wiring or protocol document and the time source (<a href="/time-synchronization-ntp-gps.html">NTP/GPS time synchronization</a>) should match what was installed.</li></ul>
+            </div>
+
+            <div class="entry-nav">
+                <a href="/time-synchronization-ntp-gps.html"><i class="fa-solid fa-arrow-left"></i> Entry 26 &middot; Time synchronization (NTP/GPS)</a>
+                <a href="/alcms-to-runway.html">Entry 28 &middot; ALCMS-to-runway <i class="fa-solid fa-arrow-right"></i></a>
             </div>
 <div class="shell-section" id="faq"><div class="section-tag">FAQ</div><h2>Frequently Asked Questions</h2><div class="faq-list">
-<details class="faq-item"><summary><span class="faq-num">Q1</span><span class="faq-q">What is the ALCMS-to-CCR link?</span><i class="fa-solid fa-chevron-down chev"></i></summary><div class="faq-a"><p>The connection between the airfield lighting control and monitoring system and each constant current regulator. Commands such as on, off and intensity step go to the CCR, and its state, current, mode and faults come back.</p></div></details>
-<details class="faq-item"><summary><span class="faq-num">Q2</span><span class="faq-q">What commands does the ALCMS send?</span><i class="fa-solid fa-chevron-down chev"></i></summary><div class="faq-a"><p>Mainly switch on, switch off and select the brightness step. The CCR then sets the matching output current for its series circuit.</p></div></details>
-<details class="faq-item"><summary><span class="faq-num">Q3</span><span class="faq-q">What status comes back from the CCR?</span><i class="fa-solid fa-chevron-down chev"></i></summary><div class="faq-a"><p>Typically whether it is on or off, the step it is running, the output current, whether it is in local or remote mode, and any fault or alarm indications.</p></div></details>
-<details class="faq-item"><summary><span class="faq-num">Q4</span><span class="faq-q">How is the link made?</span><i class="fa-solid fa-chevron-down chev"></i></summary><div class="faq-a"><p>Either by hardwired contacts, where each command and status is a separate wire, or by a serial or network communication link carrying many items over one connection. The choice depends on the equipment and the project design.</p></div></details>
-<details class="faq-item"><summary><span class="faq-num">Q5</span><span class="faq-q">Why does the CCR mode matter?</span><i class="fa-solid fa-chevron-down chev"></i></summary><div class="faq-a"><p>The CCR only follows the ALCMS when its selector is in remote. In local or off, commands from the control system do not take effect, so the ALCMS needs to show the mode as well as the step.</p></div></details>
-<details class="faq-item"><summary><span class="faq-num">Q6</span><span class="faq-q">How does the ALCMS know a command worked?</span><i class="fa-solid fa-chevron-down chev"></i></summary><div class="faq-a"><p>By feedback. The CCR reports its actual state and current, and the ALCMS compares this with what was commanded. A mismatch is shown as a fault rather than being assumed to have worked.</p></div></details>
-</div></div>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q1</span><span class="faq-q">What is the ALCMS-to-CCR link?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>The connection between the airfield lighting control and monitoring system and each constant current regulator. Commands such as on, off and intensity step go to the CCR, and its state, current, mode and faults come back.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q2</span><span class="faq-q">What commands does the ALCMS send?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>Mainly switch on, switch off and select the brightness step. The CCR then sets the matching output current for its series circuit.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q3</span><span class="faq-q">What status comes back from the CCR?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>Typically whether it is on or off, the step it is running, the output current, whether it is in local or remote mode, and any fault or alarm indications.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q4</span><span class="faq-q">How is the link made?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>Either by hardwired contacts, where each command and status is a separate wire, or by a serial or network communication link carrying many items over one connection. The choice depends on the equipment and the project design.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q5</span><span class="faq-q">Why does the CCR mode matter?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>The CCR only follows the ALCMS when its selector is in remote. In local or off, commands from the control system do not take effect, so the ALCMS needs to show the mode as well as the step.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q6</span><span class="faq-q">How does the ALCMS know a command worked?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>By feedback. The CCR reports its actual state and current, and the ALCMS compares this with what was commanded. A mismatch is shown as a fault rather than being assumed to have worked.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q7</span><span class="faq-q">Does the ALCMS regulate the current itself?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>No. The ALCMS sends commands to the CCR's control inputs or communication interface. The CCR regulates the output current for its series circuit, and normally keeps its own protection and local control.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q8</span><span class="faq-q">Can one ALCMS link to many CCRs?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>Yes. An airfield has many CCRs, one for each series circuit or group of circuits, and the ALCMS links to each of them. The runway and taxiway pages show how one operator action reaches several CCRs.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q9</span><span class="faq-q">What happens to the CCR if the ALCMS link fails?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>That is set by the design. CCRs normally keep a local control mode and outputs go to defined states, so the lighting can still be operated locally while remote control and monitoring are lost. The behavior is checked at commissioning.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q10</span><span class="faq-q">Which standards cover the ALCMS-to-CCR link?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>FAA AC 150/5345-56B covers the ALCMS and AC 150/5345-10 covers constant current regulators and regulator monitors. IEC 61822 covers constant current regulators, and ICAO Annex 14 and Doc 9157 Part 5 give general guidance. The actual signals and protocol are fixed by the project interface specification.</p></div>
+                </details>
+                </div></div>
+
+            <div class="shell-section" id="go-deeper">
+                <div class="section-tag">Go Deeper</div>
+                <h2>Related ALCMS and Equipment Guides</h2>
+                <div class="related-grid">
+<a class="related-card" href="/alcms.html"><div class="rc-tag">Engineering Guide</div><div class="hl5">ALCMS: Architecture, Design &amp; Maintenance</div></a>
+<a class="related-card" href="/ccr-deep-dive.html"><div class="rc-tag">CCR</div><div class="hl5">CCR Engineering</div></a>
+<a class="related-card" href="/ccr-working-principle.html"><div class="rc-tag">CCR</div><div class="hl5">CCR Working Principle</div></a>
+<a class="related-card" href="/monitored-ccr-l829.html"><div class="rc-tag">Component</div><div class="hl5">Monitored CCR (L-829)</div></a>
+<a class="related-card" href="/ccr-regulator-monitor-l827.html"><div class="rc-tag">Component</div><div class="hl5">CCR Regulator Monitor (L-827)</div></a>
+<a class="related-card" href="/comparison-ccr-remote-control-vs-local-control.html"><div class="rc-tag">Comparison</div><div class="hl5">CCR Remote Control vs Local Control</div></a>
+<a class="related-card" href="/comparison-ccr-monitoring-vs-non-monitoring-system.html"><div class="rc-tag">Comparison</div><div class="hl5">CCR Monitoring vs Non-Monitoring System</div></a>
+<a class="related-card" href="/alcms-event-logging.html"><div class="rc-tag">Logging</div><div class="hl5">ALCMS Event Logging</div></a>
+<a class="related-card" href="/alcms-troubleshooting.html"><div class="rc-tag">Troubleshooting</div><div class="hl5">ALCMS Troubleshooting</div></a>
+                </div>
+            </div>
+
+            <div class="shell-section" id="sources">
+                <div class="section-tag">Sources</div>
+                <h2>Standards and Sources</h2>
+                <ul class="ac-list"><li><b>ICAO Annex 14, Volume I</b> &ndash; Aerodrome Design and Operations, Chapter 8 (electrical systems).</li><li><b>ICAO Doc 9157, Part 5</b> &ndash; Aerodrome Design Manual, Electrical Systems.</li><li><b>FAA AC 150/5345-56B</b> &ndash; Specification for L-890 Airport Lighting Control and Monitoring System (ALCMS).</li><li><b>FAA AC 150/5345-10</b> &ndash; Specification for Constant Current Regulators and Regulator Monitors.</li><li><b>IEC 61822</b> &ndash; Constant current regulators for aeronautical ground lighting.</li><li><b>Project interface specification and equipment manuals</b> &ndash; Signals, protocols and wiring differ between manufacturers, so these govern the actual link.</li></ul>
+                <p class="fig-note">Document titles checked on 4 December 2026. Confirm the current editions before citing, and use the clauses your regulator applies. Terms are in the <a href="/glossary.html">AGL glossary</a>.</p>
+            </div>
+
 <div class="shell-section cta-wrap">
             <div class="academy-cta">
                 <div class="academy-cta-eyebrow"><i class="fa-solid fa-graduation-cap"></i> Precision AGL Academy</div>
@@ -1021,26 +1219,26 @@
                 </div>
                 <p>Learn how each light, sign and circuit works as part of a complete airport lighting system, not just as an isolated diagram.</p>
                 <div class="academy-cta-actions">
-                    <a href="../academy.html" class="academy-btn academy-btn-primary"><i class="fa-solid fa-book-open"></i> Explore AGL Courses</a>
-                    <a href="../index.html#contact" class="academy-btn academy-btn-outline"><i class="fa-solid fa-arrow-right"></i> Start Your AGL Learning Journey</a>
+                    <a href="/academy.html" class="academy-btn academy-btn-primary"><i class="fa-solid fa-book-open"></i> Explore AGL Courses</a>
+                    <a href="/index.html#contact" class="academy-btn academy-btn-outline"><i class="fa-solid fa-arrow-right"></i> Start Your AGL Learning Journey</a>
                 </div>
                 <div class="academy-cta-tagline">See. Understand. Apply. Engineer.</div>
             </div>
             </div>
 
-            <div class="shell-section"><div class="section-tag">Related Entries</div><h2>Continue Exploring</h2><div class="related-grid"><a class="related-card" href="ccr-remote-control.html"><div class="rc-tag">CCR</div><div class="hl5">CCR Remote Control</div></a>
-<a class="related-card" href="alcms-interface.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Interface</div></a>
-<a class="related-card" href="ccr-communication.html"><div class="rc-tag">CCR</div><div class="hl5">CCR Communication</div></a>
-<a class="related-card" href="alcms-communication-architecture.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Communication Architecture</div></a>
-<a class="related-card" href="alcms-failure-flow.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Failure Flow</div></a>
-<a class="related-card" href="alcms-to-runway.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS-to-Runway</div></a>
-<a class="related-card" href="alcms-troubleshooting-flow.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Troubleshooting Flow</div></a>
-<a class="related-card" href="alcms-overview.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Overview</div></a>
-<a class="related-card" href="ccr-control.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">CCR Control</div></a>
-<a class="related-card" href="communication-network.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">Communication Network</div></a>
-<a class="related-card" href="hmi.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">HMI</div></a>
-<a class="related-card" href="local-control.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">Local Control</div></a>
-<a class="related-card" href="ccr-local-control.html"><div class="rc-tag">CCR</div><div class="hl5">CCR Local Control</div></a>
+            <div class="shell-section"><div class="section-tag">Related Entries</div><h2>Continue Exploring</h2><div class="related-grid"><a class="related-card" href="/ccr-remote-control.html"><div class="rc-tag">CCR</div><div class="hl5">CCR Remote Control</div></a>
+<a class="related-card" href="/alcms-interface.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Interface</div></a>
+<a class="related-card" href="/ccr-communication.html"><div class="rc-tag">CCR</div><div class="hl5">CCR Communication</div></a>
+<a class="related-card" href="/alcms-communication-architecture.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Communication Architecture</div></a>
+<a class="related-card" href="/alcms-failure-flow.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Failure Flow</div></a>
+<a class="related-card" href="/alcms-to-runway.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS-to-Runway</div></a>
+<a class="related-card" href="/alcms-troubleshooting-flow.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Troubleshooting Flow</div></a>
+<a class="related-card" href="/alcms-overview.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Overview</div></a>
+<a class="related-card" href="/ccr-control.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">CCR Control</div></a>
+<a class="related-card" href="/communication-network.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">Communication Network</div></a>
+<a class="related-card" href="/hmi.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">HMI</div></a>
+<a class="related-card" href="/local-control.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">Local Control</div></a>
+<a class="related-card" href="/ccr-local-control.html"><div class="rc-tag">CCR</div><div class="hl5">CCR Local Control</div></a>
 </div></div>
 </div>
     </main>
@@ -1048,11 +1246,11 @@
     <footer>
         <p>© 2026 <strong>Precision AGL Academy</strong> · All rights reserved</p>
         <div class="footer-links">
-            <a href="../index.html#about">About</a>
-            <a href="../component-library.html">Components</a>
-            <a href="../agl-comparisons.html">Comparisons</a>
-            <a href="../standards-companion.html">Standards</a>
-            <a href="../index.html#contact">Contact</a>
+            <a href="/index.html#about">About</a>
+            <a href="/component-library.html">Components</a>
+            <a href="/agl-comparisons.html">Comparisons</a>
+            <a href="/standards-companion.html">Standards</a>
+            <a href="/index.html#contact">Contact</a>
         </div>
     </footer>
 
@@ -1415,5 +1613,14 @@
 </script>
 <!-- motion-feature:end -->
 
+    <script>
+        /* push CTA clicks to the GTM dataLayer so enquiries can be traced to pages */
+        document.addEventListener('click', function (e) {
+            var a = e.target.closest ? e.target.closest('a.academy-btn, a.nav-cta') : null;
+            if (!a) return;
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({ event: 'cta_click', cta_text: a.textContent.trim(), cta_url: a.getAttribute('href'), cta_location: a.closest('.academy-cta') ? 'academy_cta_block' : 'nav', page_path: location.pathname });
+        });
+    </script>
 </body>
 </html>

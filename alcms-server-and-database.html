@@ -3,31 +3,36 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ALCMS Server and Database: Control Architecture &amp; System Interfaces</title>
+    <title>What Do the ALCMS Server and Database Do?</title>
     <meta name="description" content="What do the ALCMS server and database do? A visual guide to how the server links screens and CCRs, what the database stores, and how redundancy protects it." />
-    <meta name="author" content="Precision AGL Academy" />
-    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Rahul Sharma" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="https://rahulsharmaagl.in/alcms-server-and-database.html" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://rahulsharmaagl.in/alcms-server-and-database.html" />
-    <meta property="og:title" content="ALCMS Server and Database: Control Architecture &amp; System Interfaces" />
+    <meta property="og:title" content="What Do the ALCMS Server and Database Do?" />
     <meta property="og:description" content="What do the ALCMS server and database do? A visual guide to how the server links screens and CCRs, what the database stores, and how redundancy protects it." />
     <meta property="og:site_name" content="Precision AGL Academy" />
-    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:image" content="https://rahulsharmaagl.in/assets/og-alcms-server-and-database.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Diagram of the ALCMS server and database: screens, primary and standby servers, the database contents, CCRs and field controllers, and a scheduled backup store" />
+    <meta property="article:author" content="Rahul Sharma" />
+    <meta property="article:modified_time" content="2026-12-04" />
+    <meta property="article:section" content="AGL Visual Encyclopedia" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://rahulsharmaagl.in/alcms-server-and-database.html" />
-    <meta name="twitter:title" content="ALCMS Server and Database: Control Architecture &amp; System Interfaces" />
+    <meta name="twitter:title" content="What Do the ALCMS Server and Database Do?" />
     <meta name="twitter:description" content="What do the ALCMS server and database do? A visual guide to how the server links screens and CCRs, what the database stores, and how redundancy protects it." />
     <meta name="twitter:image" content="https://rahulsharmaagl.in/assets/og-alcms-server-and-database.jpg" />
+    <meta name="twitter:image:alt" content="Diagram of the ALCMS server and database: screens, primary and standby servers, the database contents, CCRs and field controllers, and a scheduled backup store" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Article",
+  "@type": "TechArticle",
   "@id": "https://rahulsharmaagl.in/alcms-server-and-database.html#article",
-  "headline": "ALCMS Server and Database: Control Architecture & System Interfaces",
+  "headline": "What do the ALCMS server and database do?",
   "description": "What do the ALCMS server and database do? A visual guide to how the server links screens and CCRs, what the database stores, and how redundancy protects it.",
   "url": "https://rahulsharmaagl.in/alcms-server-and-database.html",
   "mainEntityOfPage": "https://rahulsharmaagl.in/alcms-server-and-database.html",
@@ -38,8 +43,7 @@
     "url": "https://rahulsharmaagl.in/agl-visual-encyclopedia.html"
   },
   "author": {
-    "@type": "Organization",
-    "name": "Precision AGL Academy"
+    "@id": "https://rahulsharmaagl.in/rahul-sharma.html#person"
   },
   "publisher": {
     "@type": "Organization",
@@ -54,7 +58,29 @@
   },
   "breadcrumb": {
     "@id": "https://rahulsharmaagl.in/alcms-server-and-database.html#breadcrumb"
-  }
+  },
+  "dateModified": "2026-12-04",
+  "reviewedBy": {
+    "@id": "https://rahulsharmaagl.in/rahul-sharma.html#person"
+  },
+  "citation": [
+    {
+      "@type": "CreativeWork",
+      "name": "ICAO Annex 14, Volume I - Aerodrome Design and Operations, Chapter 8 (electrical systems)."
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "ICAO Doc 9157, Part 5 - Aerodrome Design Manual, Electrical Systems."
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "FAA AC 150/5345-56B - Specification for L-890 Airport Lighting Control and Monitoring System (ALCMS)."
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Manufacturer manuals and project specification - Redundancy, backup, standby power and access rules vary with the system and the project."
+    }
+  ]
 }
 </script>
     <script type="application/ld+json">
@@ -145,11 +171,63 @@
         "@type": "Answer",
         "text": "Only authorised, named users. Changes to circuits, interlocks or rights should be controlled and recorded in the audit trail, because they affect how the airfield lighting responds to commands."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between the ALCMS server and the database server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The ALCMS server runs the control logic and talks to the screens and the field. The database server stores the configuration, state and history. In some designs they are one machine and in others they are separate, so check your project documents."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often should the ALCMS database be backed up?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On a schedule set by the airport's policy and the design, with the copies kept separately. Test restoring from the backup, not only making it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which standards cover the ALCMS server and database?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FAA AC 150/5345-56B covers the ALCMS and ICAO Doc 9157 Part 5 gives guidance on electrical systems. The manufacturer manuals and the project specification set the redundancy, backup and access rules."
+      }
     }
   ],
   "isPartOf": {
     "@id": "https://rahulsharmaagl.in/alcms-server-and-database.html#article"
   }
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://rahulsharmaagl.in/rahul-sharma.html#person",
+  "name": "Rahul Sharma",
+  "url": "https://rahulsharmaagl.in/rahul-sharma.html",
+  "jobTitle": "Airfield Ground Lighting (AGL) Specialist",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Precision AGL Solutions"
+  },
+  "knowsAbout": [
+    "Airfield ground lighting",
+    "ICAO Annex 14",
+    "FAA advisory circulars",
+    "Constant current regulators",
+    "Photometric testing of airfield lights"
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/in/rahulsharmaagl",
+    "https://www.youtube.com/@rahulsharmaagl",
+    "https://www.researchgate.net/profile/Rahul-Sharma-400",
+    "https://independent.academia.edu/CreativeTradingFaridabad",
+    "https://www.instagram.com/aglrahulsharma"
+  ]
 }
 </script>
 <script type="application/ld+json">
@@ -244,6 +322,7 @@
   ]
 }
 </script>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -888,6 +967,32 @@
         .dz-hint.hide{opacity:0;}
         @media(max-width:600px){.dz-hint{white-space:normal;text-align:center;width:max-content;max-width:90%;}.dz-tools button.dz-fit{display:none;}}
         /* dz-feature:end */
+    
+        /* ── SEO upgrade 4 Dec 2026: byline, answer box, jump links, tables (reuses site palette) ── */
+        .byline{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:18px;font-size:13px;letter-spacing:.3px;color:var(--grey-dim);}
+        .byline i{color:var(--gold-dim);margin-right:6px;}
+        .byline a,.answer-box .ab-more a,.ac-list a,.ac-p a,table.cfg td a,.fig-note a{color:var(--gold);text-decoration:underline;text-underline-offset:3px;}
+        .answer-box{margin-top:22px;padding:22px 26px;background:rgba(53,208,127,.06);border:1px solid rgba(53,208,127,.28);border-left:4px solid var(--green);border-radius:12px;max-width:900px;}
+        .answer-box .ab-label{font-weight:700;font-size:12px;letter-spacing:2.2px;text-transform:uppercase;color:var(--green);margin-bottom:8px;}
+        .answer-box .ab-a{font-size:17px;line-height:1.7;color:var(--white);margin:0;}
+        .answer-box .ab-a b{color:var(--green);}
+        .answer-box .ab-more{margin-top:12px;font-size:13.5px;line-height:1.6;color:var(--text);}
+        .toc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px;font-size:13px;}
+        .toc .toc-label{font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--grey-dim);margin-right:4px;}
+        .toc a{padding:5px 12px;border:1px solid var(--border);border-radius:100px;color:var(--text);text-decoration:none;background:rgba(255,255,255,.03);transition:var(--transition);}
+        .toc a:hover,.toc a:focus-visible{border-color:var(--gold);color:var(--gold);outline:none;}
+        .shell-section[id],.fact-card[id]{scroll-margin-top:90px;}
+        .shell-section h3{font-family:'Barlow Condensed',sans-serif;font-size:21px;font-weight:700;letter-spacing:1px;color:var(--white);margin:26px 0 8px;}
+        .ac-p{color:var(--text);line-height:1.7;margin:0 0 14px;max-width:880px;}
+        .ac-p b,.ac-list b{color:var(--white);}
+        .ac-list{margin:0 0 14px 22px;max-width:880px;color:var(--text);line-height:1.7;}
+        .ac-list li{margin-bottom:8px;}
+        .cfg-wrap{overflow-x:auto;margin:18px 0 6px;border:1px solid var(--border);border-radius:10px;}
+        table.cfg{width:100%;min-width:680px;border-collapse:collapse;font-size:14.5px;}
+        table.cfg th{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);text-align:left;padding:12px 14px;background:var(--card);}
+        table.cfg td{padding:11px 14px;border-top:1px solid var(--border);vertical-align:top;color:var(--text);line-height:1.5;}
+        table.cfg td:first-child{color:var(--white);font-weight:600;white-space:nowrap;}
+        @media(max-width:600px){.answer-box{padding:18px 18px}.answer-box .ab-a{font-size:16px}}
     </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
 <link rel="icon" type="image/png" href="/favicon.png"/>
@@ -902,19 +1007,19 @@
 </head>
 <body>
 <nav id="navbar">
-<a href="../index.html" class="nav-logo">PRECISION AGL <span>ACADEMY</span></a>
+<a href="/index.html" class="nav-logo">PRECISION AGL <span>ACADEMY</span></a>
 <ul class="nav-links" id="navLinks">
-<li><a href="../index.html#about">About</a></li>
-<li><a href="../knowledge-hub.html" class="active">Knowledge Hub</a></li>
-<li><a href="../component-library.html">Components</a></li>
-<li><a href="../agl-comparisons.html">Comparisons</a></li>
-<li><a href="../standards-companion.html">Standards</a></li>
-<li><a href="../index.html#contact">Contact</a></li>
+<li><a href="/index.html#about">About</a></li>
+<li><a href="/knowledge-hub.html" class="active">Knowledge Hub</a></li>
+<li><a href="/component-library.html">Components</a></li>
+<li><a href="/agl-comparisons.html">Comparisons</a></li>
+<li><a href="/standards-companion.html">Standards</a></li>
+<li><a href="/index.html#contact">Contact</a></li>
 </ul>
-<a href="../index.html#contact" class="nav-cta">Get in Touch</a>
+<a href="/index.html#contact" class="nav-cta">Get in Touch</a>
 <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </nav>
-<div class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="../knowledge-hub.html">Knowledge Hub</a><span>/</span><a href="../agl-visual-encyclopedia.html">AGL Visual Encyclopedia</a><span>/</span><span class="current">ALCMS Server and Database</span></div>
+<div class="breadcrumb"><a href="/index.html">Home</a><span>/</span><a href="/knowledge-hub.html">Knowledge Hub</a><span>/</span><a href="/agl-visual-encyclopedia.html">AGL Visual Encyclopedia</a><span>/</span><span class="current">ALCMS Server and Database</span></div>
 <main>
 <div class="container">
 <div class="section-label">AGL Visual Encyclopedia <span class="entry-tag">ENTRY 14 &middot; AIRFIELD LIGHTING CONTROL &amp; ALCMS</span></div>
@@ -922,6 +1027,14 @@
 <h1>What do the ALCMS <span class="accent">server and database</span> do?</h1>
 <p class="sub">The server turns screen commands into field commands and collects status back. The database remembers the configuration, the current state and the history.</p>
 </div>
+
+            <p class="byline"><span><i class="fa-solid fa-user-pen"></i>By <a href="/rahul-sharma.html" rel="author">Rahul Sharma</a>, AGL specialist</span><span><i class="fa-solid fa-calendar-check"></i>Reviewed and updated <time datetime="2026-12-04">4 December 2026</time></span><span><i class="fa-solid fa-scale-balanced"></i>Basis: ICAO Doc 9157 Part 5 &middot; FAA AC 150/5345-56B</span></p>
+            <aside class="answer-box" aria-label="Quick answer">
+                <div class="ab-label"><i class="fa-solid fa-bolt"></i> Quick answer</div>
+                <p class="ab-a">The <b>ALCMS server</b> is the central computer of the control system: it takes commands from operator screens, sends them to CCRs and field controllers, collects status and alarms, and applies the control logic and interlocks. The <b>database</b> holds the configuration, the current state of each device and the history of events, alarms and operator actions.</p>
+                <p class="ab-more">See the <a href="/component-alcms-server.html">ALCMS server</a> and <a href="/component-alcms-database-server.html">database server</a> components, and the <a href="/alcms.html">ALCMS engineering guide</a>.</p>
+            </aside>
+            <div class="toc" role="navigation" aria-label="On this page"><span class="toc-label">Jump to</span><a href="#definition">Definition</a><a href="#database">Database contents</a><a href="#protection">Protection</a><a href="#checks">Checks</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></div>
 <div class="diagram-card">
 <svg viewBox="0 0 940 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ALCMS server and database. Operator and maintenance screens connect to a primary ALCMS server. A standby server stays in sync with it. The server uses a database that holds configuration, device state, event and alarm log, users and rights, and an audit trail. The server exchanges commands and status with CCRs and field controllers, and the database is copied to a backup store on a schedule."><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c8d8f0"/></marker><marker id="as" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c8d8f0"/></marker></defs><rect x="20" y="30" width="190" height="70" rx="10" fill="#0d1e38" stroke="#00d4ff" stroke-width="1.5"/><text x="115.0" y="62.0" text-anchor="middle" fill="#f0f4ff" font-family="Barlow,Arial,sans-serif" font-size="15" font-weight="700">Tower / ATC screen</text><text x="115.0" y="81.0" text-anchor="middle" fill="#c8d8f0" font-family="Barlow,Arial,sans-serif" font-size="12">operator client</text><path d="M210 65 L290 195" stroke="#00d4ff" stroke-width="1.5" fill="none" marker-end="url(#ar)" marker-start="url(#as)"/><rect x="20" y="130" width="190" height="70" rx="10" fill="#0d1e38" stroke="#00d4ff" stroke-width="1.5"/><text x="115.0" y="162.0" text-anchor="middle" fill="#f0f4ff" font-family="Barlow,Arial,sans-serif" font-size="15" font-weight="700">Maintenance screen</text><text x="115.0" y="181.0" text-anchor="middle" fill="#c8d8f0" font-family="Barlow,Arial,sans-serif" font-size="12">engineer client</text><path d="M210 165 L290 195" stroke="#00d4ff" stroke-width="1.5" fill="none" marker-end="url(#ar)" marker-start="url(#as)"/><rect x="20" y="230" width="190" height="70" rx="10" fill="#0d1e38" stroke="#00d4ff" stroke-width="1.5"/><text x="115.0" y="262.0" text-anchor="middle" fill="#f0f4ff" font-family="Barlow,Arial,sans-serif" font-size="15" font-weight="700">Remote / web client</text><text x="115.0" y="281.0" text-anchor="middle" fill="#c8d8f0" font-family="Barlow,Arial,sans-serif" font-size="12">if provided</text><path d="M210 265 L290 195" stroke="#00d4ff" stroke-width="1.5" fill="none" marker-end="url(#ar)" marker-start="url(#as)"/><rect x="290" y="100" width="190" height="70" rx="10" fill="#0d1e38" stroke="#FFB400" stroke-width="2"/><text x="385.0" y="132.0" text-anchor="middle" fill="#f0f4ff" font-family="Barlow,Arial,sans-serif" font-size="15" font-weight="700">Primary server</text><text x="385.0" y="151.0" text-anchor="middle" fill="#c8d8f0" font-family="Barlow,Arial,sans-serif" font-size="12">control logic, comms</text><rect x="290" y="230" width="190" height="70" rx="10" fill="#0d1e38" stroke="#FFB400" stroke-width="1.5"/><text x="385.0" y="262.0" text-anchor="middle" fill="#f0f4ff" font-family="Barlow,Arial,sans-serif" font-size="15" font-weight="700">Standby server</text><text x="385.0" y="281.0" text-anchor="middle" fill="#c8d8f0" font-family="Barlow,Arial,sans-serif" font-size="12">follows primary</text><path d="M385 170 L385 230" stroke="#FFB400" stroke-width="2" fill="none" marker-end="url(#ar)" marker-start="url(#as)"/><text x="395" y="204" fill="#c8d8f0" font-family="Barlow,Arial,sans-serif" font-size="11">sync</text><rect x="560" y="70" width="170" height="250" rx="10" fill="#0d1e38" stroke="#35d07f" stroke-width="2"/><text x="645" y="98" text-anchor="middle" fill="#35d07f" font-family="Barlow,Arial,sans-serif" font-size="15" font-weight="700">DATABASE</text><rect x="578" y="112" width="134" height="30" rx="5" fill="rgba(53,208,127,0.08)" stroke="rgba(53,208,127,0.35)"/><text x="645" y="132" text-anchor="middle" fill="#f0f4ff" font-family="Barlow,Arial,sans-serif" font-size="13">Configuration</text><rect x="578" y="152" width="134" height="30" rx="5" fill="rgba(53,208,127,0.08)" stroke="rgba(53,208,127,0.35)"/><text x="645" y="172" text-anchor="middle" fill="#f0f4ff" font-family="Barlow,Arial,sans-serif" font-size="13">Device state</text><rect x="578" y="192" width="134" height="30" rx="5" fill="rgba(53,208,127,0.08)" stroke="rgba(53,208,127,0.35)"/><text x="645" y="212" text-anchor="middle" fill="#f0f4ff" font-family="Barlow,Arial,sans-serif" font-size="13">Event / alarm log</text><rect x="578" y="232" width="134" height="30" rx="5" fill="rgba(53,208,127,0.08)" stroke="rgba(53,208,127,0.35)"/><text x="645" y="252" text-anchor="middle" fill="#f0f4ff" font-family="Barlow,Arial,sans-serif" font-size="13">Users and rights</text><rect x="578" y="272" width="134" height="30" rx="5" fill="rgba(53,208,127,0.08)" stroke="rgba(53,208,127,0.35)"/><text x="645" y="292" text-anchor="middle" fill="#f0f4ff" font-family="Barlow,Arial,sans-serif" font-size="13">Audit trail</text><path d="M480 135 L560 170" stroke="#35d07f" stroke-width="2" fill="none" marker-end="url(#ar)" marker-start="url(#as)"/><path d="M480 265 L560 240" stroke="#35d07f" stroke-width="1.5" fill="none" marker-end="url(#ar)" marker-start="url(#as)"/><rect x="780" y="60" width="140" height="64" rx="10" fill="#0d1e38" stroke="#E63946" stroke-width="1.5"/><text x="850.0" y="89.0" text-anchor="middle" fill="#f0f4ff" font-family="Barlow,Arial,sans-serif" font-size="15" font-weight="700">CCRs</text><text x="850.0" y="108.0" text-anchor="middle" fill="#c8d8f0" font-family="Barlow,Arial,sans-serif" font-size="12">status, alarms</text><rect x="780" y="160" width="140" height="64" rx="10" fill="#0d1e38" stroke="#E63946" stroke-width="1.5"/><text x="850.0" y="189.0" text-anchor="middle" fill="#f0f4ff" font-family="Barlow,Arial,sans-serif" font-size="15" font-weight="700">Field controllers</text><text x="850.0" y="208.0" text-anchor="middle" fill="#c8d8f0" font-family="Barlow,Arial,sans-serif" font-size="12">commands</text><rect x="780" y="260" width="140" height="64" rx="10" fill="#0d1e38" stroke="#00d4ff" stroke-width="1.5"/><text x="850.0" y="289.0" text-anchor="middle" fill="#f0f4ff" font-family="Barlow,Arial,sans-serif" font-size="15" font-weight="700">Backup store</text><text x="850.0" y="308.0" text-anchor="middle" fill="#c8d8f0" font-family="Barlow,Arial,sans-serif" font-size="12">scheduled copies</text><path d="M480 125 L780 92" stroke="#E63946" stroke-width="1.5" fill="none" marker-end="url(#ar)" marker-start="url(#as)"/><path d="M480 150 L780 190" stroke="#E63946" stroke-width="1.5" fill="none" marker-end="url(#ar)" marker-start="url(#as)"/><path d="M730 290 L780 292" stroke="#00d4ff" stroke-width="1.5" fill="none" marker-end="url(#ar)"/><text x="470" y="368" text-anchor="middle" font-family="Barlow,Arial,sans-serif" fill="#c8d8f0" font-size="13">Clients ↔ server ↔ field equipment; the database keeps configuration, state and history</text></svg>
 <button type="button" class="dz-btn dz-open"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> View full diagram</button>
@@ -932,7 +1045,7 @@
 <div class="legend"><span class="dot red"></span>field equipment</div>
 </div>
 </div>
-<div class="fact-card">
+<div class="fact-card" id="definition">
 <div class="label">The Fact <span class="badge"><i class="fa-solid fa-server"></i> Central system</span></div>
                 <h2>ALCMS Server and Database: Definition and Key Facts</h2>
 <p>The <b>ALCMS server</b> is the central computer of the control system. It takes <b>commands</b> from operator screens, sends them to <b>CCRs and field controllers</b>, collects <b>status and alarms</b> back, and applies the control logic and interlocks. The <b>database</b> holds the <b>configuration</b> (circuits, CCRs, zones, users and rights), the <b>current state</b> of each device and the <b>history</b> of events, alarms and operator actions.</p>
@@ -949,22 +1062,95 @@
 </div>
 <div class="note"><span class="icon"><i class="fa-solid fa-circle-info"></i></span>Awareness schematic only. Architecture, failover behaviour, database design, backup schedules and security measures come from the manufacturer, the system design and the airport requirements.</div>
 </div>
-<div class="entry-nav">
-                <a href="plc-io-modules.html"><i class="fa-solid fa-arrow-left"></i> Entry 13 &middot; PLC I/O modules</a>
-                <a href="circuit-status.html">Entry 15 &middot; Circuit status <i class="fa-solid fa-arrow-right"></i></a>
+
+            <div class="shell-section" id="database">
+                <div class="section-tag">Database contents</div>
+                <h2>What the ALCMS Database Holds</h2>
+<div class="cfg-wrap"><table class="cfg"><thead><tr><th>Content</th><th>What it is</th></tr></thead><tbody><tr><td>Configuration</td><td>Circuits, CCRs, zones, users and rights</td></tr><tr><td>Device state</td><td>The current state of each device</td></tr><tr><td>History</td><td>Events, alarms and operator actions. See <a href="/alcms-event-logging.html">ALCMS event logging</a></td></tr><tr><td>Audit trail</td><td>A record of who changed what</td></tr></tbody></table></div>
+            </div>
+
+            <div class="shell-section" id="protection">
+                <div class="section-tag">Protection</div>
+                <h2>How the Central System Is Protected</h2>
+<p class="ac-p">Because the whole airfield is controlled through it, the central system is usually protected in several ways at once.</p><div class="cfg-wrap"><table class="cfg"><thead><tr><th>Protection</th><th>What it does</th></tr></thead><tbody><tr><td>Primary and standby servers</td><td>The database is kept in step, so the standby can take over</td></tr><tr><td>Separate backups</td><td>Scheduled copies kept apart from the live system</td></tr><tr><td>Standby power</td><td>Keeps the system running through a supply loss. See <a href="/standby-power-ups.html">standby power and UPS</a></td></tr><tr><td>Synchronized time</td><td>One shared clock, via NTP/GPS. See <a href="/time-synchronization-ntp-gps.html">time synchronization</a></td></tr><tr><td>Controlled access</td><td>Named users, with changes recorded</td></tr></tbody></table></div>
+            </div>
+
+            <div class="shell-section" id="checks">
+                <div class="section-tag">Checks</div>
+                <h2>Pointers for Commissioning and Maintenance</h2>
+<ul class="ac-list"><li><b>Prove the failover.</b> Confirm the standby takes over and the database stays in step.</li><li><b>Prove the restore.</b> Test restoring from a backup, not just making copies.</li><li><b>Document local control.</b> If the server is lost, the lights depend on the design, so the failover and local-control procedures should be written down and tested.</li><li><b>Limit changes.</b> Confirm who can change the configuration and that changes appear in the audit trail.</li><li><b>Reuse the history.</b> Event and alarm history is also raw material for root cause work. See <a href="/division-21-root-cause-analysis-database.html">Division 21: root cause analysis database</a>.</li></ul>
+            </div>
+
+            <div class="entry-nav">
+                <a href="/plc-io-modules.html"><i class="fa-solid fa-arrow-left"></i> Entry 13 &middot; PLC I/O modules</a>
+                <a href="/circuit-status.html">Entry 15 &middot; Circuit status <i class="fa-solid fa-arrow-right"></i></a>
             </div>
 <div class="shell-section" id="faq">
 <div class="section-tag">FAQ</div>
 <h2>Frequently Asked Questions</h2>
 <div class="faq-list">
-<details class="faq-item"><summary><span class="faq-num">Q1</span><span class="faq-q">What does the ALCMS server do?</span><i class="fa-solid fa-chevron-down chev"></i></summary><div class="faq-a"><p>It is the central computer. It receives commands from operator screens, sends them to the field controllers and CCRs, collects their status and alarms, applies the control logic and interlocks, and records events. Operators work through client screens, not on the server itself.</p></div></details>
-<details class="faq-item"><summary><span class="faq-num">Q2</span><span class="faq-q">What is stored in the ALCMS database?</span><i class="fa-solid fa-chevron-down chev"></i></summary><div class="faq-a"><p>Typically the system configuration (circuits, CCRs, zones, users and rights), the current state of each device, and the history of events, alarms and operator actions. The exact structure depends on the manufacturer.</p></div></details>
-<details class="faq-item"><summary><span class="faq-num">Q3</span><span class="faq-q">What happens to the lights if the server fails?</span><i class="fa-solid fa-chevron-down chev"></i></summary><div class="faq-a"><p>That depends on the design. Field controllers and CCRs usually keep their last state or can be run from local control, while the central screens lose status or control until a standby server takes over. The failure flow for your system should be documented and tested.</p></div></details>
-<details class="faq-item"><summary><span class="faq-num">Q4</span><span class="faq-q">Why use a primary and a standby server?</span><i class="fa-solid fa-chevron-down chev"></i></summary><div class="faq-a"><p>So one failure does not take away central control and monitoring. The standby follows the primary and its database is kept in step, so it can take over automatically or by operator action. Failover should be tested, not assumed.</p></div></details>
-<details class="faq-item"><summary><span class="faq-num">Q5</span><span class="faq-q">Why is backup needed if the database is already mirrored?</span><i class="fa-solid fa-chevron-down chev"></i></summary><div class="faq-a"><p>A mirrored copy repeats mistakes and corruption as well as good data. Separate, regular backups of configuration and logs allow recovery after a bad change, a failed disk or a cyber incident.</p></div></details>
-<details class="faq-item"><summary><span class="faq-num">Q6</span><span class="faq-q">Who should be able to change the configuration?</span><i class="fa-solid fa-chevron-down chev"></i></summary><div class="faq-a"><p>Only authorised, named users. Changes to circuits, interlocks or rights should be controlled and recorded in the audit trail, because they affect how the airfield lighting responds to commands.</p></div></details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q1</span><span class="faq-q">What does the ALCMS server do?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>It is the central computer. It receives commands from operator screens, sends them to the field controllers and CCRs, collects their status and alarms, applies the control logic and interlocks, and records events. Operators work through client screens, not on the server itself.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q2</span><span class="faq-q">What is stored in the ALCMS database?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>Typically the system configuration (circuits, CCRs, zones, users and rights), the current state of each device, and the history of events, alarms and operator actions. The exact structure depends on the manufacturer.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q3</span><span class="faq-q">What happens to the lights if the server fails?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>That depends on the design. Field controllers and CCRs usually keep their last state or can be run from local control, while the central screens lose status or control until a standby server takes over. The failure flow for your system should be documented and tested.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q4</span><span class="faq-q">Why use a primary and a standby server?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>So one failure does not take away central control and monitoring. The standby follows the primary and its database is kept in step, so it can take over automatically or by operator action. Failover should be tested, not assumed.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q5</span><span class="faq-q">Why is backup needed if the database is already mirrored?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>A mirrored copy repeats mistakes and corruption as well as good data. Separate, regular backups of configuration and logs allow recovery after a bad change, a failed disk or a cyber incident.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q6</span><span class="faq-q">Who should be able to change the configuration?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>Only authorised, named users. Changes to circuits, interlocks or rights should be controlled and recorded in the audit trail, because they affect how the airfield lighting responds to commands.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q7</span><span class="faq-q">What is the difference between the ALCMS server and the database server?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>The ALCMS server runs the control logic and talks to the screens and the field. The database server stores the configuration, state and history. In some designs they are one machine and in others they are separate, so check your project documents.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q8</span><span class="faq-q">How often should the ALCMS database be backed up?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>On a schedule set by the airport's policy and the design, with the copies kept separately. Test restoring from the backup, not only making it.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q9</span><span class="faq-q">Which standards cover the ALCMS server and database?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>FAA AC 150/5345-56B covers the ALCMS and ICAO Doc 9157 Part 5 gives guidance on electrical systems. The manufacturer manuals and the project specification set the redundancy, backup and access rules.</p></div>
+                </details>
+                </div>
 </div>
-</div>
+
+
+            <div class="shell-section" id="go-deeper">
+                <div class="section-tag">Go Deeper</div>
+                <h2>Related ALCMS and Equipment Guides</h2>
+                <div class="related-grid">
+<a class="related-card" href="/alcms.html"><div class="rc-tag">Engineering Guide</div><div class="hl5">ALCMS: Architecture, Design &amp; Maintenance</div></a>
+<a class="related-card" href="/component-alcms-server.html"><div class="rc-tag">Component</div><div class="hl5">ALCMS Server</div></a>
+<a class="related-card" href="/component-alcms-database-server.html"><div class="rc-tag">Component</div><div class="hl5">ALCMS Database Server</div></a>
+<a class="related-card" href="/alcms-communication-architecture.html"><div class="rc-tag">Architecture</div><div class="hl5">ALCMS Communication Architecture</div></a>
+<a class="related-card" href="/alcms-event-logging.html"><div class="rc-tag">Logging</div><div class="hl5">ALCMS Event Logging</div></a>
+<a class="related-card" href="/network-redundancy.html"><div class="rc-tag">Network</div><div class="hl5">Network Redundancy</div></a>
+<a class="related-card" href="/standby-power-ups.html"><div class="rc-tag">Power</div><div class="hl5">Standby Power and UPS</div></a>
+<a class="related-card" href="/division-21-root-cause-analysis-database.html"><div class="rc-tag">Root Cause</div><div class="hl5">Division 21: Root Cause Analysis Database</div></a>
+<a class="related-card" href="/alcms-failure-flow.html"><div class="rc-tag">Failure</div><div class="hl5">ALCMS Failure Flow</div></a>
+                </div>
+            </div>
+
+            <div class="shell-section" id="sources">
+                <div class="section-tag">Sources</div>
+                <h2>Standards and Sources</h2>
+                <ul class="ac-list"><li><b>ICAO Annex 14, Volume I</b> &ndash; Aerodrome Design and Operations, Chapter 8 (electrical systems).</li><li><b>ICAO Doc 9157, Part 5</b> &ndash; Aerodrome Design Manual, Electrical Systems.</li><li><b>FAA AC 150/5345-56B</b> &ndash; Specification for L-890 Airport Lighting Control and Monitoring System (ALCMS).</li><li><b>Manufacturer manuals and project specification</b> &ndash; Redundancy, backup, standby power and access rules vary with the system and the project.</li></ul>
+                <p class="fig-note">Document titles checked on 4 December 2026. Confirm the current editions before citing, and use the clauses your regulator applies. Terms are in the <a href="/glossary.html">AGL glossary</a>.</p>
+            </div>
 
 <div class="shell-section cta-wrap">
             <div class="academy-cta">
@@ -983,8 +1169,8 @@
                 </div>
                 <p>Learn how each light, sign and circuit works as part of a complete airport lighting system, not just as an isolated diagram.</p>
                 <div class="academy-cta-actions">
-                    <a href="../academy.html" class="academy-btn academy-btn-primary"><i class="fa-solid fa-book-open"></i> Explore AGL Courses</a>
-                    <a href="../index.html#contact" class="academy-btn academy-btn-outline"><i class="fa-solid fa-arrow-right"></i> Start Your AGL Learning Journey</a>
+                    <a href="/academy.html" class="academy-btn academy-btn-primary"><i class="fa-solid fa-book-open"></i> Explore AGL Courses</a>
+                    <a href="/index.html#contact" class="academy-btn academy-btn-outline"><i class="fa-solid fa-arrow-right"></i> Start Your AGL Learning Journey</a>
                 </div>
                 <div class="academy-cta-tagline">See. Understand. Apply. Engineer.</div>
             </div>
@@ -994,19 +1180,19 @@
 <div class="section-tag">Related Entries</div>
 <h2>Continue Exploring</h2>
 <div class="related-grid">
-<a class="related-card" href="alcms-overview.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Overview</div></a>
-<a class="related-card" href="alcms-event-logging.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Event Logging</div></a>
-<a class="related-card" href="time-synchronization-ntp-gps.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">Time Synchronization (NTP/GPS)</div></a>
-<a class="related-card" href="alcms-communication-architecture.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Communication Architecture</div></a>
-<a class="related-card" href="alcms-failure-flow.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Failure Flow</div></a>
-<a class="related-card" href="network-redundancy.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">Network Redundancy</div></a>
-<a class="related-card" href="standby-power-ups.html"><div class="rc-tag">CCR &amp; Power</div><div class="hl5">Standby Power / UPS</div></a>
-<a class="related-card" href="alcms-troubleshooting-flow.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Troubleshooting Flow</div></a>
-<a class="related-card" href="alcms-to-ccr.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS-to-CCR</div></a>
-<a class="related-card" href="alcms-troubleshooting.html"><div class="rc-tag">Failure &amp; Troubleshooting</div><div class="hl5">ALCMS Troubleshooting</div></a>
-<a class="related-card" href="alarm-monitoring.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">Alarm Monitoring</div></a>
-<a class="related-card" href="alcms-interface.html"><div class="rc-tag">Testing &amp; Commissioning</div><div class="hl5">ALCMS Interface</div></a>
-<a class="related-card" href="../agl-visual-encyclopedia.html"><div class="rc-tag">Full Index</div><div class="hl5">AGL Visual Encyclopedia</div></a>
+<a class="related-card" href="/alcms-overview.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Overview</div></a>
+<a class="related-card" href="/alcms-event-logging.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Event Logging</div></a>
+<a class="related-card" href="/time-synchronization-ntp-gps.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">Time Synchronization (NTP/GPS)</div></a>
+<a class="related-card" href="/alcms-communication-architecture.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Communication Architecture</div></a>
+<a class="related-card" href="/alcms-failure-flow.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Failure Flow</div></a>
+<a class="related-card" href="/network-redundancy.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">Network Redundancy</div></a>
+<a class="related-card" href="/standby-power-ups.html"><div class="rc-tag">CCR &amp; Power</div><div class="hl5">Standby Power / UPS</div></a>
+<a class="related-card" href="/alcms-troubleshooting-flow.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS Troubleshooting Flow</div></a>
+<a class="related-card" href="/alcms-to-ccr.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">ALCMS-to-CCR</div></a>
+<a class="related-card" href="/alcms-troubleshooting.html"><div class="rc-tag">Failure &amp; Troubleshooting</div><div class="hl5">ALCMS Troubleshooting</div></a>
+<a class="related-card" href="/alarm-monitoring.html"><div class="rc-tag">Control &amp; ALCMS</div><div class="hl5">Alarm Monitoring</div></a>
+<a class="related-card" href="/alcms-interface.html"><div class="rc-tag">Testing &amp; Commissioning</div><div class="hl5">ALCMS Interface</div></a>
+<a class="related-card" href="/agl-visual-encyclopedia.html"><div class="rc-tag">Full Index</div><div class="hl5">AGL Visual Encyclopedia</div></a>
 </div>
 </div>
 </div>
@@ -1015,11 +1201,11 @@
 <footer>
         <p>© 2026 <strong>Precision AGL Academy</strong> · All rights reserved</p>
         <div class="footer-links">
-            <a href="../index.html#about">About</a>
-            <a href="../component-library.html">Components</a>
-            <a href="../agl-comparisons.html">Comparisons</a>
-            <a href="../standards-companion.html">Standards</a>
-            <a href="../index.html#contact">Contact</a>
+            <a href="/index.html#about">About</a>
+            <a href="/component-library.html">Components</a>
+            <a href="/agl-comparisons.html">Comparisons</a>
+            <a href="/standards-companion.html">Standards</a>
+            <a href="/index.html#contact">Contact</a>
         </div>
     </footer>
 
@@ -1382,5 +1568,14 @@
 </script>
 <!-- motion-feature:end -->
 
+    <script>
+        /* push CTA clicks to the GTM dataLayer so enquiries can be traced to pages */
+        document.addEventListener('click', function (e) {
+            var a = e.target.closest ? e.target.closest('a.academy-btn, a.nav-cta') : null;
+            if (!a) return;
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({ event: 'cta_click', cta_text: a.textContent.trim(), cta_url: a.getAttribute('href'), cta_location: a.closest('.academy-cta') ? 'academy_cta_block' : 'nav', page_path: location.pathname });
+        });
+    </script>
 </body>
 </html>
