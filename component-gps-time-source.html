@@ -6,7 +6,7 @@
     <title>GPS Time Source for AGL: Function, Construction &amp; Testing</title>
     <meta name="description" content="GPS time source: GNSS-disciplined timing for AGL/ALCMS — PPS accuracy, holdover, IEEE 1588 and NMEA standards, antenna siting and troubleshooting." />
     <meta name="keywords" content="GPS time source, AGL, GNSS timing, ALCMS synchronization, PPS accuracy, IEEE 1588, airfield lighting control" />
-    <meta name="author" content="Precision AGL Academy" />
+    <meta name="author" content="Rahul Sharma" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
     <link rel="canonical" href="https://rahulsharmaagl.in/component-gps-time-source.html" />
@@ -23,20 +23,130 @@
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="GPS Time Source – AGL Component Library by Precision AGL Academy" />
-    <meta property="article:author" content="https://www.linkedin.com/in/rahulsharmaagl" />
+    <meta property="og:image:alt" content="GPS time source providing pulse-per-second timing" />
+    <meta property="article:author" content="https://rahulsharmaagl.in/rahul-sharma.html" />
+    <meta property="article:modified_time" content="2026-12-05T00:00:00+05:30" />
     <meta property="article:section" content="AGL Component Library" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="GPS Time Source for AGL: Function, Construction &amp; Testing" />
     <meta name="twitter:description" content="GPS time source: GNSS-disciplined timing for AGL/ALCMS — PPS accuracy, holdover, IEEE 1588 and NMEA standards, antenna siting and troubleshooting." />
     <meta name="twitter:image" content="https://rahulsharmaagl.in/images/og/component-gps-time-source.png" />
-    <meta name="twitter:image:alt" content="GPS Time Source – AGL Component Library by Precision AGL Academy" />
+    <meta name="twitter:image:alt" content="GPS time source providing pulse-per-second timing" />
     <meta name="theme-color" content="#060d1a" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
     <!-- Structured Data: FAQPage -->
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://rahulsharmaagl.in/component-gps-time-source.html#faq", "url": "https://rahulsharmaagl.in/component-gps-time-source.html", "inLanguage": "en", "isPartOf": {"@id": "https://rahulsharmaagl.in/component-gps-time-source.html#article"}, "mainEntity": [{"@type": "Question", "name": "What is a GPS time source?", "acceptedAnswer": {"@type": "Answer", "text": "A GPS time source (also called a GPS-disciplined oscillator, GPSDO or GNSS time server) is a dedicated device that receives GPS or other GNSS signals and generates a highly accurate, stable time reference. It typically provides a pulse-per-second (PPS) output and a serial time-of-day message rather than acting as a full NTP server."}}, {"@type": "Question", "name": "Why does an AGL system need a GPS time source?", "acceptedAnswer": {"@type": "Answer", "text": "So that alarms, events and operator actions in the ALCMS are timestamped consistently across systems. It gives the ALCMS server its primary time reference and can feed PPS and time-of-day data to PLCs and remote I/O units for precise synchronisation."}}, {"@type": "Question", "name": "How accurate is a GPS time source?", "acceptedAnswer": {"@type": "Answer", "text": "The 1 PPS output is typically accurate to ±50 ns to ±100 ns relative to UTC with GPS lock, and about ±1 µs over 24 hours in holdover."}}, {"@type": "Question", "name": "How does a GPS time source work?", "acceptedAnswer": {"@type": "Answer", "text": "An antenna receives GNSS signals (for example GPS L1 at 1575.42 MHz), and the receiver extracts the time-of-week and a stable reference frequency disciplined by the satellites' atomic clocks. It then disciplines a local oscillator to generate the PPS and time messages."}}, {"@type": "Question", "name": "What is holdover?", "acceptedAnswer": {"@type": "Answer", "text": "The mode the device enters if it loses GPS lock, keeping time from its local oscillator. Typical holdover stability is ±1 µs per hour for an OCXO and ±1 ms per day for a TCXO, so extended holdover leads to drift."}}, {"@type": "Question", "name": "What outputs does a GPS time source provide?", "acceptedAnswer": {"@type": "Answer", "text": "A 1 PPS TTL signal (50 Ω, BNC, 10 ms pulse width configurable), an optional 10 MHz, 5 MHz or 1 MHz frequency output, a serial RS-232 or RS-422 time-of-day message in NMEA 0183 or proprietary format, and a relay alarm output for loss of sync."}}, {"@type": "Question", "name": "How is a GPS time source powered?", "acceptedAnswer": {"@type": "Answer", "text": "By 24 V DC (18-32 V) or 120/230 V AC via a power supply module, drawing 2 W to 5 W typically and up to 10 W with an active antenna. The antenna is powered at 5 V DC over the coax. It is a low-voltage auxiliary device, not part of the airfield series circuit."}}, {"@type": "Question", "name": "Which standards apply?", "acceptedAnswer": {"@type": "Answer", "text": "Relevant references are NMEA 0183, IEC 61850 (time synchronisation), IEEE 1588 (PTP) and FAA AC 150/5345-56 (L-890 ALCMS), whose sequence-of-events logging depends on a synchronised time source. Always verify the current edition and your aerodrome's approved requirements."}}, {"@type": "Question", "name": "How often should a GPS time source be checked?", "acceptedAnswer": {"@type": "Answer", "text": "Typical intervals are quarterly for firmware and configuration review, semi-annual for holdover performance checks, and annual for antenna site survey, cable and connector inspection and power supply quality checks. Your airport's approved maintenance programme takes precedence."}}, {"@type": "Question", "name": "What are the common problems with GPS time sources?", "acceptedAnswer": {"@type": "Answer", "text": "Common problems are antenna obstruction, cable attenuation and delay, loss of GPS lock, multipath interference, power supply noise, interference from nearby transmitters and firmware or configuration errors. Symptoms include weak or no satellite signal, degraded timing accuracy, drift while in holdover or intermittent dropouts."}}]}</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://rahulsharmaagl.in/component-gps-time-source.html#faq",
+  "url": "https://rahulsharmaagl.in/component-gps-time-source.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://rahulsharmaagl.in/component-gps-time-source.html#article"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a GPS time source?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A GPS time source (also called a GPS-disciplined oscillator, GPSDO or GNSS time server) is a dedicated device that receives GPS or other GNSS signals and generates a highly accurate, stable time reference. It typically provides a pulse-per-second (PPS) output and a serial time-of-day message rather than acting as a full NTP server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does an AGL system need a GPS time source?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "So that alarms, events and operator actions in the ALCMS are timestamped consistently across systems. It gives the ALCMS server its primary time reference and can feed PPS and time-of-day data to PLCs and remote I/O units for precise synchronisation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate is a GPS time source?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 1 PPS output is typically accurate to ±50 ns to ±100 ns relative to UTC with GPS lock, and about ±1 µs over 24 hours in holdover."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does a GPS time source work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An antenna receives GNSS signals (for example GPS L1 at 1575.42 MHz), and the receiver extracts the time-of-week and a stable reference frequency disciplined by the satellites' atomic clocks. It then disciplines a local oscillator to generate the PPS and time messages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is holdover?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The mode the device enters if it loses GPS lock, keeping time from its local oscillator. Typical holdover stability is ±1 µs per hour for an OCXO and ±1 ms per day for a TCXO, so extended holdover leads to drift."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What outputs does a GPS time source provide?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A 1 PPS TTL signal (50 Ω, BNC, 10 ms pulse width configurable), an optional 10 MHz, 5 MHz or 1 MHz frequency output, a serial RS-232 or RS-422 time-of-day message in NMEA 0183 or proprietary format, and a relay alarm output for loss of sync."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is a GPS time source powered?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By 24 V DC (18-32 V) or 120/230 V AC via a power supply module, drawing 2 W to 5 W typically and up to 10 W with an active antenna. The antenna is powered at 5 V DC over the coax. It is a low-voltage auxiliary device, not part of the airfield series circuit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which standards apply?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Relevant references are NMEA 0183, IEC 61850 (time synchronisation), IEEE 1588 (PTP) and FAA AC 150/5345-56 (L-890 ALCMS), whose sequence-of-events logging depends on a synchronised time source. Always verify the current edition and your aerodrome's approved requirements."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often should a GPS time source be checked?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Typical intervals are quarterly for firmware and configuration review, semi-annual for holdover performance checks, and annual for antenna site survey, cable and connector inspection and power supply quality checks. Your airport's approved maintenance programme takes precedence."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the common problems with GPS time sources?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Common problems are antenna obstruction, cable attenuation and delay, loss of GPS lock, multipath interference, power supply noise, interference from nearby transmitters and firmware or configuration errors. Symptoms include weak or no satellite signal, degraded timing accuracy, drift while in holdover or intermittent dropouts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does a GPS time source differ from an NTP server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "See the time synchronisation NTP module and time synchronisation by NTP and GPS."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does it relate to the GPS receiver?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "See the GPS receiver, and the ALCMS server for a system that uses the time."
+      }
+    }
+  ]
+}
+</script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Barlow:wght@300;400;500;600;700&amp;family=Barlow+Condensed:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
     <style>.hl4, .hl5, .hl6 { font-weight: 700; } /*hl*/
@@ -1373,74 +1483,92 @@
   @media(prefers-reduced-motion:reduce){.cx-main,.cx-soc,.cx-soc i,.cx-copy{transition:none;}}
 </style>
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "TechArticle",
-        "@id": "https://rahulsharmaagl.in/component-gps-time-source.html#article",
-        "headline": "GPS Time Source for AGL and ALCMS Synchronisation: PPS Accuracy, Holdover and Standards",
-        "name": "GPS Time Source for ALCMS: PPS & Holdover | Precision AGL Academy",
-        "description": "GPS time source: GNSS-disciplined timing for AGL/ALCMS — PPS accuracy, holdover, IEEE 1588 and NMEA standards, antenna siting and troubleshooting.",
-        "url": "https://rahulsharmaagl.in/component-gps-time-source.html",
-        "inLanguage": "en",
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "@id": "https://rahulsharmaagl.in/component-gps-time-source.html"
-        },
-        "about": {
-          "@type": "Thing",
-          "name": "GPS Time Source"
-        },
-        "articleSection": "Control & Monitoring",
-        "keywords": "GPS time source, AGL, GNSS timing, ALCMS synchronization, PPS accuracy, IEEE 1588, airfield lighting control",
-        "image": {
-          "@type": "ImageObject",
-          "url": "https://rahulsharmaagl.in/images/og/component-gps-time-source.png"
-        },
-        "isAccessibleForFree": true,
-        "author": {
-          "@type": "Organization",
-          "@id": "https://rahulsharmaagl.in/#organization",
-          "name": "Precision AGL Academy",
-          "url": "https://rahulsharmaagl.in/",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://rahulsharmaagl.in/favicon.png"
-          },
-          "sameAs": [
-            "https://www.linkedin.com/in/rahulsharmaagl",
-            "https://youtube.com/@rahulsharmaagl",
-            "https://www.instagram.com/aglrahulsharma/"
-          ]
-        },
-        "publisher": {
-          "@type": "Organization",
-          "@id": "https://rahulsharmaagl.in/#organization",
-          "name": "Precision AGL Academy",
-          "url": "https://rahulsharmaagl.in/",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://rahulsharmaagl.in/favicon.png"
-          },
-          "sameAs": [
-            "https://www.linkedin.com/in/rahulsharmaagl",
-            "https://youtube.com/@rahulsharmaagl",
-            "https://www.instagram.com/aglrahulsharma/"
-          ]
-        },
-        "isPartOf": {
-          "@type": "CollectionPage",
-          "@id": "https://rahulsharmaagl.in/component-library.html#collection",
-          "name": "AGL Component Library",
-          "url": "https://rahulsharmaagl.in/component-library.html"
-        },
-        "breadcrumb": {
-          "@id": "https://rahulsharmaagl.in/component-gps-time-source.html#breadcrumb"
-        },
-        "hasPart": {
-          "@id": "https://rahulsharmaagl.in/component-gps-time-source.html#faq"
-        }
-      }
-    </script>
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://rahulsharmaagl.in/component-gps-time-source.html#article",
+  "headline": "GPS Time Source for AGL and ALCMS Synchronisation: PPS Accuracy, Holdover and Standards",
+  "name": "GPS Time Source for ALCMS: PPS & Holdover | Precision AGL Academy",
+  "description": "GPS time source: GNSS-disciplined timing for AGL/ALCMS — PPS accuracy, holdover, IEEE 1588 and NMEA standards, antenna siting and troubleshooting.",
+  "url": "https://rahulsharmaagl.in/component-gps-time-source.html",
+  "inLanguage": "en",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://rahulsharmaagl.in/component-gps-time-source.html"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "GPS Time Source"
+  },
+  "articleSection": "Control & Monitoring",
+  "keywords": "GPS time source, AGL, GNSS timing, ALCMS synchronization, PPS accuracy, IEEE 1588, airfield lighting control",
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://rahulsharmaagl.in/images/og/component-gps-time-source.png"
+  },
+  "isAccessibleForFree": true,
+  "author": {
+    "@id": "https://rahulsharmaagl.in/rahul-sharma.html#person"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://rahulsharmaagl.in/#organization",
+    "name": "Precision AGL Academy",
+    "url": "https://rahulsharmaagl.in/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://rahulsharmaagl.in/favicon.png"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/rahulsharmaagl",
+      "https://youtube.com/@rahulsharmaagl",
+      "https://www.instagram.com/aglrahulsharma/"
+    ]
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://rahulsharmaagl.in/component-library.html#collection",
+    "name": "AGL Component Library",
+    "url": "https://rahulsharmaagl.in/component-library.html"
+  },
+  "breadcrumb": {
+    "@id": "https://rahulsharmaagl.in/component-gps-time-source.html#breadcrumb"
+  },
+  "hasPart": {
+    "@id": "https://rahulsharmaagl.in/component-gps-time-source.html#faq"
+  },
+  "dateModified": "2026-12-05"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://rahulsharmaagl.in/rahul-sharma.html#person",
+  "name": "Rahul Sharma",
+  "url": "https://rahulsharmaagl.in/rahul-sharma.html",
+  "jobTitle": "Airfield Ground Lighting (AGL) Specialist",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Precision AGL Academy",
+    "url": "https://rahulsharmaagl.in/"
+  },
+  "knowsAbout": [
+    "Airfield ground lighting",
+    "ICAO Annex 14",
+    "FAA advisory circulars",
+    "Constant current regulators",
+    "Photometric testing of airfield lights"
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/in/rahulsharmaagl",
+    "https://www.researchgate.net/profile/Rahul-Sharma-400",
+    "https://independent.academia.edu/CreativeTradingFaridabad",
+    "https://www.youtube.com/@rahulsharmaagl",
+    "https://www.instagram.com/aglrahulsharma"
+  ]
+}
+</script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -1485,6 +1613,34 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+<style id="seo-upgrade">
+.up-top .container,.up-sec .container{max-width:1100px}
+.byline{font-size:13px;color:var(--text);margin:0 0 16px}
+.byline a,.up-note a,.up-sec p a,.answer-box a,.up-table a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.answer-box{padding:20px 24px;background:rgba(255,180,0,.06);border:1px solid rgba(255,180,0,.28);border-left:4px solid var(--gold);border-radius:12px}
+.answer-box .ab-label{font-weight:700;font-size:12px;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.answer-box .ab-a{font-size:17px;line-height:1.7;color:var(--white);margin:0}
+.up-h3{font-size:19px;color:var(--white);margin:24px 0 10px}
+.up-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:8px 0 14px}
+.up-card{display:flex;flex-direction:column;gap:4px;padding:14px 16px;background:var(--card);border:1px solid var(--border);border-radius:10px;text-decoration:none!important;transition:border-color .3s}
+.up-card:hover{border-color:var(--gold)}
+.up-card b{color:var(--white);font-size:15px}
+.up-card span{color:var(--text);font-size:13px;line-height:1.5}
+.up-card .up-tag{font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold);font-weight:700}
+.up-table-wrap{overflow-x:auto;margin:10px 0 16px;border:1px solid var(--border);border-radius:10px;-webkit-overflow-scrolling:touch}
+.up-table{display:table!important;width:100%;border-collapse:collapse;font-size:14px;min-width:680px}
+.up-table th{white-space:nowrap}
+.up-table td:first-child{min-width:130px}
+.up-table th{text-align:left;padding:10px 14px;background:rgba(255,180,0,.08);color:var(--gold);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid var(--border)}
+.up-table td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top;line-height:1.55}
+.up-table td:first-child{color:var(--white);font-weight:600}
+.up-table tr:last-child td{border-bottom:0}
+.up-note{font-size:13.5px;line-height:1.65;color:var(--text);opacity:.92;margin-top:14px}
+.up-flow{margin:16px 0}
+.up-flow .fn-t{display:block;font-weight:700;color:var(--gold);margin-bottom:2px}
+.up-flow .flow-node p{margin:0;font-size:13px}
+@media(max-width:600px){.answer-box{padding:16px}.answer-box .ab-a{font-size:16px}}
+</style>
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -1530,7 +1686,8 @@
     </div>
 
     <!-- ─── OVERVIEW ─── -->
-    <section>
+    <section class="up-top"><div class="container"><p class="byline">By <a href="/rahul-sharma.html" rel="author">Rahul Sharma</a>, Airfield Ground Lighting Specialist &middot; Basis: the applicable standards and manufacturer data &middot; Updated <time datetime="2026-12-05">5 December 2026</time></p><aside class="answer-box" aria-label="Short answer"><div class="ab-label">Short answer</div><p class="ab-a">A GPS time source, also called a GPS-disciplined oscillator or GNSS time server, receives GPS or other GNSS signals and generates an accurate, stable time reference. It typically supplies a pulse-per-second output and a serial time-of-day message that other equipment, such as the ALCMS server, can use for time synchronisation.</p></aside></div></section>
+<section>
         <div class="container">
             <div class="block-label">Overview</div>
             <h2 class="block-title">What Is a GPS Time Source?</h2>
@@ -2147,7 +2304,8 @@
         </div>
     </section>
 
-    <section id="faq">
+    <section class="up-sec" id="rating-guide"><div class="container"><div class="block-label">Timing</div><h2 class="block-title">Timing and Related Guides</h2><p>These pages cover time synchronisation, NTP modules and the GPS receiver.</p><h3 class="up-h3">Guides to read next</h3><div class="up-cards"><a class="up-card" href="/time-synchronization-ntp-gps.html"><span class="up-tag">Guide</span><b>Time Synchronization (NTP/GPS)</b><span>Time synchronisation by NTP and GPS.</span></a><a class="up-card" href="/component-time-synchronization-ntp-module.html"><span class="up-tag">Component</span><b>Time Synchronization / NTP Module</b><span>Time synchronisation NTP module.</span></a><a class="up-card" href="/component-gps-receiver.html"><span class="up-tag">Component</span><b>GPS Receiver for AGL</b><span>GPS receiver.</span></a><a class="up-card" href="/comparison-led-vs-traditional-light-source.html"><span class="up-tag">Comparison</span><b>LED vs Traditional Light Source</b><span>LED against traditional light source.</span></a><a class="up-card" href="/component-alcms-server.html"><span class="up-tag">Component</span><b>ALCMS Server for AGL</b><span>ALCMS server.</span></a></div></div></section>
+<section id="faq">
         <div class="container">
             <div class="block-label">Quick Answers</div>
             <h2 class="block-title">Frequently Asked Questions</h2>
@@ -2192,6 +2350,14 @@
                 <details class="faq-item">
                     <summary><span class="faq-num">Q10</span><span class="faq-q">What are the common problems with GPS time sources?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
                     <div class="faq-a"><p>Common problems are antenna obstruction, cable attenuation and delay, loss of GPS lock, multipath interference, power supply noise, interference from nearby transmitters and firmware or configuration errors. Symptoms include weak or no satellite signal, degraded timing accuracy, drift while in holdover or intermittent dropouts.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q11</span><span class="faq-q">How does a GPS time source differ from an NTP server?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>See <a href="/component-time-synchronization-ntp-module.html">the time synchronisation NTP module</a> and <a href="/time-synchronization-ntp-gps.html">time synchronisation by NTP and GPS</a>.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q12</span><span class="faq-q">How does it relate to the GPS receiver?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>See <a href="/component-gps-receiver.html">the GPS receiver</a>, and <a href="/component-alcms-server.html">the ALCMS server</a> for a system that uses the time.</p></div>
                 </details>
             </div>
         </div>
@@ -2409,5 +2575,14 @@
         })();
     </script>
 
+<script>
+/* push CTA clicks to the GTM dataLayer so enquiries can be traced to pages */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest ? e.target.closest('a.btn, a.nav-cta, a.academy-btn, .up-card') : null;
+  if (!a) return;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: 'cta_click', cta_text: a.textContent.trim(), cta_url: a.getAttribute('href'), cta_location: a.closest('.up-cards') ? 'related' : (a.closest('.academy-cta') ? 'academy_cta' : (a.closest('.hero-btns') ? 'hero' : 'nav')), page_path: location.pathname });
+});
+</script>
 </body>
 </html>

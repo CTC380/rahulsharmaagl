@@ -3,36 +3,138 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Communication Gateway for AGL: Function, Construction &amp; Testing</title>
+    <title>Communication Gateway for AGL: Function &amp; Testing</title>
     <meta name="description" content="Communication gateway: protocol translation between AGL field equipment and ALCMS monitoring — specifications, standards, testing and failure modes." />
     <meta name="keywords" content="communication gateway, protocol translation, AGL monitoring, ALCMS integration, Modbus, airfield ground lighting" />
-    <meta name="author" content="Precision AGL Academy" />
+    <meta name="author" content="Rahul Sharma" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
     <link rel="canonical" href="https://rahulsharmaagl.in/component-communication-gateway.html" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="Communication Gateway for AGL: Function, Construction &amp; Testing" />
+    <meta property="og:title" content="Communication Gateway for AGL: Function &amp; Testing" />
     <meta property="og:description" content="Communication gateway: protocol translation between AGL field equipment and ALCMS monitoring — specifications, standards, testing and failure modes." />
     <meta property="og:url" content="https://rahulsharmaagl.in/component-communication-gateway.html" />
     <meta property="og:site_name" content="AGL Component Library" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:image" content="https://www.uotek.com/Uploads/image/20211202/20211202163348_71689.png" />
-    <meta property="og:image:alt" content="Communication Gateway – AGL Component Library" />
-    <meta property="article:author" content="https://www.linkedin.com/in/rahulsharmaagl" />
+    <meta property="og:image:alt" content="Communication gateway translating fieldbus protocols to IP networks" />
+    <meta property="article:author" content="https://rahulsharmaagl.in/rahul-sharma.html" />
+    <meta property="article:modified_time" content="2026-12-05T00:00:00+05:30" />
     <meta property="article:section" content="AGL Component Library" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Communication Gateway for AGL: Function, Construction &amp; Testing" />
+    <meta name="twitter:title" content="Communication Gateway for AGL: Function &amp; Testing" />
     <meta name="twitter:description" content="Communication gateway: protocol translation between AGL field equipment and ALCMS monitoring — specifications, standards, testing and failure modes." />
     <meta name="twitter:image" content="https://www.uotek.com/Uploads/image/20211202/20211202163348_71689.png" />
-    <meta name="twitter:image:alt" content="Communication Gateway – AGL Component Library" />
+    <meta name="twitter:image:alt" content="Communication gateway translating fieldbus protocols to IP networks" />
     <meta name="theme-color" content="#060d1a" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
     <!-- Structured Data: FAQPage -->
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://rahulsharmaagl.in/component-communication-gateway.html#faq", "url": "https://rahulsharmaagl.in/component-communication-gateway.html", "inLanguage": "en", "isPartOf": {"@id": "https://rahulsharmaagl.in/component-communication-gateway.html#article"}, "mainEntity": [{"@type": "Question", "name": "What is a Communication Gateway?", "acceptedAnswer": {"@type": "Answer", "text": "A Communication Gateway (also known as a protocol gateway or protocol converter) is a network device that enables communication between systems using different protocols, data formats, or physical media. In AGL applications, the gateway serves as the central protocol translation hub, bridging the gap between legacy fieldbus networks (such as Modbus RTU, Profibus DP, and serial RS‑485) and modern IP-based networks (including Ethernet/IP, Profinet, Modbus TCP, and OPC UA)."}}, {"@type": "Question", "name": "What is the purpose of a Communication Gateway?", "acceptedAnswer": {"@type": "Answer", "text": "The communication gateway exists to solve a very practical airfield problem: an AGL system installed over decades will inevitably contain a mix of legacy fieldbus equipment and modern IP-based devices, and replacing every older CCR or sensor just to standardise on one protocol would be prohibitively expensive and operationally disruptive. The gateway lets that mixed-vintage equipment coexist on one coherent network by translating between the different languages the various devices speak."}}, {"@type": "Question", "name": "Where is a Communication Gateway used and installed?", "acceptedAnswer": {"@type": "Answer", "text": "Communication gateways are deployed in all areas where protocol translation is required, including: Legacy CCR Integration: Bridging older Modbus RTU or Profibus-based CCRs to a modern Ethernet/IP or Modbus TCP ALCMS network. Remote I/O Networks: Converting serial fieldbus (Profibus, DeviceNet) to Ethernet-based protocols for connection to the main PLC or SCADA system. ALCMS Interface: Providing a standardized data interface (OPC UA, MQTT) between the AGL control system and higher-level airport SCADA, building management, or IoT platforms."}}, {"@type": "Question", "name": "How does a Communication Gateway work?", "acceptedAnswer": {"@type": "Answer", "text": "The Communication Gateway operates as a protocol translation engine, performing several key functions to enable seamless data exchange: Protocol Conversion: The gateway decodes data packets from one protocol (e.g., Modbus RTU) and re-encodes them into another protocol (e.g., Modbus TCP or Ethernet/IP), preserving the data content while transforming the framing, addressing, and data representation."}}, {"@type": "Question", "name": "What are the typical technical parameters of a Communication Gateway?", "acceptedAnswer": {"@type": "Answer", "text": "Typical values are — Supported Protocols (Serial): Modbus RTU, Profibus DP, DeviceNet, CANopen, RS‑232/485 (ASCII), DF1; Supported Protocols (Ethernet): Modbus TCP, Ethernet/IP, Profinet, OPC UA, MQTT, BACnet/IP, SNMP; Port Configuration: 2-4 serial ports (RS‑232/485), 2-4 Ethernet ports (10/100/1000BASE-T), optional SFP fiber slots; Data Mapping Capacity: Up to 10,000 data points (configurable); Throughput: Up to 1,000 transactions/second (depending on configuration); Cybersecurity Features: Firewall, VPN (IPsec/OpenVPN), IEEE 802.1X, RADIUS, HTTPS, SSH, access control lists; Alarm Management: OPC UA Alarms & Conditions, SNMP traps, email alerts."}}, {"@type": "Question", "name": "What are the electrical requirements for a Communication Gateway?", "acceptedAnswer": {"@type": "Answer", "text": "Typical requirements are — Circuit Position: Standalone powered networking device, field or control-room mounted; Power Supply: 24 VDC (nominal, 18‑32 VDC) with dual redundant inputs; Power Consumption: 5‑25 W (depending on model and load); Isolation: Powered separately from the AGL series circuit; data-only interface to field devices; Earthing: Enclosure bonded to local earth; Fault Protection: Dual-input redundancy with internal overcurrent protection."}}, {"@type": "Question", "name": "Which standards apply to a Communication Gateway?", "acceptedAnswer": {"@type": "Answer", "text": "The main references are IEC 61158 — Industrial communication networks — Fieldbus specifications; IEC 62541 (OPC UA) — OPC Unified Architecture — platform-independent communication; IEC 62443 — Industrial communication networks — network and system security; FAA AC 150/5345‑56 — Specification for L-890 Airport Lighting Control and Monitoring System (ALCMS). Always verify the current edition and your aerodrome's approved requirements."}}, {"@type": "Question", "name": "How often should a Communication Gateway be inspected and maintained?", "acceptedAnswer": {"@type": "Answer", "text": "Typical maintenance tasks and intervals are: Data Mapping Verification (semi-annual); Serial Port Parameter Check (annual); Latency & Timeout Audit (quarterly); Firmware Update Review (quarterly); Security Configuration Audit (quarterly); Power Supply & UPS Check (semi-annual); Cable & Connector Inspection (annual); Diagnostic Log Review (monthly). Your airport's approved maintenance programme takes precedence."}}, {"@type": "Question", "name": "How do I troubleshoot common Communication Gateway faults?", "acceptedAnswer": {"@type": "Answer", "text": "Common symptoms covered are: Values Reported Are Wrong But Communication Is Established; Garbled Data or No Communication on a Serial Device; Intermittent Communication Errors with a Legacy Device; Connected Device's Full Feature Set Not Supported; Unauthorised Access or Configuration Change Detected; Gateway Resets or Data Corruption During Power Events. For example, for \"Values Reported Are Wrong But Communication Is Established\": Likely Cause: A misconfigured register address, data type, or scaling factor in the data mapping table, since the gateway is successfully exchanging data but translating it incorrectly. Diagnostic Steps: Cross-check the affected point's mapping table entry (register address, data type, scaling) against the source device's documentation; compare the raw register value to the translated output to identify where the error is introduced. Corrective Action: Correct the mapping table entry and re-validate against the device specification; re-test the specific point before considering it resolved, since a scaling error can affect multiple points from the same table."}}]}</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://rahulsharmaagl.in/component-communication-gateway.html#faq",
+  "url": "https://rahulsharmaagl.in/component-communication-gateway.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://rahulsharmaagl.in/component-communication-gateway.html#article"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a Communication Gateway?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A Communication Gateway (also known as a protocol gateway or protocol converter) is a network device that enables communication between systems using different protocols, data formats, or physical media. In AGL applications, the gateway serves as the central protocol translation hub, bridging the gap between legacy fieldbus networks (such as Modbus RTU, Profibus DP, and serial RS‑485) and modern IP-based networks (including Ethernet/IP, Profinet, Modbus TCP, and OPC UA)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the purpose of a Communication Gateway?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The communication gateway exists to solve a very practical airfield problem: an AGL system installed over decades will inevitably contain a mix of legacy fieldbus equipment and modern IP-based devices, and replacing every older CCR or sensor just to standardise on one protocol would be prohibitively expensive and operationally disruptive. The gateway lets that mixed-vintage equipment coexist on one coherent network by translating between the different languages the various devices speak."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is a Communication Gateway used and installed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Communication gateways are deployed in all areas where protocol translation is required, including: Legacy CCR Integration: Bridging older Modbus RTU or Profibus-based CCRs to a modern Ethernet/IP or Modbus TCP ALCMS network. Remote I/O Networks: Converting serial fieldbus (Profibus, DeviceNet) to Ethernet-based protocols for connection to the main PLC or SCADA system. ALCMS Interface: Providing a standardized data interface (OPC UA, MQTT) between the AGL control system and higher-level airport SCADA, building management, or IoT platforms."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does a Communication Gateway work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Communication Gateway operates as a protocol translation engine, performing several key functions to enable seamless data exchange: Protocol Conversion: The gateway decodes data packets from one protocol (e.g., Modbus RTU) and re-encodes them into another protocol (e.g., Modbus TCP or Ethernet/IP), preserving the data content while transforming the framing, addressing, and data representation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the typical technical parameters of a Communication Gateway?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Typical values are — Supported Protocols (Serial): Modbus RTU, Profibus DP, DeviceNet, CANopen, RS‑232/485 (ASCII), DF1; Supported Protocols (Ethernet): Modbus TCP, Ethernet/IP, Profinet, OPC UA, MQTT, BACnet/IP, SNMP; Port Configuration: 2-4 serial ports (RS‑232/485), 2-4 Ethernet ports (10/100/1000BASE-T), optional SFP fiber slots; Data Mapping Capacity: Up to 10,000 data points (configurable); Throughput: Up to 1,000 transactions/second (depending on configuration); Cybersecurity Features: Firewall, VPN (IPsec/OpenVPN), IEEE 802.1X, RADIUS, HTTPS, SSH, access control lists; Alarm Management: OPC UA Alarms & Conditions, SNMP traps, email alerts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the electrical requirements for a Communication Gateway?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Typical requirements are — Circuit Position: Standalone powered networking device, field or control-room mounted; Power Supply: 24 VDC (nominal, 18‑32 VDC) with dual redundant inputs; Power Consumption: 5‑25 W (depending on model and load); Isolation: Powered separately from the AGL series circuit; data-only interface to field devices; Earthing: Enclosure bonded to local earth; Fault Protection: Dual-input redundancy with internal overcurrent protection."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which standards apply to a Communication Gateway?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The main references are IEC 61158 — Industrial communication networks — Fieldbus specifications; IEC 62541 (OPC UA) — OPC Unified Architecture — platform-independent communication; IEC 62443 — Industrial communication networks — network and system security; FAA AC 150/5345‑56 — Specification for L-890 Airport Lighting Control and Monitoring System (ALCMS). Always verify the current edition and your aerodrome's approved requirements."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often should a Communication Gateway be inspected and maintained?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Typical maintenance tasks and intervals are: Data Mapping Verification (semi-annual); Serial Port Parameter Check (annual); Latency & Timeout Audit (quarterly); Firmware Update Review (quarterly); Security Configuration Audit (quarterly); Power Supply & UPS Check (semi-annual); Cable & Connector Inspection (annual); Diagnostic Log Review (monthly). Your airport's approved maintenance programme takes precedence."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I troubleshoot common Communication Gateway faults?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Common symptoms covered are: Values Reported Are Wrong But Communication Is Established; Garbled Data or No Communication on a Serial Device; Intermittent Communication Errors with a Legacy Device; Connected Device's Full Feature Set Not Supported; Unauthorised Access or Configuration Change Detected; Gateway Resets or Data Corruption During Power Events. For example, for \"Values Reported Are Wrong But Communication Is Established\": Likely Cause: A misconfigured register address, data type, or scaling factor in the data mapping table, since the gateway is successfully exchanging data but translating it incorrectly. Diagnostic Steps: Cross-check the affected point's mapping table entry (register address, data type, scaling) against the source device's documentation; compare the raw register value to the translated output to identify where the error is introduced. Corrective Action: Correct the mapping table entry and re-validate against the device specification; re-test the specific point before considering it resolved, since a scaling error can affect multiple points from the same table."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which other gateways are covered?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "See the Modbus gateway, the IoT gateway and the cloud gateway."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is the control system around the gateway explained?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "See the PLC and SCADA."
+      }
+    }
+  ]
+}
+</script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Barlow:wght@300;400;500;600;700&amp;family=Barlow+Condensed:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
     <style>.hl4, .hl5, .hl6 { font-weight: 700; } /*hl*/
@@ -1302,74 +1404,92 @@
 </style>
 
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "TechArticle",
-        "@id": "https://rahulsharmaagl.in/component-communication-gateway.html#article",
-        "headline": "Communication Gateway in AGL Systems: Architecture, Specifications and Failure Modes",
-        "name": "AGL Communication Gateway: Design & Specs | Precision AGL Academy",
-        "description": "Communication gateway: protocol translation between AGL field equipment and ALCMS monitoring — specifications, standards, testing and failure modes.",
-        "url": "https://rahulsharmaagl.in/component-communication-gateway.html",
-        "inLanguage": "en",
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "@id": "https://rahulsharmaagl.in/component-communication-gateway.html"
-        },
-        "about": {
-          "@type": "Thing",
-          "name": "Communication Gateway"
-        },
-        "articleSection": "Control & Monitoring",
-        "keywords": "communication gateway, protocol translation, AGL monitoring, ALCMS integration, Modbus, airfield ground lighting",
-        "image": {
-          "@type": "ImageObject",
-          "url": "https://www.uotek.com/Uploads/image/20211202/20211202163348_71689.png"
-        },
-        "isAccessibleForFree": true,
-        "author": {
-          "@type": "Organization",
-          "@id": "https://rahulsharmaagl.in/#organization",
-          "name": "Precision AGL Academy",
-          "url": "https://rahulsharmaagl.in/",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://rahulsharmaagl.in/favicon.png"
-          },
-          "sameAs": [
-            "https://www.linkedin.com/in/rahulsharmaagl",
-            "https://youtube.com/@rahulsharmaagl",
-            "https://www.instagram.com/aglrahulsharma/"
-          ]
-        },
-        "publisher": {
-          "@type": "Organization",
-          "@id": "https://rahulsharmaagl.in/#organization",
-          "name": "Precision AGL Academy",
-          "url": "https://rahulsharmaagl.in/",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://rahulsharmaagl.in/favicon.png"
-          },
-          "sameAs": [
-            "https://www.linkedin.com/in/rahulsharmaagl",
-            "https://youtube.com/@rahulsharmaagl",
-            "https://www.instagram.com/aglrahulsharma/"
-          ]
-        },
-        "isPartOf": {
-          "@type": "CollectionPage",
-          "@id": "https://rahulsharmaagl.in/component-library.html#collection",
-          "name": "AGL Component Library",
-          "url": "https://rahulsharmaagl.in/component-library.html"
-        },
-        "breadcrumb": {
-          "@id": "https://rahulsharmaagl.in/component-communication-gateway.html#breadcrumb"
-        },
-        "hasPart": {
-          "@id": "https://rahulsharmaagl.in/component-communication-gateway.html#faq"
-        }
-      }
-    </script>
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://rahulsharmaagl.in/component-communication-gateway.html#article",
+  "headline": "Communication Gateway in AGL Systems: Architecture, Specifications and Failure Modes",
+  "name": "AGL Communication Gateway: Design & Specs | Precision AGL Academy",
+  "description": "Communication gateway: protocol translation between AGL field equipment and ALCMS monitoring — specifications, standards, testing and failure modes.",
+  "url": "https://rahulsharmaagl.in/component-communication-gateway.html",
+  "inLanguage": "en",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://rahulsharmaagl.in/component-communication-gateway.html"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Communication Gateway"
+  },
+  "articleSection": "Control & Monitoring",
+  "keywords": "communication gateway, protocol translation, AGL monitoring, ALCMS integration, Modbus, airfield ground lighting",
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://www.uotek.com/Uploads/image/20211202/20211202163348_71689.png"
+  },
+  "isAccessibleForFree": true,
+  "author": {
+    "@id": "https://rahulsharmaagl.in/rahul-sharma.html#person"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://rahulsharmaagl.in/#organization",
+    "name": "Precision AGL Academy",
+    "url": "https://rahulsharmaagl.in/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://rahulsharmaagl.in/favicon.png"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/rahulsharmaagl",
+      "https://youtube.com/@rahulsharmaagl",
+      "https://www.instagram.com/aglrahulsharma/"
+    ]
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://rahulsharmaagl.in/component-library.html#collection",
+    "name": "AGL Component Library",
+    "url": "https://rahulsharmaagl.in/component-library.html"
+  },
+  "breadcrumb": {
+    "@id": "https://rahulsharmaagl.in/component-communication-gateway.html#breadcrumb"
+  },
+  "hasPart": {
+    "@id": "https://rahulsharmaagl.in/component-communication-gateway.html#faq"
+  },
+  "dateModified": "2026-12-05"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://rahulsharmaagl.in/rahul-sharma.html#person",
+  "name": "Rahul Sharma",
+  "url": "https://rahulsharmaagl.in/rahul-sharma.html",
+  "jobTitle": "Airfield Ground Lighting (AGL) Specialist",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Precision AGL Academy",
+    "url": "https://rahulsharmaagl.in/"
+  },
+  "knowsAbout": [
+    "Airfield ground lighting",
+    "ICAO Annex 14",
+    "FAA advisory circulars",
+    "Constant current regulators",
+    "Photometric testing of airfield lights"
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/in/rahulsharmaagl",
+    "https://www.researchgate.net/profile/Rahul-Sharma-400",
+    "https://independent.academia.edu/CreativeTradingFaridabad",
+    "https://www.youtube.com/@rahulsharmaagl",
+    "https://www.instagram.com/aglrahulsharma"
+  ]
+}
+</script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -1414,6 +1534,34 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+<style id="seo-upgrade">
+.up-top .container,.up-sec .container{max-width:1100px}
+.byline{font-size:13px;color:var(--text);margin:0 0 16px}
+.byline a,.up-note a,.up-sec p a,.answer-box a,.up-table a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.answer-box{padding:20px 24px;background:rgba(255,180,0,.06);border:1px solid rgba(255,180,0,.28);border-left:4px solid var(--gold);border-radius:12px}
+.answer-box .ab-label{font-weight:700;font-size:12px;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.answer-box .ab-a{font-size:17px;line-height:1.7;color:var(--white);margin:0}
+.up-h3{font-size:19px;color:var(--white);margin:24px 0 10px}
+.up-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:8px 0 14px}
+.up-card{display:flex;flex-direction:column;gap:4px;padding:14px 16px;background:var(--card);border:1px solid var(--border);border-radius:10px;text-decoration:none!important;transition:border-color .3s}
+.up-card:hover{border-color:var(--gold)}
+.up-card b{color:var(--white);font-size:15px}
+.up-card span{color:var(--text);font-size:13px;line-height:1.5}
+.up-card .up-tag{font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold);font-weight:700}
+.up-table-wrap{overflow-x:auto;margin:10px 0 16px;border:1px solid var(--border);border-radius:10px;-webkit-overflow-scrolling:touch}
+.up-table{display:table!important;width:100%;border-collapse:collapse;font-size:14px;min-width:680px}
+.up-table th{white-space:nowrap}
+.up-table td:first-child{min-width:130px}
+.up-table th{text-align:left;padding:10px 14px;background:rgba(255,180,0,.08);color:var(--gold);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid var(--border)}
+.up-table td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top;line-height:1.55}
+.up-table td:first-child{color:var(--white);font-weight:600}
+.up-table tr:last-child td{border-bottom:0}
+.up-note{font-size:13.5px;line-height:1.65;color:var(--text);opacity:.92;margin-top:14px}
+.up-flow{margin:16px 0}
+.up-flow .fn-t{display:block;font-weight:700;color:var(--gold);margin-bottom:2px}
+.up-flow .flow-node p{margin:0;font-size:13px}
+@media(max-width:600px){.answer-box{padding:16px}.answer-box .ab-a{font-size:16px}}
+</style>
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -1459,7 +1607,8 @@
     </div>
 
     <!-- ─── OVERVIEW ─── -->
-    <section>
+    <section class="up-top"><div class="container"><p class="byline">By <a href="/rahul-sharma.html" rel="author">Rahul Sharma</a>, Airfield Ground Lighting Specialist &middot; Basis: ICAO Annex 14 and the FAA specifications &middot; Updated <time datetime="2026-12-05">5 December 2026</time></p><aside class="answer-box" aria-label="Short answer"><div class="ab-label">Short answer</div><p class="ab-a">A communication gateway, or protocol converter, links systems that use different protocols. In AGL it bridges legacy fieldbus networks such as Modbus RTU, Profibus DP and RS-485 to IP-based networks such as Modbus TCP, Profinet and OPC UA, so older CCRs and remote I/O units can talk to modern control and monitoring systems.</p></aside></div></section>
+<section>
         <div class="container">
             <div class="block-label">Overview</div>
             <h2 class="block-title">What Is a Communication Gateway?</h2>
@@ -2083,7 +2232,8 @@
         </div>
     </section>
 
-    <section id="faq">
+    <section class="up-sec" id="rating-guide"><div class="container"><div class="block-label">Gateways and Communication</div><h2 class="block-title">Gateways and Related Guides</h2><p>These pages cover the gateway family and the control networks around it.</p><h3 class="up-h3">Guides to read next</h3><div class="up-cards"><a class="up-card" href="/component-modbus-gateway.html"><span class="up-tag">Component</span><b>Modbus Gateway for AGL</b><span>Modbus gateway.</span></a><a class="up-card" href="/component-iot-gateway.html"><span class="up-tag">Component</span><b>IoT Gateway for AGL</b><span>IoT gateway.</span></a><a class="up-card" href="/component-cloud-gateway.html"><span class="up-tag">Component</span><b>Cloud Gateway for AGL</b><span>Cloud gateway.</span></a><a class="up-card" href="/component-plc.html"><span class="up-tag">Component</span><b>Programmable Logic Controller (PLC)</b><span>PLC.</span></a><a class="up-card" href="/scada.html"><span class="up-tag">Guide</span><b>SCADA: Control Architecture &amp; System Interfaces</b><span>SCADA.</span></a></div></div></section>
+<section id="faq">
         <div class="container">
             <div class="block-label">Quick Answers</div>
             <h2 class="block-title">Frequently Asked Questions</h2>
@@ -2124,6 +2274,14 @@
                 <details class="faq-item">
                     <summary><span class="faq-num">Q9</span><span class="faq-q">How do I troubleshoot common Communication Gateway faults?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
                     <div class="faq-a"><p>Common symptoms covered are: Values Reported Are Wrong But Communication Is Established; Garbled Data or No Communication on a Serial Device; Intermittent Communication Errors with a Legacy Device; Connected Device's Full Feature Set Not Supported; Unauthorised Access or Configuration Change Detected; Gateway Resets or Data Corruption During Power Events. For example, for "Values Reported Are Wrong But Communication Is Established": Likely Cause: A misconfigured register address, data type, or scaling factor in the data mapping table, since the gateway is successfully exchanging data but translating it incorrectly. Diagnostic Steps: Cross-check the affected point's mapping table entry (register address, data type, scaling) against the source device's documentation; compare the raw register value to the translated output to identify where the error is introduced. Corrective Action: Correct the mapping table entry and re-validate against the device specification; re-test the specific point before considering it resolved, since a scaling error can affect multiple points from the same table.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q10</span><span class="faq-q">Which other gateways are covered?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>See <a href="/component-modbus-gateway.html">the Modbus gateway</a>, <a href="/component-iot-gateway.html">the IoT gateway</a> and <a href="/component-cloud-gateway.html">the cloud gateway</a>.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q11</span><span class="faq-q">Where is the control system around the gateway explained?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>See <a href="/component-plc.html">the PLC</a> and <a href="/scada.html">SCADA</a>.</p></div>
                 </details>
             </div>
         </div>
@@ -2329,5 +2487,14 @@
         })();
     </script>
 
+<script>
+/* push CTA clicks to the GTM dataLayer so enquiries can be traced to pages */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest ? e.target.closest('a.btn, a.nav-cta, a.academy-btn, .up-card') : null;
+  if (!a) return;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: 'cta_click', cta_text: a.textContent.trim(), cta_url: a.getAttribute('href'), cta_location: a.closest('.up-cards') ? 'related' : (a.closest('.academy-cta') ? 'academy_cta' : (a.closest('.hero-btns') ? 'hero' : 'nav')), page_path: location.pathname });
+});
+</script>
 </body>
 </html>

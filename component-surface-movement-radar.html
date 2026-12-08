@@ -3,32 +3,134 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Surface Movement Radar for AGL: Function, Construction &amp; Testing</title>
+    <title>Surface Movement Radar for AGL: Function &amp; Testing</title>
     <meta name="description" content="Surface Movement Radar: real-time surveillance for aircraft and vehicle tracking on the airfield surface — architecture, standards, testing and maintenance." />
     <meta name="keywords" content="surface movement radar, SMR, A-SMGCS, airfield surveillance, ground movement radar, ATC ground surveillance" />
-    <meta name="author" content="Precision AGL Academy" />
+    <meta name="author" content="Rahul Sharma" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
     <link rel="canonical" href="https://rahulsharmaagl.in/component-surface-movement-radar.html" />
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="Surface Movement Radar for AGL: Function, Construction &amp; Testing" />
+    <meta property="og:title" content="Surface Movement Radar for AGL: Function &amp; Testing" />
     <meta property="og:description" content="Surface Movement Radar: real-time surveillance for aircraft and vehicle tracking on the airfield surface — architecture, standards, testing and maintenance." />
     <meta property="og:url" content="https://rahulsharmaagl.in/component-surface-movement-radar.html" />
     <meta property="og:image" content="https://lemz.ru/wp-content/uploads/2019/12/X-band-solid-state-surface-movement-radar-%E2%80%9CALCOR%E2%80%9D.png" />
-    <meta property="og:image:alt" content="Surface Movement Radar" />
+    <meta property="og:image:alt" content="Surface movement radar antenna on a mast" />
     <meta property="og:site_name" content="AGL Component Library" />
     <meta property="og:locale" content="en_US" />
-    <meta property="article:author" content="Precision AGL Academy" />
+    <meta property="article:author" content="https://rahulsharmaagl.in/rahul-sharma.html" />
+    <meta property="article:modified_time" content="2026-12-05T00:00:00+05:30" />
     <meta property="article:section" content="AGL Component Library" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Surface Movement Radar for AGL: Function, Construction &amp; Testing" />
+    <meta name="twitter:title" content="Surface Movement Radar for AGL: Function &amp; Testing" />
     <meta name="twitter:description" content="Surface Movement Radar: real-time surveillance for aircraft and vehicle tracking on the airfield surface — architecture, standards, testing and maintenance." />
     <meta name="twitter:image" content="https://lemz.ru/wp-content/uploads/2019/12/X-band-solid-state-surface-movement-radar-%E2%80%9CALCOR%E2%80%9D.png" />
     <meta name="theme-color" content="#060d1a" />
     <!-- Structured Data: FAQPage -->
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://rahulsharmaagl.in/component-surface-movement-radar.html#faq", "url": "https://rahulsharmaagl.in/component-surface-movement-radar.html", "inLanguage": "en", "isPartOf": {"@id": "https://rahulsharmaagl.in/component-surface-movement-radar.html#article"}, "mainEntity": [{"@type": "Question", "name": "What is a surface movement radar?", "acceptedAnswer": {"@type": "Answer", "text": "A Surface Movement Radar (SMR) is a specialised radar that detects and tracks the position, speed and heading of aircraft and vehicles on runways, taxiways and aprons, operating in the X-band (8-12 GHz) or Ku-band."}}, {"@type": "Question", "name": "Why is surface movement radar needed?", "acceptedAnswer": {"@type": "Answer", "text": "It covers situations where a controller's own eyes are least reliable, such as fog, rain or darkness, by giving a real-time picture of surface traffic."}}, {"@type": "Question", "name": "Where is surface movement radar deployed?", "acceptedAnswer": {"@type": "Answer", "text": "At airports of all sizes needing enhanced ground surveillance, with the display used by controllers in air traffic control towers."}}, {"@type": "Question", "name": "How does it work?", "acceptedAnswer": {"@type": "Answer", "text": "It transmits short high-frequency pulses from a rotating antenna and receives echoes from targets, using MTI or Doppler processing with clutter suppression to separate moving targets from fixed objects."}}, {"@type": "Question", "name": "What are the typical specifications?", "acceptedAnswer": {"@type": "Answer", "text": "Range coverage of 5-20 km, range resolution 5-15 m, azimuth resolution 0.5-2 degrees, antenna rotation 20-60 RPM, tracking of 500 or more targets, and outputs such as ASTERIX, Ethernet, RS-422 and CCTV overlay."}}, {"@type": "Question", "name": "What electrical supply does it need?", "acceptedAnswer": {"@type": "Answer", "text": "120/230 VAC single-phase or 400 VAC three-phase, typically 2-15 kW, backed by UPS and a standby generator, with a slip ring or rotary joint across the rotating antenna and SPDs at power and data entries."}}, {"@type": "Question", "name": "Which standards apply?", "acceptedAnswer": {"@type": "Answer", "text": "ICAO Doc 9830 (A-SMGCS Manual), EUROCAE ED-116 (MOPS for SMR sensor systems), EUROCAE ED-87 (MASPS for A-SMGCS Levels 1 and 2) and FAA Order JO 6330.36 (maintenance of ASDE-X facilities)."}}, {"@type": "Question", "name": "How often should surface movement radar be maintained?", "acceptedAnswer": {"@type": "Answer", "text": "Semi-annually for antenna and radome inspection and data latency checks, and annually for clutter map review, transmitter and receiver performance checks and an RF interference survey."}}, {"@type": "Question", "name": "Why are moving targets masked near buildings or parked aircraft?", "acceptedAnswer": {"@type": "Answer", "text": "Strong clutter returns from stationary structures may not be suppressed enough. Review the clutter map against the current airfield layout and check the MTI processing settings."}}]}</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://rahulsharmaagl.in/component-surface-movement-radar.html#faq",
+  "url": "https://rahulsharmaagl.in/component-surface-movement-radar.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://rahulsharmaagl.in/component-surface-movement-radar.html#article"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a surface movement radar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A Surface Movement Radar (SMR) is a specialised radar that detects and tracks the position, speed and heading of aircraft and vehicles on runways, taxiways and aprons, operating in the X-band (8-12 GHz) or Ku-band."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is surface movement radar needed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It covers situations where a controller's own eyes are least reliable, such as fog, rain or darkness, by giving a real-time picture of surface traffic."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is surface movement radar deployed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At airports of all sizes needing enhanced ground surveillance, with the display used by controllers in air traffic control towers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does it work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It transmits short high-frequency pulses from a rotating antenna and receives echoes from targets, using MTI or Doppler processing with clutter suppression to separate moving targets from fixed objects."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the typical specifications?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Range coverage of 5-20 km, range resolution 5-15 m, azimuth resolution 0.5-2 degrees, antenna rotation 20-60 RPM, tracking of 500 or more targets, and outputs such as ASTERIX, Ethernet, RS-422 and CCTV overlay."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What electrical supply does it need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "120/230 VAC single-phase or 400 VAC three-phase, typically 2-15 kW, backed by UPS and a standby generator, with a slip ring or rotary joint across the rotating antenna and SPDs at power and data entries."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which standards apply?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ICAO Doc 9830 (A-SMGCS Manual), EUROCAE ED-116 (MOPS for SMR sensor systems), EUROCAE ED-87 (MASPS for A-SMGCS Levels 1 and 2) and FAA Order JO 6330.36 (maintenance of ASDE-X facilities)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often should surface movement radar be maintained?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Semi-annually for antenna and radome inspection and data latency checks, and annually for clutter map review, transmitter and receiver performance checks and an RF interference survey."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are moving targets masked near buildings or parked aircraft?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Strong clutter returns from stationary structures may not be suppressed enough. Review the clutter map against the current airfield layout and check the MTI processing settings."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does surface surveillance relate to A-SMGCS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "See A-SMGCS and SMGCS and A-SMGCS lighting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which lights use surface movement data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "See the runway status lights and the stop bar sensor."
+      }
+    }
+  ]
+}
+</script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Barlow:wght@300;400;500;600;700&amp;family=Barlow+Condensed:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
     <style>.hl4, .hl5, .hl6 { font-weight: 700; } /*hl*/
@@ -1282,73 +1384,91 @@
   @media(prefers-reduced-motion:reduce){.cx-main,.cx-soc,.cx-soc i,.cx-copy{transition:none;}}
 </style>
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "TechArticle",
-        "@id": "https://rahulsharmaagl.in/component-surface-movement-radar.html#article",
-        "headline": "Surface Movement Radar for AGL: Function, Construction & Testing",
-        "description": "Surface Movement Radar: real-time surveillance for aircraft and vehicle tracking on the airfield surface — architecture, standards, testing and maintenance.",
-        "url": "https://rahulsharmaagl.in/component-surface-movement-radar.html",
-        "inLanguage": "en",
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "@id": "https://rahulsharmaagl.in/component-surface-movement-radar.html"
-        },
-        "about": {
-          "@type": "Thing",
-          "name": "Surface Movement Radar"
-        },
-        "articleSection": "Airfield Sensors",
-        "keywords": "surface movement radar, SMR, A-SMGCS, airfield surveillance, ground movement radar, ATC ground surveillance",
-        "image": {
-          "@type": "ImageObject",
-          "url": "https://lemz.ru/wp-content/uploads/2019/12/X-band-solid-state-surface-movement-radar-%E2%80%9CALCOR%E2%80%9D.png"
-        },
-        "isAccessibleForFree": true,
-        "author": {
-          "@type": "Organization",
-          "@id": "https://rahulsharmaagl.in/#organization",
-          "name": "Precision AGL Academy",
-          "url": "https://rahulsharmaagl.in/",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://rahulsharmaagl.in/favicon.png"
-          },
-          "sameAs": [
-            "https://www.linkedin.com/in/rahulsharmaagl",
-            "https://youtube.com/@rahulsharmaagl",
-            "https://www.instagram.com/aglrahulsharma/"
-          ]
-        },
-        "publisher": {
-          "@type": "Organization",
-          "@id": "https://rahulsharmaagl.in/#organization",
-          "name": "Precision AGL Academy",
-          "url": "https://rahulsharmaagl.in/",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://rahulsharmaagl.in/favicon.png"
-          },
-          "sameAs": [
-            "https://www.linkedin.com/in/rahulsharmaagl",
-            "https://youtube.com/@rahulsharmaagl",
-            "https://www.instagram.com/aglrahulsharma/"
-          ]
-        },
-        "isPartOf": {
-          "@type": "CollectionPage",
-          "@id": "https://rahulsharmaagl.in/component-library.html#collection",
-          "name": "AGL Component Library",
-          "url": "https://rahulsharmaagl.in/component-library.html"
-        },
-        "breadcrumb": {
-          "@id": "https://rahulsharmaagl.in/component-surface-movement-radar.html#breadcrumb"
-        },
-        "hasPart": {
-          "@id": "https://rahulsharmaagl.in/component-surface-movement-radar.html#faq"
-        }
-      }
-    </script>
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://rahulsharmaagl.in/component-surface-movement-radar.html#article",
+  "headline": "Surface Movement Radar for AGL: Function & Testing",
+  "description": "Surface Movement Radar: real-time surveillance for aircraft and vehicle tracking on the airfield surface — architecture, standards, testing and maintenance.",
+  "url": "https://rahulsharmaagl.in/component-surface-movement-radar.html",
+  "inLanguage": "en",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://rahulsharmaagl.in/component-surface-movement-radar.html"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Surface Movement Radar"
+  },
+  "articleSection": "Airfield Sensors",
+  "keywords": "surface movement radar, SMR, A-SMGCS, airfield surveillance, ground movement radar, ATC ground surveillance",
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://lemz.ru/wp-content/uploads/2019/12/X-band-solid-state-surface-movement-radar-%E2%80%9CALCOR%E2%80%9D.png"
+  },
+  "isAccessibleForFree": true,
+  "author": {
+    "@id": "https://rahulsharmaagl.in/rahul-sharma.html#person"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://rahulsharmaagl.in/#organization",
+    "name": "Precision AGL Academy",
+    "url": "https://rahulsharmaagl.in/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://rahulsharmaagl.in/favicon.png"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/rahulsharmaagl",
+      "https://youtube.com/@rahulsharmaagl",
+      "https://www.instagram.com/aglrahulsharma/"
+    ]
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://rahulsharmaagl.in/component-library.html#collection",
+    "name": "AGL Component Library",
+    "url": "https://rahulsharmaagl.in/component-library.html"
+  },
+  "breadcrumb": {
+    "@id": "https://rahulsharmaagl.in/component-surface-movement-radar.html#breadcrumb"
+  },
+  "hasPart": {
+    "@id": "https://rahulsharmaagl.in/component-surface-movement-radar.html#faq"
+  },
+  "dateModified": "2026-12-05"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://rahulsharmaagl.in/rahul-sharma.html#person",
+  "name": "Rahul Sharma",
+  "url": "https://rahulsharmaagl.in/rahul-sharma.html",
+  "jobTitle": "Airfield Ground Lighting (AGL) Specialist",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Precision AGL Academy",
+    "url": "https://rahulsharmaagl.in/"
+  },
+  "knowsAbout": [
+    "Airfield ground lighting",
+    "ICAO Annex 14",
+    "FAA advisory circulars",
+    "Constant current regulators",
+    "Photometric testing of airfield lights"
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/in/rahulsharmaagl",
+    "https://www.researchgate.net/profile/Rahul-Sharma-400",
+    "https://independent.academia.edu/CreativeTradingFaridabad",
+    "https://www.youtube.com/@rahulsharmaagl",
+    "https://www.instagram.com/aglrahulsharma"
+  ]
+}
+</script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -1393,6 +1513,34 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+<style id="seo-upgrade">
+.up-top .container,.up-sec .container{max-width:1100px}
+.byline{font-size:13px;color:var(--text);margin:0 0 16px}
+.byline a,.up-note a,.up-sec p a,.answer-box a,.up-table a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.answer-box{padding:20px 24px;background:rgba(255,180,0,.06);border:1px solid rgba(255,180,0,.28);border-left:4px solid var(--gold);border-radius:12px}
+.answer-box .ab-label{font-weight:700;font-size:12px;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.answer-box .ab-a{font-size:17px;line-height:1.7;color:var(--white);margin:0}
+.up-h3{font-size:19px;color:var(--white);margin:24px 0 10px}
+.up-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:8px 0 14px}
+.up-card{display:flex;flex-direction:column;gap:4px;padding:14px 16px;background:var(--card);border:1px solid var(--border);border-radius:10px;text-decoration:none!important;transition:border-color .3s}
+.up-card:hover{border-color:var(--gold)}
+.up-card b{color:var(--white);font-size:15px}
+.up-card span{color:var(--text);font-size:13px;line-height:1.5}
+.up-card .up-tag{font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold);font-weight:700}
+.up-table-wrap{overflow-x:auto;margin:10px 0 16px;border:1px solid var(--border);border-radius:10px;-webkit-overflow-scrolling:touch}
+.up-table{display:table!important;width:100%;border-collapse:collapse;font-size:14px;min-width:680px}
+.up-table th{white-space:nowrap}
+.up-table td:first-child{min-width:130px}
+.up-table th{text-align:left;padding:10px 14px;background:rgba(255,180,0,.08);color:var(--gold);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid var(--border)}
+.up-table td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top;line-height:1.55}
+.up-table td:first-child{color:var(--white);font-weight:600}
+.up-table tr:last-child td{border-bottom:0}
+.up-note{font-size:13.5px;line-height:1.65;color:var(--text);opacity:.92;margin-top:14px}
+.up-flow{margin:16px 0}
+.up-flow .fn-t{display:block;font-weight:700;color:var(--gold);margin-bottom:2px}
+.up-flow .flow-node p{margin:0;font-size:13px}
+@media(max-width:600px){.answer-box{padding:16px}.answer-box .ab-a{font-size:16px}}
+</style>
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -1438,7 +1586,8 @@
     </div>
 
     <!-- ─── OVERVIEW ─── -->
-    <section>
+    <section class="up-top"><div class="container"><p class="byline">By <a href="/rahul-sharma.html" rel="author">Rahul Sharma</a>, Airfield Ground Lighting Specialist &middot; Basis: the applicable standards and manufacturer data &middot; Updated <time datetime="2026-12-05">5 December 2026</time></p><aside class="answer-box" aria-label="Short answer"><div class="ab-label">Short answer</div><p class="ab-a">A surface movement radar, SMR, is a specialised radar that detects and tracks the position, speed and heading of aircraft and vehicles on runways, taxiways and aprons. It works in the X or Ku band, scans 360 degrees from a tower or mast, and shows targets on an airport map, often combined with ADS-B and multilateration data.</p></aside></div></section>
+<section>
         <div class="container">
             <div class="block-label">Overview</div>
             <h2 class="block-title">What Is a Surface Movement Radar?</h2>
@@ -2053,7 +2202,8 @@
         </div>
     </section>
 
-    <section id="faq">
+    <section class="up-sec" id="rating-guide"><div class="container"><div class="block-label">Surveillance</div><h2 class="block-title">Surface Surveillance and Related Guides</h2><p>These pages cover the runway safety systems that use surface surveillance data.</p><h3 class="up-h3">Guides to read next</h3><div class="up-cards"><a class="up-card" href="/component-stop-bar-sensor.html"><span class="up-tag">Component</span><b>Stop Bar Sensor for AGL</b><span>Stop bar sensor.</span></a><a class="up-card" href="/component-runway-status-light-rwsl.html"><span class="up-tag">Component</span><b>Runway Status Light (RWSL)</b><span>Runway status lights.</span></a><a class="up-card" href="/component-sbas-ground-station.html"><span class="up-tag">Component</span><b>SBAS Ground Station for AGL</b><span>SBAS ground station.</span></a><a class="up-card" href="/component-alcms-server.html"><span class="up-tag">Component</span><b>ALCMS Server for AGL</b><span>ALCMS server.</span></a><a class="up-card" href="/a-smgcs.html"><span class="up-tag">Guide</span><b>A-SMGCS: Advanced Surface Movement Guidance &amp; Control System</b><span>A-SMGCS.</span></a></div></div></section>
+<section id="faq">
         <div class="container">
             <div class="block-label">Quick Answers</div>
             <h2 class="block-title">Frequently Asked Questions</h2>
@@ -2094,6 +2244,14 @@
                 <details class="faq-item">
                     <summary><span class="faq-num">Q9</span><span class="faq-q">Why are moving targets masked near buildings or parked aircraft?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
                     <div class="faq-a"><p>Strong clutter returns from stationary structures may not be suppressed enough. Review the clutter map against the current airfield layout and check the MTI processing settings.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q10</span><span class="faq-q">How does surface surveillance relate to A-SMGCS?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>See <a href="/a-smgcs.html">A-SMGCS</a> and <a href="/smgcs-and-a-smgcs-lighting.html">SMGCS and A-SMGCS lighting</a>.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q11</span><span class="faq-q">Which lights use surface movement data?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>See <a href="/component-runway-status-light-rwsl.html">the runway status lights</a> and <a href="/component-stop-bar-sensor.html">the stop bar sensor</a>.</p></div>
                 </details>
             </div>
         </div>
@@ -2299,5 +2457,14 @@
         })();
     </script>
 
+<script>
+/* push CTA clicks to the GTM dataLayer so enquiries can be traced to pages */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest ? e.target.closest('a.btn, a.nav-cta, a.academy-btn, .up-card') : null;
+  if (!a) return;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: 'cta_click', cta_text: a.textContent.trim(), cta_url: a.getAttribute('href'), cta_location: a.closest('.up-cards') ? 'related' : (a.closest('.academy-cta') ? 'academy_cta' : (a.closest('.hero-btns') ? 'hero' : 'nav')), page_path: location.pathname });
+});
+</script>
 </body>
 </html>

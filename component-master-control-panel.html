@@ -3,32 +3,126 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Master Control Panel for AGL: Function, Construction &amp; Testing</title>
+    <title>Master Control Panel for AGL: Function &amp; Testing</title>
     <meta name="description" content="Master Control Panel reference guide: centralised operator interface for AGL systems, hot-standby failover architecture and ALCMS specification requirements." />
     <meta name="keywords" content="master control panel, ALCMS, centralised AGL control, airfield ground lighting, FAA specification" />
-    <meta name="author" content="Precision AGL Academy" />
+    <meta name="author" content="Rahul Sharma" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
     <link rel="canonical" href="https://rahulsharmaagl.in/component-master-control-panel.html" />
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="Master Control Panel for AGL: Function, Construction &amp; Testing" />
+    <meta property="og:title" content="Master Control Panel for AGL: Function &amp; Testing" />
     <meta property="og:description" content="Master Control Panel reference guide: centralised operator interface for AGL systems, hot-standby failover architecture and ALCMS specification requirements." />
     <meta property="og:url" content="https://rahulsharmaagl.in/component-master-control-panel.html" />
     <meta property="og:image" content="https://tiimg.tistatic.com/fp/0/227/master-control-panel-854.jpg" />
-    <meta property="og:image:alt" content="Master Control Panel" />
+    <meta property="og:image:alt" content="Master control panel in an air traffic control tower" />
     <meta property="og:site_name" content="AGL Component Library" />
     <meta property="og:locale" content="en_US" />
-    <meta property="article:author" content="Precision AGL Academy" />
+    <meta property="article:author" content="https://rahulsharmaagl.in/rahul-sharma.html" />
+    <meta property="article:modified_time" content="2026-12-05T00:00:00+05:30" />
     <meta property="article:section" content="AGL Component Library" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Master Control Panel for AGL: Function, Construction &amp; Testing" />
+    <meta name="twitter:title" content="Master Control Panel for AGL: Function &amp; Testing" />
     <meta name="twitter:description" content="Master Control Panel reference guide: centralised operator interface for AGL systems, hot-standby failover architecture and ALCMS specification requirements." />
     <meta name="twitter:image" content="https://tiimg.tistatic.com/fp/0/227/master-control-panel-854.jpg" />
     <meta name="theme-color" content="#060d1a" />
     <!-- Structured Data: FAQPage -->
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://rahulsharmaagl.in/component-master-control-panel.html#faq", "url": "https://rahulsharmaagl.in/component-master-control-panel.html", "inLanguage": "en", "isPartOf": {"@id": "https://rahulsharmaagl.in/component-master-control-panel.html#article"}, "mainEntity": [{"@type": "Question", "name": "What is a Master Control Panel in airfield lighting?", "acceptedAnswer": {"@type": "Answer", "text": "The Master Control Panel (MCP) is the main human-machine interface for the airfield lighting control system, usually installed in the control tower or airfield operations room, giving a unified view and control of the airfield lighting."}}, {"@type": "Question", "name": "Where is the MCP installed?", "acceptedAnswer": {"@type": "Answer", "text": "In air traffic control towers, airfield operations rooms and airport control centres, and on military air bases where enhanced security and redundancy are needed."}}, {"@type": "Question", "name": "What does an MCP display and control?", "acceptedAnswer": {"@type": "Answer", "text": "A dynamic graphical map of the airfield with colour-coded icons for each lighting element, for example green for on, red for fault and amber for standby. Operators can switch circuits and set brightness steps by touchscreen, mouse or physical switches."}}, {"@type": "Question", "name": "How does the MCP connect to the airfield?", "acceptedAnswer": {"@type": "Answer", "text": "It receives status data from the ALCMS server and or field devices over redundant communication links such as Ethernet, fibre or serial, and validates commands against security policies and interlock rules before sending them."}}, {"@type": "Question", "name": "Why is redundancy important for an MCP?", "acceptedAnswer": {"@type": "Answer", "text": "The MCP is the controller's main way of operating airfield lighting, so a failure must not leave the airfield uncontrolled. Hot-standby units with automatic failover are tested regularly to confirm the switchover works."}}, {"@type": "Question", "name": "Which standards apply to master control panels?", "acceptedAnswer": {"@type": "Answer", "text": "The main references are FAA AC 150/5345-56 (ALCMS), ICAO Annex 14, IEC 61850 for data exchange and ISO 9241 for ergonomic interface design."}}, {"@type": "Question", "name": "How often should an MCP be maintained?", "acceptedAnswer": {"@type": "Answer", "text": "An annual failover test, and semi-annual touchscreen and display calibration checks and protocol link verification for OPC UA, Modbus, Profinet and IEC 61850 connections."}}, {"@type": "Question", "name": "What are the common problems with master control panels?", "acceptedAnswer": {"@type": "Answer", "text": "Network connectivity loss to the ALCMS server or field devices, performance lag with large airfield maps, display burn-in from static elements, and software bugs or crashes."}}]}</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://rahulsharmaagl.in/component-master-control-panel.html#faq",
+  "url": "https://rahulsharmaagl.in/component-master-control-panel.html",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://rahulsharmaagl.in/component-master-control-panel.html#article"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a Master Control Panel in airfield lighting?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Master Control Panel (MCP) is the main human-machine interface for the airfield lighting control system, usually installed in the control tower or airfield operations room, giving a unified view and control of the airfield lighting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is the MCP installed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In air traffic control towers, airfield operations rooms and airport control centres, and on military air bases where enhanced security and redundancy are needed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does an MCP display and control?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A dynamic graphical map of the airfield with colour-coded icons for each lighting element, for example green for on, red for fault and amber for standby. Operators can switch circuits and set brightness steps by touchscreen, mouse or physical switches."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the MCP connect to the airfield?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It receives status data from the ALCMS server and or field devices over redundant communication links such as Ethernet, fibre or serial, and validates commands against security policies and interlock rules before sending them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is redundancy important for an MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The MCP is the controller's main way of operating airfield lighting, so a failure must not leave the airfield uncontrolled. Hot-standby units with automatic failover are tested regularly to confirm the switchover works."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which standards apply to master control panels?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The main references are FAA AC 150/5345-56 (ALCMS), ICAO Annex 14, IEC 61850 for data exchange and ISO 9241 for ergonomic interface design."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often should an MCP be maintained?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An annual failover test, and semi-annual touchscreen and display calibration checks and protocol link verification for OPC UA, Modbus, Profinet and IEC 61850 connections."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the common problems with master control panels?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Network connectivity loss to the ALCMS server or field devices, performance lag with large airfield maps, display burn-in from static elements, and software bugs or crashes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the master panel differ from the remote and auxiliary panels?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "See the remote control panel and the auxiliary control panel."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is the tower L-821 panel covered?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "See the tower control panel L-821 and the airport lighting control panel L-821."
+      }
+    }
+  ]
+}
+</script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Barlow:wght@300;400;500;600;700&amp;family=Barlow+Condensed:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
     <style>.hl4, .hl5, .hl6 { font-weight: 700; } /*hl*/
@@ -1302,73 +1396,91 @@
   @media(prefers-reduced-motion:reduce){.cx-main,.cx-soc,.cx-soc i,.cx-copy{transition:none;}}
 </style>
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "TechArticle",
-        "@id": "https://rahulsharmaagl.in/component-master-control-panel.html#article",
-        "headline": "Master Control Panel for AGL: Function, Construction & Testing",
-        "description": "Master Control Panel reference guide: centralised operator interface for AGL systems, hot-standby failover architecture and ALCMS specification requirements.",
-        "url": "https://rahulsharmaagl.in/component-master-control-panel.html",
-        "inLanguage": "en",
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "@id": "https://rahulsharmaagl.in/component-master-control-panel.html"
-        },
-        "about": {
-          "@type": "Thing",
-          "name": "Master Control Panel"
-        },
-        "articleSection": "Control & Monitoring",
-        "keywords": "master control panel, ALCMS, centralised AGL control, airfield ground lighting, FAA specification",
-        "image": {
-          "@type": "ImageObject",
-          "url": "https://tiimg.tistatic.com/fp/0/227/master-control-panel-854.jpg"
-        },
-        "isAccessibleForFree": true,
-        "author": {
-          "@type": "Organization",
-          "@id": "https://rahulsharmaagl.in/#organization",
-          "name": "Precision AGL Academy",
-          "url": "https://rahulsharmaagl.in/",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://rahulsharmaagl.in/favicon.png"
-          },
-          "sameAs": [
-            "https://www.linkedin.com/in/rahulsharmaagl",
-            "https://youtube.com/@rahulsharmaagl",
-            "https://www.instagram.com/aglrahulsharma/"
-          ]
-        },
-        "publisher": {
-          "@type": "Organization",
-          "@id": "https://rahulsharmaagl.in/#organization",
-          "name": "Precision AGL Academy",
-          "url": "https://rahulsharmaagl.in/",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://rahulsharmaagl.in/favicon.png"
-          },
-          "sameAs": [
-            "https://www.linkedin.com/in/rahulsharmaagl",
-            "https://youtube.com/@rahulsharmaagl",
-            "https://www.instagram.com/aglrahulsharma/"
-          ]
-        },
-        "isPartOf": {
-          "@type": "CollectionPage",
-          "@id": "https://rahulsharmaagl.in/component-library.html#collection",
-          "name": "AGL Component Library",
-          "url": "https://rahulsharmaagl.in/component-library.html"
-        },
-        "breadcrumb": {
-          "@id": "https://rahulsharmaagl.in/component-master-control-panel.html#breadcrumb"
-        },
-        "hasPart": {
-          "@id": "https://rahulsharmaagl.in/component-master-control-panel.html#faq"
-        }
-      }
-    </script>
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://rahulsharmaagl.in/component-master-control-panel.html#article",
+  "headline": "Master Control Panel for AGL: Function & Testing",
+  "description": "Master Control Panel reference guide: centralised operator interface for AGL systems, hot-standby failover architecture and ALCMS specification requirements.",
+  "url": "https://rahulsharmaagl.in/component-master-control-panel.html",
+  "inLanguage": "en",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://rahulsharmaagl.in/component-master-control-panel.html"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Master Control Panel"
+  },
+  "articleSection": "Control & Monitoring",
+  "keywords": "master control panel, ALCMS, centralised AGL control, airfield ground lighting, FAA specification",
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://tiimg.tistatic.com/fp/0/227/master-control-panel-854.jpg"
+  },
+  "isAccessibleForFree": true,
+  "author": {
+    "@id": "https://rahulsharmaagl.in/rahul-sharma.html#person"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://rahulsharmaagl.in/#organization",
+    "name": "Precision AGL Academy",
+    "url": "https://rahulsharmaagl.in/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://rahulsharmaagl.in/favicon.png"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/rahulsharmaagl",
+      "https://youtube.com/@rahulsharmaagl",
+      "https://www.instagram.com/aglrahulsharma/"
+    ]
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "@id": "https://rahulsharmaagl.in/component-library.html#collection",
+    "name": "AGL Component Library",
+    "url": "https://rahulsharmaagl.in/component-library.html"
+  },
+  "breadcrumb": {
+    "@id": "https://rahulsharmaagl.in/component-master-control-panel.html#breadcrumb"
+  },
+  "hasPart": {
+    "@id": "https://rahulsharmaagl.in/component-master-control-panel.html#faq"
+  },
+  "dateModified": "2026-12-05"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://rahulsharmaagl.in/rahul-sharma.html#person",
+  "name": "Rahul Sharma",
+  "url": "https://rahulsharmaagl.in/rahul-sharma.html",
+  "jobTitle": "Airfield Ground Lighting (AGL) Specialist",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Precision AGL Academy",
+    "url": "https://rahulsharmaagl.in/"
+  },
+  "knowsAbout": [
+    "Airfield ground lighting",
+    "ICAO Annex 14",
+    "FAA advisory circulars",
+    "Constant current regulators",
+    "Photometric testing of airfield lights"
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/in/rahulsharmaagl",
+    "https://www.researchgate.net/profile/Rahul-Sharma-400",
+    "https://independent.academia.edu/CreativeTradingFaridabad",
+    "https://www.youtube.com/@rahulsharmaagl",
+    "https://www.instagram.com/aglrahulsharma"
+  ]
+}
+</script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -1413,6 +1525,34 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+<style id="seo-upgrade">
+.up-top .container,.up-sec .container{max-width:1100px}
+.byline{font-size:13px;color:var(--text);margin:0 0 16px}
+.byline a,.up-note a,.up-sec p a,.answer-box a,.up-table a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.answer-box{padding:20px 24px;background:rgba(255,180,0,.06);border:1px solid rgba(255,180,0,.28);border-left:4px solid var(--gold);border-radius:12px}
+.answer-box .ab-label{font-weight:700;font-size:12px;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.answer-box .ab-a{font-size:17px;line-height:1.7;color:var(--white);margin:0}
+.up-h3{font-size:19px;color:var(--white);margin:24px 0 10px}
+.up-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:8px 0 14px}
+.up-card{display:flex;flex-direction:column;gap:4px;padding:14px 16px;background:var(--card);border:1px solid var(--border);border-radius:10px;text-decoration:none!important;transition:border-color .3s}
+.up-card:hover{border-color:var(--gold)}
+.up-card b{color:var(--white);font-size:15px}
+.up-card span{color:var(--text);font-size:13px;line-height:1.5}
+.up-card .up-tag{font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold);font-weight:700}
+.up-table-wrap{overflow-x:auto;margin:10px 0 16px;border:1px solid var(--border);border-radius:10px;-webkit-overflow-scrolling:touch}
+.up-table{display:table!important;width:100%;border-collapse:collapse;font-size:14px;min-width:680px}
+.up-table th{white-space:nowrap}
+.up-table td:first-child{min-width:130px}
+.up-table th{text-align:left;padding:10px 14px;background:rgba(255,180,0,.08);color:var(--gold);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid var(--border)}
+.up-table td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top;line-height:1.55}
+.up-table td:first-child{color:var(--white);font-weight:600}
+.up-table tr:last-child td{border-bottom:0}
+.up-note{font-size:13.5px;line-height:1.65;color:var(--text);opacity:.92;margin-top:14px}
+.up-flow{margin:16px 0}
+.up-flow .fn-t{display:block;font-weight:700;color:var(--gold);margin-bottom:2px}
+.up-flow .flow-node p{margin:0;font-size:13px}
+@media(max-width:600px){.answer-box{padding:16px}.answer-box .ab-a{font-size:16px}}
+</style>
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -1458,7 +1598,8 @@
     </div>
 
     <!-- ─── OVERVIEW ─── -->
-    <section>
+    <section class="up-top"><div class="container"><p class="byline">By <a href="/rahul-sharma.html" rel="author">Rahul Sharma</a>, Airfield Ground Lighting Specialist &middot; Basis: the applicable standards and manufacturer data &middot; Updated <time datetime="2026-12-05">5 December 2026</time></p><aside class="answer-box" aria-label="Short answer"><div class="ab-label">Short answer</div><p class="ab-a">The master control panel is the primary human-machine interface for airfield lighting control, normally in the air traffic control tower or central operations room. It gives a unified graphical view of every runway, taxiway, approach and obstruction light circuit and centralised control of circuits, brightness steps and CCRs, unlike simpler remote or auxiliary panels.</p></aside></div></section>
+<section>
         <div class="container">
             <div class="block-label">Overview</div>
             <h2 class="block-title">What Is a Master Control Panel?</h2>
@@ -2130,7 +2271,8 @@
         </div>
     </section>
 
-    <section id="faq">
+    <section class="up-sec" id="rating-guide"><div class="container"><div class="block-label">Control</div><h2 class="block-title">Control Panels and Related Guides</h2><p>These pages cover the other control panels, the L-821 panel and the ALCMS.</p><h3 class="up-h3">Guides to read next</h3><div class="up-cards"><a class="up-card" href="/component-airport-lighting-control-panel-l-821.html"><span class="up-tag">Component</span><b>Airport Lighting Control Panel (L-821)</b><span>Airport lighting control panel L-821.</span></a><a class="up-card" href="/component-remote-control-panel.html"><span class="up-tag">Component</span><b>Remote Control Panel for AGL</b><span>Remote control panel.</span></a><a class="up-card" href="/component-auxiliary-control-panel.html"><span class="up-tag">Component</span><b>Auxiliary Control Panel for AGL</b><span>Auxiliary control panel.</span></a><a class="up-card" href="/component-alcms-server.html"><span class="up-tag">Component</span><b>ALCMS Server for AGL</b><span>ALCMS server.</span></a><a class="up-card" href="/component-scada-interface.html"><span class="up-tag">Component</span><b>SCADA Interface for AGL</b><span>SCADA interface.</span></a></div></div></section>
+<section id="faq">
         <div class="container">
             <div class="block-label">Quick Answers</div>
             <h2 class="block-title">Frequently Asked Questions</h2>
@@ -2167,6 +2309,14 @@
                 <details class="faq-item">
                     <summary><span class="faq-num">Q8</span><span class="faq-q">What are the common problems with master control panels?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
                     <div class="faq-a"><p>Network connectivity loss to the ALCMS server or field devices, performance lag with large airfield maps, display burn-in from static elements, and software bugs or crashes.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q9</span><span class="faq-q">How does the master panel differ from the remote and auxiliary panels?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>See <a href="/component-remote-control-panel.html">the remote control panel</a> and <a href="/component-auxiliary-control-panel.html">the auxiliary control panel</a>.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-num">Q10</span><span class="faq-q">Where is the tower L-821 panel covered?</span><i class="fa-solid fa-chevron-down chev"></i></summary>
+                    <div class="faq-a"><p>See <a href="/tower-control-panel-l821.html">the tower control panel L-821</a> and <a href="/component-airport-lighting-control-panel-l-821.html">the airport lighting control panel L-821</a>.</p></div>
                 </details>
             </div>
         </div>
@@ -2373,5 +2523,14 @@
         })();
     </script>
 
+<script>
+/* push CTA clicks to the GTM dataLayer so enquiries can be traced to pages */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest ? e.target.closest('a.btn, a.nav-cta, a.academy-btn, .up-card') : null;
+  if (!a) return;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: 'cta_click', cta_text: a.textContent.trim(), cta_url: a.getAttribute('href'), cta_location: a.closest('.up-cards') ? 'related' : (a.closest('.academy-cta') ? 'academy_cta' : (a.closest('.hero-btns') ? 'hero' : 'nav')), page_path: location.pathname });
+});
+</script>
 </body>
 </html>
